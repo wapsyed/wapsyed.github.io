@@ -423,21 +423,36 @@ code {
   min-height: calc(100svh - 76px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 48px 0 64px;
-  max-width: 560px;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto;
+  padding: clamp(325px, 41svh, 400px) 0 48px;
+  max-width: 680px;
+}
+
+@media (min-width: 821px) and (max-aspect-ratio: 1/1) {
+  .hero {
+    padding-top: clamp(440px, 34svh, 620px);
+  }
+}
+
+.hero-card {
+  width: 100%;
 }
 
 .profile-head {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 18px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+  text-align: left;
 }
 
 .profile-avatar {
-  width: 76px;
-  height: 76px;
+  width: 72px;
+  height: 72px;
   flex-shrink: 0;
   border-radius: var(--radius-xl);
   object-fit: cover;
@@ -451,11 +466,11 @@ code {
 }
 
 .hero h1 {
-  font-size: clamp(42px, 5.2vw, 62px);
+  font-size: clamp(40px, 5vw, 58px);
   font-weight: 400;
   line-height: 1.02;
   letter-spacing: -0.025em;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   color: var(--ink);
 }
 
@@ -482,17 +497,18 @@ code {
 
 .hero-lead {
   font-size: 16px;
-  line-height: 1.62;
+  line-height: 1.6;
   color: var(--ink-secondary);
-  margin: 0 0 22px;
-  max-width: 45ch;
+  margin: 0 auto 20px;
+  max-width: 56ch;
 }
 
 .profile-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
-  margin-bottom: 26px;
+  margin-bottom: 22px;
 }
 
 .social-link {
@@ -533,21 +549,23 @@ code {
   }
 }
 
-/* Research Focus: Clean Editorial Typographic Strip (No decorative 01-04 numbers) */
+/* Research Focus: Clean Balanced 2x2 Centered Editorial Strip (No decorative 01-04 numbers) */
 .focus-list {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 24px;
-  margin: 0 0 28px;
-  padding: 15px 0;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center;
+  gap: 10px 36px;
+  margin: 0 auto 24px;
+  padding: 14px 0;
   border-top: 1px solid var(--divider);
   border-bottom: 1px solid var(--divider);
+  text-align: left;
 }
 
 .focus-list li {
   position: relative;
-  padding-left: 14px;
+  padding-left: 13px;
   font-size: 14px;
   font-weight: 500;
   color: var(--ink);
@@ -568,6 +586,7 @@ code {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
   align-items: center;
 }

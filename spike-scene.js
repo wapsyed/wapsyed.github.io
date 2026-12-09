@@ -309,14 +309,45 @@ async function initSpike() {
     updateScroll();
   });
 
-  // Start with top-down S1 crown (3-fold RBD apex facing camera: +Y rotated toward +Z)
+  // Start with top-down S1 crown centered in the exact viewport slot between .nav-bar and #heroCard
   const TOP_PITCH = 1.46;
   const SIDE_PITCH = 0.14;
   let spinY = 0.25;
-  const isMobileInit = window.innerWidth <= 820;
+  const navBarEl = document.querySelector('.nav-bar');
+  const heroCardEl = document.getElementById('heroCard');
 
-  tiltGroup.position.set(isMobileInit ? 0 : 2.38, isMobileInit ? 1.56 : 0.04, 0);
-  tiltGroup.scale.setScalar(isMobileInit ? 0.64 : 1.16);
+  function heroSpikePose() {
+    const w = window.innerWidth;
+    const h = Math.max(1, window.innerHeight);
+    const halfWorldH = Math.tan((camera.fov * Math.PI) / 360) * CAM_Z;
+    const worldPerPx = (2 * halfWorldH) / h;
+
+    // Measure exact static gap between navbar bottom and #heroCard top (at scrollY = 0)
+    const navBottom = navBarEl ? (navBarEl.getBoundingClientRect().bottom) : 74;
+    const heroTopAtZero = heroCardEl ? (heroCardEl.getBoundingClientRect().top + window.scrollY) : Math.min(380, h * 0.42);
+    const padTop = 10;
+    const padBot = 14;
+    const slotTop = navBottom + padTop;
+    const slotBot = Math.max(slotTop + 140, heroTopAtZero - padBot);
+    const slotH = slotBot - slotTop;
+    const centerYPx = (slotTop + slotBot) * 0.5;
+
+    const ndcY = 1.0 - 2.0 * (centerYPx / h);
+    const worldY = ndcY * halfWorldH;
+
+    // Top-down Spike crown diameter is ~5.6 world units; fit cleanly inside slotH and viewport width
+    const maxPxSize = Math.min(slotH, w * 0.82, 460);
+    const scale = Math.max(0.36, Math.min(0.95, (maxPxSize * worldPerPx) / 5.75));
+    return { x: 0, y: worldY, scale };
+  }
+
+  let cachedHeroPose = heroSpikePose();
+  window.addEventListener('resize', () => {
+    cachedHeroPose = heroSpikePose();
+  });
+
+  tiltGroup.position.set(cachedHeroPose.x, cachedHeroPose.y, 0);
+  tiltGroup.scale.setScalar(cachedHeroPose.scale);
   tiltGroup.rotation.set(TOP_PITCH, 0, 0);
   spinGroup.rotation.set(0, spinY, 0);
 
@@ -339,6 +370,7 @@ async function initSpike() {
     }
 
     const isMobile = window.innerWidth <= 820;
+    const pose = cachedHeroPose;
     const bAct = smoothBand(scrollProgress, 0.06, 0.28);
     const bFeat = smoothBand(scrollProgress, 0.28, 0.52);
     const bRepo = smoothBand(scrollProgress, 0.54, 0.85);
@@ -347,12 +379,13 @@ async function initSpike() {
     let targetX, targetY, targetScale;
     if (isMobile) {
       targetX = 0.0;
-      targetY = THREE.MathUtils.lerp(1.56, 0.12, bAct) + (prefersReduced ? 0 : Math.sin(t * 0.55) * 0.03);
-      targetScale = THREE.MathUtils.lerp(0.64, 0.52, bAct);
+      targetY = THREE.MathUtils.lerp(pose.y, 0.08, bAct) + (prefersReduced ? 0 : Math.sin(t * 0.55) * 0.025);
+      targetScale = THREE.MathUtils.lerp(pose.scale, 0.50, bAct);
     } else {
-      targetX = 2.38 + bAct * 0.55 - bFeat * 0.55 + bRepo * 0.65;
-      targetY = 0.04 - bAct * 0.08 + (prefersReduced ? 0 : Math.sin(t * 0.55) * 0.04);
-      targetScale = 1.16 - bAct * 0.12 + bFeat * 0.05 - bRepo * 0.10;
+      // Hero: centered top crown (x=0, y=pose.y); on scroll: gently lowers & drifts right as side-profile watermark
+      targetX = THREE.MathUtils.lerp(0.0, 2.55, bAct) - bFeat * 0.55 + bRepo * 0.50;
+      targetY = THREE.MathUtils.lerp(pose.y, -0.05, bAct) + (prefersReduced ? 0 : Math.sin(t * 0.55) * 0.03);
+      targetScale = THREE.MathUtils.lerp(pose.scale, 0.96, bAct) + bFeat * 0.06 - bRepo * 0.08;
     }
 
     tiltGroup.position.x += (targetX - tiltGroup.position.x) * 0.12;
