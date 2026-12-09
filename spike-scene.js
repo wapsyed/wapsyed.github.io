@@ -1,8 +1,10 @@
 /**
- * Interactive 3D SARS-CoV-2 Prefusion Spike Protein (PDB 6VSB) — Carmine Liquid Glass Molecular Surface
- * - True Gaussian Molecular Surface (QuickSurf) generated from all 22,000 heavy atoms of PDB 6VSB
- * - Single-draw-call compact binary mesh (`assets/spike_6vsb_surface.bin`, 398 KB) for silky 60 FPS
- * - Rich Carmine Red (#960018 / #A80F27) optical Liquid Glass material + procedural Apple Studio HDR
+ * Interactive 3D SARS-CoV-2 Prefusion Spike Protein (PDB 6VSB)
+ * High-Detail Frosted Carbon Translucent Molecular Surface
+ * - High-resolution molecular surface (~74k verts, ~148k tris, 1.32 A voxel, 1.78 A Gaussian)
+ *   computed from all 22,000 heavy atoms of RCSB PDB 6VSB with baked volumetric Ambient Occlusion
+ * - Two-pass translucent Frosted Carbon material (inner back-face depth + matte satin outer shell
+ *   with Fresnel frosted-glass sheen & volumetric crevice darkening)
  * - Ultra-minimalist interaction: gentle auto-orbit, scroll parallax, cursor parallax & free 360° drag
  */
 
@@ -15,54 +17,54 @@ function createStudioEnvironment(renderer, isDark) {
   pmrem.compileEquirectangularShader();
 
   const envScene = new THREE.Scene();
-  // Deep wine-charcoal studio backdrop inside PMREM preserves rich carmine glass depth even in Light Studio!
-  envScene.background = new THREE.Color(isDark ? 0x0b0508 : 0x2b1219);
+  // Architectural neutral-carbon studio environment for smoked frosted graphite depth
+  envScene.background = new THREE.Color(isDark ? 0x0b0d12 : 0x1e222b);
 
-  // Overhead Apple Studio softbox (crisp white specular reflection across crown)
+  // Soft overhead studio diffuser (neutral crisp white to sculpt matte frosted carbon)
   const topBox = new THREE.Mesh(
-    new THREE.PlaneGeometry(18, 12),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+    new THREE.PlaneGeometry(20, 14),
+    new THREE.MeshBasicMaterial({ color: isDark ? 0xededf0 : 0xf7f7f9, side: THREE.DoubleSide })
   );
-  topBox.position.set(0, 9.5, 3.0);
+  topBox.position.set(0, 9.8, 3.2);
   topBox.rotation.x = Math.PI / 2;
   envScene.add(topBox);
 
-  // Right vertical specular light strip (sculpts liquid glass ridges)
+  // Right neutral-silver vertical softbox (crisp frosted rim along trimer ridges)
   const rightStrip = new THREE.Mesh(
-    new THREE.PlaneGeometry(5.5, 18),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+    new THREE.PlaneGeometry(6.5, 19),
+    new THREE.MeshBasicMaterial({ color: isDark ? 0xe0e2e6 : 0xf0f1f4, side: THREE.DoubleSide })
   );
-  rightStrip.position.set(10.5, 1.5, 1.5);
+  rightStrip.position.set(10.6, 1.5, 1.8);
   rightStrip.rotation.y = -Math.PI / 2;
   envScene.add(rightStrip);
 
-  // Left deep carmine-ruby fill panel (internal glass warmth without washing out to pink)
+  // Left neutral graphite architectural fill panel
   const leftPanel = new THREE.Mesh(
-    new THREE.PlaneGeometry(14, 14),
-    new THREE.MeshBasicMaterial({ color: isDark ? 0xb51d36 : 0xc42840, side: THREE.DoubleSide })
+    new THREE.PlaneGeometry(14, 15),
+    new THREE.MeshBasicMaterial({ color: isDark ? 0x45474d : 0x565960, side: THREE.DoubleSide })
   );
   leftPanel.position.set(-10.5, 2.0, 2.0);
   leftPanel.rotation.y = Math.PI / 2;
   envScene.add(leftPanel);
 
-  // Backlight panel for luminous carmine rim separation
+  // Backlight diffuser for translucent frosted-carbon edge glow
   const backPanel = new THREE.Mesh(
-    new THREE.PlaneGeometry(13, 11),
-    new THREE.MeshBasicMaterial({ color: isDark ? 0xff98aa : 0xffb8c4, side: THREE.DoubleSide })
+    new THREE.PlaneGeometry(14, 12),
+    new THREE.MeshBasicMaterial({ color: isDark ? 0xd6d8dc : 0xe8e9ed, side: THREE.DoubleSide })
   );
-  backPanel.position.set(-1.0, 2.0, -10.5);
+  backPanel.position.set(-0.8, 2.0, -10.5);
   envScene.add(backPanel);
 
-  // Deep studio floor bounce
+  // Subtle dark carbon floor bounce
   const floorPanel = new THREE.Mesh(
     new THREE.PlaneGeometry(24, 24),
-    new THREE.MeshBasicMaterial({ color: isDark ? 0x24070e : 0x45121d, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: isDark ? 0x121316 : 0x222428, side: THREE.DoubleSide })
   );
   floorPanel.position.set(0, -9.5, 0);
   floorPanel.rotation.x = -Math.PI / 2;
   envScene.add(floorPanel);
 
-  const rt = pmrem.fromScene(envScene, 0.032);
+  const rt = pmrem.fromScene(envScene, 0.05);
   pmrem.dispose();
   return rt;
 }
@@ -73,20 +75,27 @@ async function loadBinarySurface(url) {
   const buf = await res.arrayBuffer();
   const view = new DataView(buf);
 
-  const nVerts = view.getUint32(0, true);
-  const nIndices = view.getUint32(4, true);
-  const posScale = view.getFloat32(8, true);
+  const magic = view.getUint32(0, true);
+  if (magic !== 0x32465353) {
+    throw new Error('Unexpected molecular surface binary header');
+  }
+  const nVerts = view.getUint32(4, true);
+  const nIndices = view.getUint32(8, true);
+  const posScale = view.getFloat32(12, true);
 
-  let offset = 12;
+  let offset = 16;
   const posQ = new Int16Array(buf, offset, nVerts * 3);
   offset += nVerts * 3 * 2;
   const normQ = new Int8Array(buf, offset, nVerts * 3);
   offset += nVerts * 3;
-  // Align / copy uint16 indices cleanly (Int8 count may be odd!)
-  const idxBytes = new Uint8Array(buf, offset, nIndices * 2);
-  const idxCopy = new Uint8Array(nIndices * 2);
-  idxCopy.set(idxBytes);
-  const indices = new Uint16Array(idxCopy.buffer);
+  const aoQ = new Uint8Array(buf, offset, nVerts);
+  offset += nVerts;
+
+  const useU32 = nVerts >= 65535;
+  const idxByteLen = nIndices * (useU32 ? 4 : 2);
+  const idxCopy = new Uint8Array(idxByteLen);
+  idxCopy.set(new Uint8Array(buf, offset, idxByteLen));
+  const indices = useU32 ? new Uint32Array(idxCopy.buffer) : new Uint16Array(idxCopy.buffer);
 
   const positions = new Float32Array(nVerts * 3);
   const invPos = posScale / 32767.0;
@@ -96,9 +105,20 @@ async function loadBinarySurface(url) {
   const invNorm = 1.0 / 127.0;
   for (let i = 0; i < normQ.length; i++) normals[i] = normQ[i] * invNorm;
 
+  // Map volumetric Ambient Occlusion into pure neutral carbon shading per vertex
+  const colors = new Float32Array(nVerts * 3);
+  for (let i = 0; i < nVerts; i++) {
+    const ao = aoQ[i] / 255.0;
+    const shade = 0.14 + 0.86 * Math.pow(ao, 1.38);
+    colors[i * 3 + 0] = shade;
+    colors[i * 3 + 1] = shade;
+    colors[i * 3 + 2] = shade;
+  }
+
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   geo.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   geo.setIndex(new THREE.BufferAttribute(indices, 1));
   return geo;
 }
@@ -122,21 +142,21 @@ async function initSpike() {
   const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
   camera.position.set(0, 0.08, 12.6);
 
-  // Sculpted Apple Studio lighting for rich carmine glass depth
-  const hemiLight = new THREE.HemisphereLight(0xffe6eb, 0x3b0612, 0.50);
+  // Neutral studio lighting tuned for pure translucent frosted carbon & high-relief crevices
+  const hemiLight = new THREE.HemisphereLight(0xf2f3f5, 0x141518, 0.68);
   scene.add(hemiLight);
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
-  keyLight.position.set(6, 9, 9);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.25);
+  keyLight.position.set(6.5, 9.0, 9.5);
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0xffb4c4, 2.3);
-  rimLight.position.set(-8, 4.5, -6);
+  const rimLight = new THREE.DirectionalLight(0xe4e6eb, 2.45);
+  rimLight.position.set(-8.5, 4.8, -6.5);
   scene.add(rimLight);
 
-  const subGlow = new THREE.PointLight(0xc20d2a, 3.0, 18);
-  subGlow.position.set(1.5, -2.5, 5.2);
-  scene.add(subGlow);
+  const fillLight = new THREE.DirectionalLight(0x9a9ea6, 0.78);
+  fillLight.position.set(-5.0, -4.0, 6.0);
+  scene.add(fillLight);
 
   let currentEnvRT = null;
   const applyEnv = (isDark) => {
@@ -146,57 +166,83 @@ async function initSpike() {
     currentEnvRT = nextRT;
 
     renderer.toneMappingExposure = isDark ? 1.24 : 1.10;
-    hemiLight.intensity = isDark ? 0.48 : 0.45;
-    keyLight.intensity = isDark ? 2.7 : 2.35;
-    rimLight.intensity = isDark ? 2.5 : 2.1;
+    hemiLight.intensity = isDark ? 0.64 : 0.72;
+    keyLight.intensity = isDark ? 2.45 : 2.15;
+    rimLight.intensity = isDark ? 2.75 : 2.15;
   };
 
   let surfaceGeo;
   try {
-    surfaceGeo = await loadBinarySurface('assets/spike_6vsb_surface.bin');
+    surfaceGeo = await loadBinarySurface('assets/spike_6vsb_surface.bin?v=2');
   } catch (err) {
-    console.error('Failed to load PDB 6VSB molecular surface:', err);
+    console.error('Failed to load HD PDB 6VSB molecular surface:', err);
     return;
   }
 
-  // Deep Carmine Red (#960018) Liquid Glass Physical Material (1 draw call!)
-  const carmineGlass = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#8f0018'), // Deep Carmine Red
-    emissive: new THREE.Color('#280008'),
-    emissiveIntensity: 0.28,
-    metalness: 0.12,
-    roughness: 0.08,
-    ior: 1.55,
-    reflectivity: 1.0,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.03,
-    iridescence: 0.25,
-    iridescenceIOR: 1.42,
-    iridescenceThicknessRange: [180, 420],
-    sheen: 0.72,
-    sheenRoughness: 0.24,
-    sheenColor: new THREE.Color('#d62442'),
-    envMapIntensity: 1.9,
+  // Pass 1: Translucent smoked-carbon inner back-face (reveals internal volumetric structure)
+  const carbonInnerMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#181a1e'),
+    vertexColors: true,
+    metalness: 0.08,
+    roughness: 0.70,
+    transparent: true,
+    opacity: 0.28,
+    depthWrite: false,
+    side: THREE.BackSide,
+    envMapIntensity: 0.85,
+  });
+
+  // Pass 2: Translucent Frosted Carbon outer shell (matte frosted roughness + neutral silver Fresnel)
+  const carbonOuterMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#1d1f24'),
+    emissive: new THREE.Color('#07080a'),
+    emissiveIntensity: 0.14,
+    vertexColors: true,
+    metalness: 0.20,
+    roughness: 0.52,
+    ior: 1.46,
+    reflectivity: 0.62,
+    clearcoat: 0.12,
+    clearcoatRoughness: 0.58,
+    sheen: 0.96,
+    sheenRoughness: 0.56,
+    sheenColor: new THREE.Color('#d2d5dc'),
+    transparent: true,
+    opacity: 0.64,
+    depthWrite: true,
+    side: THREE.FrontSide,
+    envMapIntensity: 1.45,
   });
 
   function syncMaterialTheme(isDark) {
     applyEnv(isDark);
     if (isDark) {
-      carmineGlass.color.set('#9e0620');
-      carmineGlass.emissive.set('#36020b');
-      carmineGlass.emissiveIntensity = 0.36;
-      carmineGlass.envMapIntensity = 2.15;
+      carbonInnerMat.color.set('#26282e');
+      carbonInnerMat.opacity = 0.30;
+      carbonOuterMat.color.set('#2c2f36');
+      carbonOuterMat.emissive.set('#101114');
+      carbonOuterMat.emissiveIntensity = 0.22;
+      carbonOuterMat.sheenColor.set('#e2e4e9');
+      carbonOuterMat.opacity = 0.68;
+      carbonOuterMat.envMapIntensity = 1.78;
     } else {
-      carmineGlass.color.set('#870016');
-      carmineGlass.emissive.set('#220006');
-      carmineGlass.emissiveIntensity = 0.24;
-      carmineGlass.envMapIntensity = 1.80;
+      carbonInnerMat.color.set('#17191d');
+      carbonInnerMat.opacity = 0.25;
+      carbonOuterMat.color.set('#1d1f24');
+      carbonOuterMat.emissive.set('#060708');
+      carbonOuterMat.emissiveIntensity = 0.12;
+      carbonOuterMat.sheenColor.set('#d2d5dc');
+      carbonOuterMat.opacity = 0.64;
+      carbonOuterMat.envMapIntensity = 1.42;
     }
   }
 
   const spikeRoot = new THREE.Group();
-  const spikeMesh = new THREE.Mesh(surfaceGeo, carmineGlass);
-  spikeRoot.add(spikeMesh);
+  const innerMesh = new THREE.Mesh(surfaceGeo, carbonInnerMat);
+  innerMesh.renderOrder = 1;
+  const outerMesh = new THREE.Mesh(surfaceGeo, carbonOuterMat);
+  outerMesh.renderOrder = 2;
+  spikeRoot.add(innerMesh, outerMesh);
   scene.add(spikeRoot);
 
   syncMaterialTheme(document.documentElement.dataset.theme === 'dark');
@@ -254,10 +300,10 @@ async function initSpike() {
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
-  // Instant frame-0 framing
-  const isMobileInit = window.innerWidth < 820;
-  spikeRoot.position.set(isMobileInit ? 0 : 2.15, isMobileInit ? 0.55 : 0.02, 0);
-  spikeRoot.scale.setScalar(isMobileInit ? 0.84 : 1.10);
+  // Instant frame-0 framing (desktop preserved; mobile frames Spike cleanly between navbar & Hero card)
+  const isMobileInit = window.innerWidth <= 820;
+  spikeRoot.position.set(isMobileInit ? 0 : 2.15, isMobileInit ? 1.38 : 0.02, 0);
+  spikeRoot.scale.setScalar(isMobileInit ? 0.56 : 1.10);
   spikeRoot.rotation.set(userRotX, userRotY, 0);
 
   const clock = new THREE.Clock();
@@ -275,12 +321,16 @@ async function initSpike() {
       userRotX = Math.max(-1.05, Math.min(1.05, userRotX + velX));
     }
 
-    const isMobile = window.innerWidth < 820;
+    const isMobile = window.innerWidth <= 820;
     const targetX = isMobile
       ? 0.0
       : THREE.MathUtils.lerp(2.15, 0.12, Math.min(1, scrollProgress * 1.35));
-    const targetY = THREE.MathUtils.lerp(isMobile ? 0.55 : 0.02, -0.32, scrollProgress) + Math.sin(t * 0.7) * 0.07;
-    const targetScale = isMobile ? 0.84 : THREE.MathUtils.lerp(1.10, 1.00, scrollProgress);
+    const targetY = isMobile
+      ? THREE.MathUtils.lerp(1.38, 0.08, Math.min(1, scrollProgress * 1.6)) + Math.sin(t * 0.7) * 0.05
+      : THREE.MathUtils.lerp(0.02, -0.32, scrollProgress) + Math.sin(t * 0.7) * 0.07;
+    const targetScale = isMobile
+      ? THREE.MathUtils.lerp(0.56, 0.52, scrollProgress)
+      : THREE.MathUtils.lerp(1.10, 1.00, scrollProgress);
 
     spikeRoot.position.x += (targetX - spikeRoot.position.x) * 0.06;
     spikeRoot.position.y += (targetY - spikeRoot.position.y) * 0.06;
