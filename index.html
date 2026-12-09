@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23F8F7F4'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='%23B81D24'/%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="styles.css"/>
 </head>
 <body id="top">
@@ -17,10 +17,10 @@
 <div class="atmosphere-layer" aria-hidden="true"></div>
 <div class="grain-layer" aria-hidden="true"></div>
 
-<!-- Plane 1: Ambient Rotating 3D SARS-CoV-2 Spike Trimer (PDB 6VSB) in David Goodsell Illustrative Style -->
+<!-- Plane 1: Ambient Rotating 3D SARS-CoV-2 Spike Trimer (PDB 6VSB) in David Goodsell Style (Top-Down -> Side Profile) -->
 <canvas id="spike-stage" aria-hidden="true"></canvas>
 
-<!-- Plane 2: Editorial Noir Light / Dark + Squared Liquid Glass Surfaces -->
+<!-- Plane 2: Ultra-Lean Editorial Noir Light / Dark (Liquid Glass reserved for Nav + Featured Skill) -->
 <div class="page-shell">
   <div class="nav-wrap">
     <header class="nav-bar">
@@ -47,7 +47,7 @@
   </div>
 
   <main class="wrap">
-    <!-- Act 1: Editorial Monograph Profile Hero (Live Synced with GitHub) -->
+    <!-- Act 1: Editorial Monograph Profile Hero (Full First Screen, Live Synced with GitHub) -->
     <section class="hero" data-act="hero">
       <div class="hero-card" id="heroCard">
         <div class="profile-head">
@@ -100,24 +100,12 @@
           </a>
         </nav>
 
-        <dl class="focus-strip" aria-label="Research and communication focus">
-          <div class="focus-item">
-            <dt>01</dt>
-            <dd>Systems Vaccinology</dd>
-          </div>
-          <div class="focus-item">
-            <dt>02</dt>
-            <dd>Multi-Omic Translation</dd>
-          </div>
-          <div class="focus-item">
-            <dt>03</dt>
-            <dd>Scientific Visualization &amp; AI</dd>
-          </div>
-          <div class="focus-item">
-            <dt>04</dt>
-            <dd>Science Communication</dd>
-          </div>
-        </dl>
+        <ul class="focus-list" aria-label="Research and communication focus">
+          <li>Systems Vaccinology</li>
+          <li>Multi-Omic Translation</li>
+          <li>Scientific Visualization &amp; AI</li>
+          <li>Science Communication</li>
+        </ul>
 
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://wapsyed.github.io/nature-news-and-views-style/">
@@ -129,18 +117,18 @@
       </div>
     </section>
 
-    <!-- Act 2: GitHub Activity (Editorial Heatmap in Grey + Nature Crimson + Recent Pushes) -->
+    <!-- Act 2: GitHub Activity (Pure Editorial Typography + Hairlines, No Boxed Card) -->
     <section class="activity-section" id="activity" data-act="activity" aria-labelledby="activity-heading">
       <div class="section-head">
         <h2 id="activity-heading">GitHub Activity</h2>
         <span class="section-meta" id="activityMeta">1,004 contributions · last 12 months</span>
       </div>
 
-      <div class="glass-surface activity-card">
+      <div class="activity-band">
         <div class="activity-heatmap-pane">
           <div class="pane-head">
-            <span class="pane-title">Contribution Calendar</span>
-            <span class="pane-note" id="heatmapReadout">Last 34 weeks · hover a day to inspect</span>
+            <h3 class="pane-title">Contribution Calendar</h3>
+            <span class="pane-note" id="heatmapReadout">Last 34 weeks · hover a day</span>
           </div>
           <div class="heatmap-scroll">
             <div class="heatmap-months" id="heatmapMonths" aria-hidden="true"></div>
@@ -162,7 +150,7 @@
 
         <div class="activity-feed-pane">
           <div class="pane-head">
-            <span class="pane-title">Recently Active</span>
+            <h3 class="pane-title">Recently Active</h3>
             <a class="pane-link" href="https://github.com/wapsyed?tab=repositories" target="_blank" rel="noopener">
               <span>All repos</span>
               <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
@@ -173,7 +161,7 @@
       </div>
     </section>
 
-    <!-- Act 3: Featured Editorial Showcase (Squared Subtle-Radius Liquid Glass, Hairline Spec Column) -->
+    <!-- Act 3: Featured Showcase (The Singular Liquid Glass Architectural Surface) -->
     <section class="featured-section" data-act="featured" aria-labelledby="featured-heading">
       <div class="section-head">
         <h2 id="featured-heading">Featured Skill &amp; Design System</h2>
@@ -222,7 +210,7 @@
       </article>
     </section>
 
-    <!-- Act 4: Open-Source Repositories -->
+    <!-- Act 4: Open-Source Repositories (Editorial Typographic Index with Hairline Rows) -->
     <section class="repos-section" id="repositories" data-act="repositories" aria-labelledby="repos-heading">
       <div class="section-head">
         <h2 id="repos-heading">Open-Source Repositories</h2>
@@ -240,25 +228,26 @@
         </div>
       </div>
 
-      <div class="repo-grid" id="repoGrid"></div>
+      <div class="repo-index" id="repoGrid"></div>
     </section>
 
-    <!-- Act 5: Resolved Closing Monograph -->
-    <footer class="glass-surface closing-monograph" data-act="close">
-      <div class="closing-primary">
-        <h2>Built for reproducible science and visual clarity.</h2>
-        <p>Every workflow, atlas, and design tool here is open-source and maintained on GitHub by Wasim Syed.</p>
+    <!-- Act 5: Pure Editorial Colophon (Human Voice, Hairline Rule, No Boxed Card) -->
+    <footer class="editorial-colophon" data-act="close">
+      <div class="colophon-main">
+        <h2>Wasim Syed</h2>
+        <p>PhD student in Biotechnology at ICB-USP and Pharmacy-Biochemistry graduate from FCFRP-USP. Open to scientific collaborations and public communication on vaccines.</p>
       </div>
-      <div class="closing-actions">
-        <a class="btn btn-primary btn-sm" href="https://github.com/wapsyed" target="_blank" rel="noopener">
-          <span>GitHub Profile</span>
-          <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
-        </a>
-        <a class="btn btn-sm" href="#top" id="backToTop">Back to Top</a>
+      <div class="colophon-links">
+        <a href="https://github.com/wapsyed" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.instagram.com/dr.wasimvacinas/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://orcid.org/0000-0002-2032-3902" target="_blank" rel="noopener">ORCID</a>
+        <a href="http://lattes.cnpq.br/8623018285245680" target="_blank" rel="noopener">Lattes</a>
+        <a href="https://bv.fapesp.br/pt/pesquisador/715494/wasim-aluisio-prates-syed/" target="_blank" rel="noopener">FAPESP</a>
+        <a href="#top" id="backToTop" class="colophon-top">Top ↑</a>
       </div>
-      <div class="closing-meta">
-        <span><strong>Wasim Syed</strong> (@wapsyed) · University of São Paulo</span>
-        <span>Backdrop: SARS-CoV-2 prefusion Spike (<code>PDB 6VSB</code>, Goodsell illustrative rendering)</span>
+      <div class="colophon-note">
+        <span>@wapsyed · São Paulo, Brazil</span>
+        <span>Structure: SARS-CoV-2 prefusion Spike (<code>PDB 6VSB</code>), Goodsell-style molecular rendering</span>
       </div>
     </footer>
   </main>
@@ -294,46 +283,21 @@ document.getElementById('backToTop').addEventListener('click', (e) => {
   window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });
 
-// Subtle specular sheen following fine pointers only
+// Subtle specular sheen on the singular Liquid Glass featured card (fine pointers only)
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  document.addEventListener('pointermove', (e) => {
-    const card = e.target.closest && e.target.closest('.glass-surface');
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  }, { passive: true });
-}
-
-// Scroll-Craft Hero differential parallax & gentle Featured entrance
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const heroCard = document.getElementById('heroCard');
-const featuredCard = document.getElementById('featuredCard');
-const atmosphereEl = document.querySelector('.atmosphere-layer');
-
-function syncScrollChoreography() {
-  const sy = window.scrollY;
-  const vh = Math.max(1, window.innerHeight);
-  const heroP = Math.min(1, Math.max(0, sy / (vh * 0.72)));
-
-  if (!prefersReducedMotion && window.innerWidth > 820) {
-    if (heroCard) {
-      heroCard.style.transform = `translate3d(0, ${(heroP * -22).toFixed(1)}px, 0)`;
-      heroCard.style.opacity = (1 - heroP * 0.14).toFixed(3);
-    }
-    if (atmosphereEl) {
-      atmosphereEl.style.transform = `translate3d(0, ${(sy * -0.05).toFixed(1)}px, 0)`;
-    }
-  } else {
-    if (heroCard) { heroCard.style.transform = ''; heroCard.style.opacity = ''; }
-    if (atmosphereEl) { atmosphereEl.style.transform = ''; }
+  const featuredEl = document.getElementById('featuredCard');
+  if (featuredEl) {
+    featuredEl.addEventListener('pointermove', (e) => {
+      const r = featuredEl.getBoundingClientRect();
+      featuredEl.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      featuredEl.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
   }
 }
 
-syncScrollChoreography();
-window.addEventListener('scroll', syncScrollChoreography, { passive: true });
-window.addEventListener('resize', syncScrollChoreography, { passive: true });
-
+// Gentle entrance for Featured card (zero permanent will-change at rest)
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const featuredCard = document.getElementById('featuredCard');
 if (!prefersReducedMotion && featuredCard && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -436,7 +400,7 @@ function renderRecentActivity(list) {
   }).join("");
 }
 
-// Editorial Contribution Heatmap (Grey + Deep Nature Crimson, zero GitHub green)
+// Editorial Contribution Heatmap (Grey -> Deep Nature Crimson, zero GitHub green)
 const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
 function contribLevel(c) {
@@ -495,7 +459,7 @@ function renderHeatmap(data, liveUpdated) {
     sourceEl.textContent = "Live synced with GitHub public events";
   }
 
-  const defaultReadout = `Last ${weeks.length} weeks · hover a day to inspect`;
+  const defaultReadout = `Last ${weeks.length} weeks · hover a day`;
   readout.textContent = defaultReadout;
   grid.onmouseover = (e) => {
     const cell = e.target.closest && e.target.closest(".hm-cell[data-tip]");
@@ -515,7 +479,6 @@ fetch("assets/github-activity.json?v=1")
     if (!calData) return;
     renderHeatmap(calData, false);
 
-    // Overlay recent public GitHub events live without external proxy services
     fetch("https://api.github.com/users/wapsyed/events/public?per_page=100", {
       headers: { "Accept": "application/vnd.github+json" }
     })
@@ -600,7 +563,7 @@ function renderRepos() {
   const grid = document.getElementById("repoGrid");
   if (!filtered.length) {
     grid.innerHTML = `
-      <div class="glass-surface repo-empty">
+      <div class="repo-empty">
         <p>No repositories match <strong>${esc(q || activeLang)}</strong>.</p>
         <button type="button" class="btn btn-sm" id="resetFilterBtn">Reset Filters</button>
       </div>`;
@@ -608,31 +571,33 @@ function renderRepos() {
     return;
   }
 
-  const useLeadSpan = activeLang === "All" && !q && filtered.length >= 4 && filtered.length % 2 === 1;
-
-  grid.innerHTML = filtered.map((r, idx) => {
+  grid.innerHTML = filtered.map(r => {
     const year = r.updated_at ? new Date(r.updated_at).getFullYear() : "";
     const home = cleanUrl(r.homepage);
     const desc = r.description && r.description.trim()
       ? `<p class="repo-desc">${esc(r.description)}</p>`
-      : `<p class="repo-desc empty">Open-source scientific repository on GitHub.</p>`;
-    const tags = [];
-    if (r.language) tags.push(`<span class="tag lang">${esc(r.language)}</span>`);
-    if (r.stargazers_count > 0) tags.push(`<span class="tag star">${ICON_STAR}<span>${r.stargazers_count}</span></span>`);
-    (r.topics || []).slice(0, 3).forEach(t => tags.push(`<span class="tag">${esc(t)}</span>`));
+      : `<p class="repo-desc empty">Open-source repository on GitHub.</p>`;
+    const metaBits = [];
+    if (r.language) metaBits.push(`<span class="repo-lang">${esc(r.language)}</span>`);
+    if (r.stargazers_count > 0) metaBits.push(`<span class="repo-star">${ICON_STAR}<span>${r.stargazers_count}</span></span>`);
+    (r.topics || []).slice(0, 3).forEach(t => metaBits.push(`<span class="repo-topic">${esc(t)}</span>`));
 
-    const spanCls = (useLeadSpan && idx === 0) ? " repo-card--lead" : "";
     return `
-      <article class="glass-surface repo-card${spanCls}">
-        <div class="repo-top">
-          <a class="repo-name" href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name)}</a>
-          <span class="repo-year">${year}</span>
+      <article class="repo-row">
+        <div class="repo-primary">
+          <div class="repo-title-line">
+            <a class="repo-name" href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name)}</a>
+            <span class="repo-year-mobile">${year}</span>
+          </div>
+          ${desc}
+          ${metaBits.length ? `<div class="repo-meta-line">${metaBits.join("")}</div>` : ""}
         </div>
-        ${desc}
-        <div class="repo-tags">${tags.join("")}</div>
-        <div class="repo-foot">
-          <a class="repo-link" href="${esc(r.html_url)}" target="_blank" rel="noopener"><span>Repository</span>${ICON_EXT}</a>
-          ${home ? `<a class="repo-link secondary" href="${esc(home)}" target="_blank" rel="noopener"><span>Live Site</span>${ICON_EXT}</a>` : ""}
+        <div class="repo-aside">
+          <span class="repo-year">${year}</span>
+          <div class="repo-links">
+            <a class="repo-link" href="${esc(r.html_url)}" target="_blank" rel="noopener"><span>Repository</span>${ICON_EXT}</a>
+            ${home ? `<a class="repo-link secondary" href="${esc(home)}" target="_blank" rel="noopener"><span>Live Site</span>${ICON_EXT}</a>` : ""}
+          </div>
         </div>
       </article>
     `;

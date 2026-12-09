@@ -258,7 +258,10 @@ async function initSpike() {
     }
   }
 
-  const spikeRoot = new THREE.Group();
+  // Hierarchy: tiltGroup controls top-down -> side-profile pitch; spinGroup rotates around trimer C3 axis (+Y)
+  const tiltGroup = new THREE.Group();
+  const spinGroup = new THREE.Group();
+
   const cartOutline = new THREE.Mesh(cartGeo, cartOutlineMat);
   cartOutline.renderOrder = 1;
   const cartMesh = new THREE.Mesh(cartGeo, cartFillMat);
@@ -268,8 +271,9 @@ async function initSpike() {
   const surfMesh = new THREE.Mesh(surfGeo, surfMat);
   surfMesh.renderOrder = 4;
 
-  spikeRoot.add(cartOutline, cartMesh, surfDepth, surfMesh);
-  scene.add(spikeRoot);
+  spinGroup.add(cartOutline, cartMesh, surfDepth, surfMesh);
+  tiltGroup.add(spinGroup);
+  scene.add(tiltGroup);
 
   syncTheme(document.documentElement.dataset.theme === 'dark');
   window.addEventListener('wapsyed-theme-change', (ev) => {
@@ -278,10 +282,23 @@ async function initSpike() {
 
   // Scroll framing (ambient rotation only — non-interactive)
   let scrollProgress = 0;
+  function computeScrollOpacity(p, isMobile) {
+    const bLeaveHero = smoothBand(p, 0.04, 0.20);
+    const bFeat = smoothBand(p, 0.30, 0.44) * (1 - smoothBand(p, 0.50, 0.64));
+    if (isMobile) {
+      return Math.min(1.0, Math.max(0.06, 1.0 - bLeaveHero * 0.94 + bFeat * 0.12));
+    }
+    // 1.00 in Hero, whisper-quiet 0.13 watermark over pure-typography Activity/Repos/Colophon, 0.38 behind frosted Featured Glass
+    return Math.min(1.0, Math.max(0.13, 1.0 - bLeaveHero * 0.87 + bFeat * 0.25));
+  }
+
   const updateScroll = () => {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     scrollProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    const op = computeScrollOpacity(scrollProgress, window.innerWidth <= 820);
+    canvas.style.opacity = op.toFixed(3);
   };
+  canvas.style.transition = 'opacity 0.32s ease-out';
   updateScroll();
   window.addEventListener('scroll', updateScroll, { passive: true });
 
@@ -289,14 +306,19 @@ async function initSpike() {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    updateScroll();
   });
 
-  let rotY = -0.35;
-  const BASE_PITCH = 0.12;
+  // Start with top-down S1 crown (3-fold RBD apex facing camera: +Y rotated toward +Z)
+  const TOP_PITCH = 1.46;
+  const SIDE_PITCH = 0.14;
+  let spinY = 0.25;
   const isMobileInit = window.innerWidth <= 820;
-  spikeRoot.position.set(isMobileInit ? 0 : 2.25, isMobileInit ? 1.40 : 0.04, 0);
-  spikeRoot.scale.setScalar(isMobileInit ? 0.56 : 1.08);
-  spikeRoot.rotation.set(BASE_PITCH, rotY, 0);
+
+  tiltGroup.position.set(isMobileInit ? 0 : 2.38, isMobileInit ? 1.56 : 0.04, 0);
+  tiltGroup.scale.setScalar(isMobileInit ? 0.64 : 1.16);
+  tiltGroup.rotation.set(TOP_PITCH, 0, 0);
+  spinGroup.rotation.set(0, spinY, 0);
 
   const clock = new THREE.Clock();
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -313,33 +335,35 @@ async function initSpike() {
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
     if (!prefersReduced) {
-      rotY += dt * 0.14;
+      spinY += dt * 0.16;
     }
 
     const isMobile = window.innerWidth <= 820;
-    const bFeat = smoothBand(scrollProgress, 0.06, 0.34);
-    const bRepo = smoothBand(scrollProgress, 0.38, 0.72);
-    const bClose = smoothBand(scrollProgress, 0.78, 1.00);
+    const bAct = smoothBand(scrollProgress, 0.06, 0.28);
+    const bFeat = smoothBand(scrollProgress, 0.28, 0.52);
+    const bRepo = smoothBand(scrollProgress, 0.54, 0.85);
+    const bTilt = smoothBand(scrollProgress, 0.06, 0.55);
 
     let targetX, targetY, targetScale;
     if (isMobile) {
       targetX = 0.0;
-      targetY = THREE.MathUtils.lerp(1.40, 0.08, bFeat) + (prefersReduced ? 0 : Math.sin(t * 0.6) * 0.035);
-      targetScale = THREE.MathUtils.lerp(0.56, 0.50, bRepo);
+      targetY = THREE.MathUtils.lerp(1.56, 0.12, bAct) + (prefersReduced ? 0 : Math.sin(t * 0.55) * 0.03);
+      targetScale = THREE.MathUtils.lerp(0.64, 0.52, bAct);
     } else {
-      targetX = 2.25 - bFeat * 1.45 - bRepo * 0.75 + bClose * 1.15;
-      targetY = 0.04 - bFeat * 0.14 - bRepo * 0.12 + bClose * 0.20 + (prefersReduced ? 0 : Math.sin(t * 0.6) * 0.045);
-      targetScale = 1.08 + bFeat * 0.05 - bRepo * 0.16 + bClose * 0.06;
+      targetX = 2.38 + bAct * 0.55 - bFeat * 0.55 + bRepo * 0.65;
+      targetY = 0.04 - bAct * 0.08 + (prefersReduced ? 0 : Math.sin(t * 0.55) * 0.04);
+      targetScale = 1.16 - bAct * 0.12 + bFeat * 0.05 - bRepo * 0.10;
     }
 
-    spikeRoot.position.x += (targetX - spikeRoot.position.x) * 0.06;
-    spikeRoot.position.y += (targetY - spikeRoot.position.y) * 0.06;
-    spikeRoot.scale.setScalar(spikeRoot.scale.x + (targetScale - spikeRoot.scale.x) * 0.06);
+    tiltGroup.position.x += (targetX - tiltGroup.position.x) * 0.12;
+    tiltGroup.position.y += (targetY - tiltGroup.position.y) * 0.12;
+    tiltGroup.scale.setScalar(tiltGroup.scale.x + (targetScale - tiltGroup.scale.x) * 0.12);
 
-    const targetRotY = rotY + bFeat * 0.65 + bRepo * 0.55;
-    const targetRotX = BASE_PITCH + bFeat * 0.10 - bRepo * 0.06;
-    spikeRoot.rotation.y += (targetRotY - spikeRoot.rotation.y) * 0.08;
-    spikeRoot.rotation.x += (targetRotX - spikeRoot.rotation.x) * 0.08;
+    const targetPitch = THREE.MathUtils.lerp(TOP_PITCH, SIDE_PITCH, bTilt);
+    tiltGroup.rotation.x += (targetPitch - tiltGroup.rotation.x) * 0.14;
+
+    const targetSpinY = spinY + bTilt * 0.55;
+    spinGroup.rotation.y += (targetSpinY - spinGroup.rotation.y) * 0.12;
 
     renderer.render(scene, camera);
   }
