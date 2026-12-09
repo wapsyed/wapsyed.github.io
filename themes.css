@@ -50,11 +50,11 @@
   --display-track: -0.038em;
   --display-leading: 1.02;
 
-  --radius-xl: 26px;
-  --radius-lg: 20px;
-  --radius-pill: 999px;
-  --btn-radius: 999px;
-  --nav-radius: 999px;
+  --radius-xl: 8px;
+  --radius-lg: 6px;
+  --radius-pill: 4px;
+  --btn-radius: 5px;
+  --nav-radius: 8px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   color-scheme: light;
 }
