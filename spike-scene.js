@@ -309,7 +309,7 @@ async function initSpike() {
     updateScroll();
   });
 
-  // Start with top-down S1 crown centered in the exact viewport slot between .nav-bar and #heroCard
+  // Start with monumental full-width top-down S1 crown bleeding from the top edge down to just above #heroCard
   const TOP_PITCH = 1.46;
   const SIDE_PITCH = 0.14;
   let spinY = 0.25;
@@ -322,22 +322,29 @@ async function initSpike() {
     const halfWorldH = Math.tan((camera.fov * Math.PI) / 360) * CAM_Z;
     const worldPerPx = (2 * halfWorldH) / h;
 
-    // Measure exact static gap between navbar bottom and #heroCard top (at scrollY = 0)
-    const navBottom = navBarEl ? (navBarEl.getBoundingClientRect().bottom) : 74;
-    const heroTopAtZero = heroCardEl ? (heroCardEl.getBoundingClientRect().top + window.scrollY) : Math.min(380, h * 0.42);
-    const padTop = 10;
-    const padBot = 14;
-    const slotTop = navBottom + padTop;
-    const slotBot = Math.max(slotTop + 140, heroTopAtZero - padBot);
-    const slotH = slotBot - slotTop;
-    const centerYPx = (slotTop + slotBot) * 0.5;
+    // Monumental width: full dramatic top-bleed crown spanning ~85-106% width on mobile/portrait
+    // and balanced broad monumental crown (~78% width) on wide landscape monitors so most of the S1 crown is visible
+    const isLandscapeDesktop = w > 820 && w > h;
+    const targetWidthPx = w <= 820
+      ? w * 1.06
+      : (isLandscapeDesktop ? Math.min(w * 0.72, 1020) : Math.min(w * 0.90, 1180));
+    const maxScale = isLandscapeDesktop ? 1.38 : 2.05;
 
-    const ndcY = 1.0 - 2.0 * (centerYPx / h);
-    const worldY = ndcY * halfWorldH;
+    // Measured top-down S1 crown diameter ~4.75 model units
+    const scale = Math.max(0.55, Math.min(maxScale, (targetWidthPx * worldPerPx) / 4.75));
 
-    // Top-down Spike crown diameter is ~5.6 world units; fit cleanly inside slotH and viewport width
-    const maxPxSize = Math.min(slotH, w * 0.82, 460);
-    const scale = Math.max(0.36, Math.min(0.95, (maxPxSize * worldPerPx) / 5.75));
+    // Anchor the lowest lobe cleanly above #heroCard so the upper crown bleeds editorially off the top edge
+    const heroTopAtZero = heroCardEl
+      ? (heroCardEl.getBoundingClientRect().top + window.scrollY)
+      : Math.min(390, h * 0.42);
+    const padAboveHero = w <= 820 ? 18 : 20;
+    const bottomLinePx = Math.max(150, heroTopAtZero - padAboveHero);
+    const bottomNdcY = 1.0 - 2.0 * (bottomLinePx / h);
+    const bottomWorldY = bottomNdcY * halfWorldH;
+
+    const crownRimOffset = (isLandscapeDesktop ? 2.26 : 2.40) * scale;
+    const worldY = bottomWorldY + crownRimOffset;
+
     return { x: 0, y: worldY, scale };
   }
 
@@ -366,7 +373,7 @@ async function initSpike() {
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
     if (!prefersReduced) {
-      spinY += dt * 0.16;
+      spinY += dt * 0.14;
     }
 
     const isMobile = window.innerWidth <= 820;
@@ -379,18 +386,26 @@ async function initSpike() {
     let targetX, targetY, targetScale;
     if (isMobile) {
       targetX = 0.0;
-      targetY = THREE.MathUtils.lerp(pose.y, 0.08, bAct) + (prefersReduced ? 0 : Math.sin(t * 0.55) * 0.025);
-      targetScale = THREE.MathUtils.lerp(pose.scale, 0.50, bAct);
+      targetY = THREE.MathUtils.lerp(pose.y, 0.08, bAct) + (prefersReduced ? 0 : Math.sin(t * 0.5) * 0.025);
+      targetScale = THREE.MathUtils.lerp(pose.scale, 0.54, bAct);
     } else {
-      // Hero: centered top crown (x=0, y=pose.y); on scroll: gently lowers & drifts right as side-profile watermark
+      // Hero: monumental top-bleed crown; on scroll: gently lowers & drifts right as side-profile watermark
       targetX = THREE.MathUtils.lerp(0.0, 2.55, bAct) - bFeat * 0.55 + bRepo * 0.50;
-      targetY = THREE.MathUtils.lerp(pose.y, -0.05, bAct) + (prefersReduced ? 0 : Math.sin(t * 0.55) * 0.03);
+      targetY = THREE.MathUtils.lerp(pose.y, -0.05, bAct) + (prefersReduced ? 0 : Math.sin(t * 0.5) * 0.03);
       targetScale = THREE.MathUtils.lerp(pose.scale, 0.96, bAct) + bFeat * 0.06 - bRepo * 0.08;
     }
 
     tiltGroup.position.x += (targetX - tiltGroup.position.x) * 0.12;
     tiltGroup.position.y += (targetY - tiltGroup.position.y) * 0.12;
-    tiltGroup.scale.setScalar(tiltGroup.scale.x + (targetScale - tiltGroup.scale.x) * 0.12);
+    const nextScale = tiltGroup.scale.x + (targetScale - tiltGroup.scale.x) * 0.12;
+    tiltGroup.scale.setScalar(nextScale);
+
+    // Keep Goodsell atmospheric depth-cueing calibrated across monumental hero zoom & watermark scroll scale
+    const depthSpan = Math.max(2.6, 2.6 * nextScale);
+    cartFillMat.uniforms.uNearZ.value = CAM_Z - depthSpan;
+    cartFillMat.uniforms.uFarZ.value = CAM_Z + depthSpan * 1.25;
+    cartOutlineMat.uniforms.uNearZ.value = CAM_Z - depthSpan;
+    cartOutlineMat.uniforms.uFarZ.value = CAM_Z + depthSpan * 1.25;
 
     const targetPitch = THREE.MathUtils.lerp(TOP_PITCH, SIDE_PITCH, bTilt);
     tiltGroup.rotation.x += (targetPitch - tiltGroup.rotation.x) * 0.14;
