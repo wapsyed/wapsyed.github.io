@@ -98,9 +98,9 @@
         </ul>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://wapsyed.github.io/nature-news-and-views-style/">
-            <span>Explore Nature Skill</span>
-            <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg>
+          <a class="btn btn-primary" href="#projects">
+            <span>Main Projects</span>
+            <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M4 8.5l4 4 4-4"/></svg>
           </a>
           <a class="btn" href="#repositories">Browse Repositories</a>
         </div>
@@ -151,11 +151,11 @@
       </div>
     </section>
 
-    <!-- Act 3: Featured Showcase (The Singular Liquid Glass Architectural Surface) -->
-    <section class="featured-section" data-act="featured" aria-labelledby="featured-heading">
+    <!-- Act 3: Main Projects (Asymmetric Squared 8px Liquid Glass Showcase) -->
+    <section class="featured-section" id="projects" data-act="featured" aria-labelledby="featured-heading">
       <div class="section-head">
-        <h2 id="featured-heading">Featured Skill &amp; Design System</h2>
-        <span class="section-meta">wapsyed/nature-news-and-views-style</span>
+        <h2 id="featured-heading">Main Projects</h2>
+        <span class="section-meta">3 selected works</span>
       </div>
 
       <article class="glass-surface featured-card" id="featuredCard">
@@ -166,7 +166,7 @@
           </p>
           <div class="featured-actions">
             <a class="btn btn-primary btn-sm" href="https://wapsyed.github.io/nature-news-and-views-style/">
-              <span>Explore Nature Skill</span>
+              <span>Interactive Guide</span>
               <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg>
             </a>
             <a class="btn btn-sm" href="https://wapsyed.github.io/nature-news-and-views-style/assets/Nature_News_and_Views_Design_System.pdf">
@@ -194,10 +194,70 @@
             <div><dt>Formats</dt><dd>Art, .pptx, Charts, 4:5, Video, Decks</dd></div>
             <div><dt>ColorBrewer</dt><dd>4 Python matplotlib SVGs</dd></div>
             <div><dt>Booklet</dt><dd>A4 Landscape, 0 Raster</dd></div>
-            <div><dt>Platforms</dt><dd>Gemini, Antigravity, Any AI</dd></div>
+            <div><dt>Install</dt><dd>Gemini Gem (GitHub Auto-Load)</dd></div>
           </dl>
         </div>
       </article>
+
+      <div class="projects-pair">
+        <article class="glass-surface project-card">
+          <div class="project-top">
+            <h3>COVID-19 Vaccination Atlas</h3>
+            <span class="project-venue">npj Vaccines · 2025</span>
+          </div>
+          <p>
+            Integrative systems vaccinology analysis of <strong>681 bulk RNA-seq samples from 343 participants</strong> across five COVID-19 vaccine platforms (BBIBP-CorV, ZF2001, ChAdOx1, mRNA-1273, BNT162b2) and SARS-CoV-2 infection, identifying transcriptional markers including <em>LHFPL2</em>, <em>FYN</em>, and <em>TYMP</em>.
+          </p>
+          <dl class="spec-list project-specs">
+            <div><dt>Cohort</dt><dd>681 RNA-seq · 343 participants</dd></div>
+            <div><dt>Scope</dt><dd>5 COVID-19 + 13 other vaccines</dd></div>
+            <div><dt>Stack</dt><dd>R · Shiny · Systems Vaccinology</dd></div>
+          </dl>
+          <div class="project-actions">
+            <a class="repo-link" href="https://github.com/wapsyed/covidvax_atlas" target="_blank" rel="noopener">
+              <span>GitHub Repo</span>
+              <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
+            </a>
+            <a class="repo-link secondary" href="https://doi.org/10.1038/s41541-025-01148-3" target="_blank" rel="noopener">
+              <span>Paper</span>
+              <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
+            </a>
+            <a class="repo-link secondary" href="https://wapsyed.shinyapps.io/Interactive_CovidOnly_Heatmap/" target="_blank" rel="noopener">
+              <span>Gene Explorer</span>
+              <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="glass-surface project-card">
+          <div class="project-top">
+            <h3>Multilayer Mouse-to-Human Prediction</h3>
+            <span class="project-venue">Genes &amp; Immunity · Under Review</span>
+          </div>
+          <p>
+            Multi-omic predictive framework translating murine blood transcriptomes to human immune responses across vaccination, bacterial infection (<em>S. aureus</em>, <em>E. coli</em>), and sterile injury by combining transcriptional modules, sequence evolution, and cis-regulatory layers.
+          </p>
+          <dl class="spec-list project-specs">
+            <div><dt>Models</dt><dd>Random Forest &amp; Lasso (LOCO-CV)</dd></div>
+            <div><dt>Performance</dt><dd>ROC-AUC = 0.85 (direction)</dd></div>
+            <div><dt>Companion</dt><dd>mousetohuman_predict</dd></div>
+          </dl>
+          <div class="project-actions">
+            <a class="repo-link" href="https://wapsyed.github.io/mousetohuman_multilayer/" target="_blank" rel="noopener">
+              <span>Project Site</span>
+              <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
+            </a>
+            <a class="repo-link secondary" href="https://github.com/wapsyed/mousetohuman_multilayer" target="_blank" rel="noopener">
+              <span>GitHub Repo</span>
+              <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
+            </a>
+            <a class="repo-link secondary" href="https://github.com/wapsyed/mousetohuman_predict" target="_blank" rel="noopener">
+              <span>Predict Tool</span>
+              <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- Act 4: Open-Source Repositories (Editorial Typographic Index with Hairline Rows) -->
@@ -273,16 +333,15 @@ document.getElementById('backToTop').addEventListener('click', (e) => {
   window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });
 
-// Subtle specular sheen on the singular Liquid Glass featured card (fine pointers only)
+// Subtle specular sheen on Main Projects Liquid Glass cards (fine pointers only)
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const featuredEl = document.getElementById('featuredCard');
-  if (featuredEl) {
-    featuredEl.addEventListener('pointermove', (e) => {
-      const r = featuredEl.getBoundingClientRect();
-      featuredEl.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      featuredEl.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    }, { passive: true });
-  }
+  document.addEventListener('pointermove', (e) => {
+    const card = e.target.closest && e.target.closest('.glass-surface');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
 }
 
 // Gentle entrance for Featured card (zero permanent will-change at rest)
