@@ -71,9 +71,9 @@ async function initSpike() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-  const CAM_Z = 12.6;
-  const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
-  camera.position.set(0, 0.08, CAM_Z);
+  const CAM_Z = 22.0;
+  const camera = new THREE.PerspectiveCamera(24, window.innerWidth / window.innerHeight, 0.1, 120);
+  camera.position.set(0, 0.0, CAM_Z);
 
   let surfGeo, cartGeo;
   try {
@@ -309,11 +309,11 @@ async function initSpike() {
     updateScroll();
   });
 
-  // Start with monumental full-width top-down S1 crown bleeding from the top edge down to just above #heroCard
-  const TOP_PITCH = 1.46;
+  // Start with monumental full-width top-down S1 crown spanning ~90% of viewport width above #heroCard
+  const TOP_PITCH = 1.48;
   const SIDE_PITCH = 0.14;
-  let spinY = 0.25;
-  const navBarEl = document.querySelector('.nav-bar');
+  // Orient 3-fold trimer with its broad two-lobe base spanning horizontally above the Hero header
+  let spinY = 3.35;
   const heroCardEl = document.getElementById('heroCard');
 
   function heroSpikePose() {
@@ -322,27 +322,26 @@ async function initSpike() {
     const halfWorldH = Math.tan((camera.fov * Math.PI) / 360) * CAM_Z;
     const worldPerPx = (2 * halfWorldH) / h;
 
-    // Monumental width: full dramatic top-bleed crown spanning ~85-106% width on mobile/portrait
-    // and balanced broad monumental crown (~78% width) on wide landscape monitors so most of the S1 crown is visible
+    // Monumental width: occupies almost the entire page width (~88-96% on desktop, ~110% on mobile)
     const isLandscapeDesktop = w > 820 && w > h;
     const targetWidthPx = w <= 820
-      ? w * 1.06
-      : (isLandscapeDesktop ? Math.min(w * 0.72, 1020) : Math.min(w * 0.90, 1180));
-    const maxScale = isLandscapeDesktop ? 1.38 : 2.05;
+      ? w * 1.12
+      : (isLandscapeDesktop ? Math.min(w * 0.90, 1420) : Math.min(w * 0.94, 1280));
 
-    // Measured top-down S1 crown diameter ~4.75 model units
-    const scale = Math.max(0.55, Math.min(maxScale, (targetWidthPx * worldPerPx) / 4.75));
+    // Visual width of top-down S1 crown across its two broad lobes is ~4.15 model units
+    const scale = Math.max(0.75, Math.min(3.45, (targetWidthPx * worldPerPx) / 4.15));
 
-    // Anchor the lowest lobe cleanly above #heroCard so the upper crown bleeds editorially off the top edge
+    // Anchor the lower broad silhouette cleanly above #heroCard (zero text overlap) while upper crown bleeds off top
     const heroTopAtZero = heroCardEl
       ? (heroCardEl.getBoundingClientRect().top + window.scrollY)
-      : Math.min(390, h * 0.42);
-    const padAboveHero = w <= 820 ? 18 : 20;
-    const bottomLinePx = Math.max(150, heroTopAtZero - padAboveHero);
+      : Math.min(410, h * 0.45);
+    const padAboveHero = w <= 820 ? 18 : 24;
+    const bottomLinePx = Math.max(170, heroTopAtZero - padAboveHero);
     const bottomNdcY = 1.0 - 2.0 * (bottomLinePx / h);
     const bottomWorldY = bottomNdcY * halfWorldH;
 
-    const crownRimOffset = (isLandscapeDesktop ? 2.26 : 2.40) * scale;
+    // With two lobes at the bottom (flat base of the trimer triangle), lower rim sits ~1.88 * scale below center
+    const crownRimOffset = (isLandscapeDesktop ? 1.88 : 2.08) * scale;
     const worldY = bottomWorldY + crownRimOffset;
 
     return { x: 0, y: worldY, scale };
@@ -358,6 +357,86 @@ async function initSpike() {
   tiltGroup.rotation.set(TOP_PITCH, 0, 0);
   spinGroup.rotation.set(0, spinY, 0);
 
+  // Interactive Hero Controls on #spikeHitZone (drag 360°, inertia, fine-pointer hover tilt, arrow keys, dblclick reset)
+  const hitZone = document.getElementById('spikeHitZone');
+  let isDragging = false;
+  let activePointerId = null;
+  let lastX = 0;
+  let lastY = 0;
+  let dragPitchOffset = 0;
+  let velY = 0;
+  let velX = 0;
+  let hoverNormX = 0;
+  let hoverNormY = 0;
+  let smoothHoverX = 0;
+  let smoothHoverY = 0;
+
+  function endDrag() {
+    if (!isDragging) return;
+    isDragging = false;
+    activePointerId = null;
+    if (hitZone) hitZone.classList.remove('is-dragging');
+  }
+
+  if (hitZone) {
+    hitZone.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      isDragging = true;
+      activePointerId = e.pointerId;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      velX = 0;
+      velY = 0;
+      hitZone.classList.add('is-dragging');
+      try { hitZone.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    hitZone.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse' && !isDragging) {
+        hoverNormX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        hoverNormY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      }
+      if (!isDragging || e.pointerId !== activePointerId) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+
+      const dYaw = dx * 0.0085;
+      const dPitch = dy * 0.0065;
+      spinY += dYaw;
+      dragPitchOffset = Math.max(-1.65, Math.min(0.65, dragPitchOffset + dPitch));
+      velY = dYaw;
+      velX = dPitch;
+    });
+
+    hitZone.addEventListener('pointerup', endDrag);
+    hitZone.addEventListener('pointercancel', endDrag);
+    hitZone.addEventListener('lostpointercapture', endDrag);
+    hitZone.addEventListener('pointerleave', () => {
+      hoverNormX = 0;
+      hoverNormY = 0;
+    });
+    window.addEventListener('blur', endDrag);
+
+    hitZone.addEventListener('dblclick', () => {
+      dragPitchOffset = 0;
+      velX = 0;
+      velY = 0;
+    });
+
+    hitZone.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); spinY -= 0.18; }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); spinY += 0.18; }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); dragPitchOffset = Math.max(-1.65, dragPitchOffset - 0.14); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); dragPitchOffset = Math.min(0.65, dragPitchOffset + 0.14); }
+      else if (e.key === 'r' || e.key === 'R' || e.key === 'Escape') { dragPitchOffset = 0; }
+    });
+  }
+
+  // Expose lightweight state hook for automated verification
+  window.__spikeState = () => ({ spinY, dragPitchOffset, isDragging });
+
   const clock = new THREE.Clock();
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let pageVisible = !document.hidden;
@@ -372,9 +451,20 @@ async function initSpike() {
 
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
-    if (!prefersReduced) {
-      spinY += dt * 0.14;
+    if (!isDragging) {
+      if (!prefersReduced) {
+        spinY += dt * 0.12;
+      }
+      if (Math.abs(velY) > 0.0001 || Math.abs(velX) > 0.0001) {
+        spinY += velY;
+        dragPitchOffset = Math.max(-1.65, Math.min(0.65, dragPitchOffset + velX));
+        velY *= 0.93;
+        velX *= 0.90;
+      }
     }
+
+    smoothHoverX += (hoverNormX - smoothHoverX) * 0.07;
+    smoothHoverY += (hoverNormY - smoothHoverY) * 0.07;
 
     const isMobile = window.innerWidth <= 820;
     const pose = cachedHeroPose;
@@ -387,12 +477,11 @@ async function initSpike() {
     if (isMobile) {
       targetX = 0.0;
       targetY = THREE.MathUtils.lerp(pose.y, 0.08, bAct) + (prefersReduced ? 0 : Math.sin(t * 0.5) * 0.025);
-      targetScale = THREE.MathUtils.lerp(pose.scale, 0.54, bAct);
+      targetScale = THREE.MathUtils.lerp(pose.scale, 0.72, bAct);
     } else {
-      // Hero: monumental top-bleed crown; on scroll: gently lowers & drifts right as side-profile watermark
-      targetX = THREE.MathUtils.lerp(0.0, 2.55, bAct) - bFeat * 0.55 + bRepo * 0.50;
+      targetX = THREE.MathUtils.lerp(0.0, 3.35, bAct) - bFeat * 0.70 + bRepo * 0.65;
       targetY = THREE.MathUtils.lerp(pose.y, -0.05, bAct) + (prefersReduced ? 0 : Math.sin(t * 0.5) * 0.03);
-      targetScale = THREE.MathUtils.lerp(pose.scale, 0.96, bAct) + bFeat * 0.06 - bRepo * 0.08;
+      targetScale = THREE.MathUtils.lerp(pose.scale, 1.28, bAct) + bFeat * 0.08 - bRepo * 0.10;
     }
 
     tiltGroup.position.x += (targetX - tiltGroup.position.x) * 0.12;
@@ -400,18 +489,21 @@ async function initSpike() {
     const nextScale = tiltGroup.scale.x + (targetScale - tiltGroup.scale.x) * 0.12;
     tiltGroup.scale.setScalar(nextScale);
 
-    // Keep Goodsell atmospheric depth-cueing calibrated across monumental hero zoom & watermark scroll scale
-    const depthSpan = Math.max(2.6, 2.6 * nextScale);
+    const depthSpan = Math.max(3.2, 2.8 * nextScale);
     cartFillMat.uniforms.uNearZ.value = CAM_Z - depthSpan;
     cartFillMat.uniforms.uFarZ.value = CAM_Z + depthSpan * 1.25;
     cartOutlineMat.uniforms.uNearZ.value = CAM_Z - depthSpan;
     cartOutlineMat.uniforms.uFarZ.value = CAM_Z + depthSpan * 1.25;
 
-    const targetPitch = THREE.MathUtils.lerp(TOP_PITCH, SIDE_PITCH, bTilt);
-    tiltGroup.rotation.x += (targetPitch - tiltGroup.rotation.x) * 0.14;
+    const heroWeight = 1.0 - bAct;
+    const hoverPitch = prefersReduced ? 0 : smoothHoverY * 0.09 * heroWeight;
+    const hoverYaw = prefersReduced ? 0 : smoothHoverX * 0.14 * heroWeight;
 
-    const targetSpinY = spinY + bTilt * 0.55;
-    spinGroup.rotation.y += (targetSpinY - spinGroup.rotation.y) * 0.12;
+    const targetPitch = THREE.MathUtils.lerp(TOP_PITCH, SIDE_PITCH, bTilt) + dragPitchOffset * heroWeight + hoverPitch;
+    tiltGroup.rotation.x += (targetPitch - tiltGroup.rotation.x) * (isDragging ? 0.28 : 0.14);
+
+    const targetSpinY = spinY + bTilt * 0.55 + hoverYaw;
+    spinGroup.rotation.y += (targetSpinY - spinGroup.rotation.y) * (isDragging ? 0.30 : 0.14);
 
     renderer.render(scene, camera);
   }

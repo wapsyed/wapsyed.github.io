@@ -22,33 +22,23 @@
 
 <!-- Plane 2: Ultra-Lean Editorial Noir Light / Dark (Liquid Glass reserved for Nav + Featured Skill) -->
 <div class="page-shell">
-  <div class="nav-wrap">
-    <header class="nav-bar">
-      <a class="brand" href="./">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>Wasim Syed</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary links">
-        <a href="#activity">Activity</a>
-        <a href="https://wapsyed.github.io/nature-news-and-views-style/">Nature Skill</a>
-        <a href="#repositories">Repositories</a>
-        <a href="https://github.com/wapsyed" target="_blank" rel="noopener">
-          <span>GitHub</span>
-          <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
-        </a>
-      </nav>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Light or Noir Dark theme">
-        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-        <span id="themeLabel">Noir</span>
-      </button>
-    </header>
-  </div>
+  <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Light or Noir Dark theme">
+    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+    <span id="themeLabel">Noir</span>
+  </button>
 
   <main class="wrap">
     <!-- Act 1: Editorial Monograph Profile Hero (Full First Screen, Live Synced with GitHub) -->
     <section class="hero" data-act="hero">
+      <div
+        class="spike-hit-zone"
+        id="spikeHitZone"
+        role="application"
+        tabindex="0"
+        aria-label="Interactive 3D SARS-CoV-2 Spike Protein: drag or use arrow keys to rotate, double-click to reset view"
+      ></div>
       <div class="hero-card" id="heroCard">
         <div class="profile-head">
           <img
