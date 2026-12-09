@@ -179,36 +179,23 @@ async function initSpike() {
     return;
   }
 
-  // Pass 1: Translucent smoked-carbon inner back-face (reveals internal volumetric structure)
-  const carbonInnerMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#181a1e'),
-    vertexColors: true,
-    metalness: 0.08,
-    roughness: 0.70,
-    transparent: true,
-    opacity: 0.28,
-    depthWrite: false,
-    side: THREE.BackSide,
-    envMapIntensity: 0.85,
-  });
-
-  // Pass 2: Translucent Frosted Carbon outer shell (matte frosted roughness + neutral silver Fresnel)
-  const carbonOuterMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#1d1f24'),
-    emissive: new THREE.Color('#07080a'),
+  // 100% solid/opaque Frosted Carbon outer surface (single draw call; global 50% opacity applied to canvas)
+  const carbonMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#23262c'),
+    emissive: new THREE.Color('#060709'),
     emissiveIntensity: 0.14,
     vertexColors: true,
-    metalness: 0.20,
+    metalness: 0.22,
     roughness: 0.52,
-    ior: 1.46,
-    reflectivity: 0.62,
+    ior: 1.48,
+    reflectivity: 0.65,
     clearcoat: 0.12,
-    clearcoatRoughness: 0.58,
-    sheen: 0.96,
+    clearcoatRoughness: 0.56,
+    sheen: 0.90,
     sheenRoughness: 0.56,
-    sheenColor: new THREE.Color('#d2d5dc'),
-    transparent: true,
-    opacity: 0.64,
+    sheenColor: new THREE.Color('#d2d6de'),
+    transparent: false,
+    opacity: 1.0,
     depthWrite: true,
     side: THREE.FrontSide,
     envMapIntensity: 1.45,
@@ -217,32 +204,23 @@ async function initSpike() {
   function syncMaterialTheme(isDark) {
     applyEnv(isDark);
     if (isDark) {
-      carbonInnerMat.color.set('#26282e');
-      carbonInnerMat.opacity = 0.30;
-      carbonOuterMat.color.set('#2c2f36');
-      carbonOuterMat.emissive.set('#101114');
-      carbonOuterMat.emissiveIntensity = 0.22;
-      carbonOuterMat.sheenColor.set('#e2e4e9');
-      carbonOuterMat.opacity = 0.68;
-      carbonOuterMat.envMapIntensity = 1.78;
+      carbonMat.color.set('#30343d');
+      carbonMat.emissive.set('#101217');
+      carbonMat.emissiveIntensity = 0.24;
+      carbonMat.sheenColor.set('#e2e5ec');
+      carbonMat.envMapIntensity = 1.78;
     } else {
-      carbonInnerMat.color.set('#17191d');
-      carbonInnerMat.opacity = 0.25;
-      carbonOuterMat.color.set('#1d1f24');
-      carbonOuterMat.emissive.set('#060708');
-      carbonOuterMat.emissiveIntensity = 0.12;
-      carbonOuterMat.sheenColor.set('#d2d5dc');
-      carbonOuterMat.opacity = 0.64;
-      carbonOuterMat.envMapIntensity = 1.42;
+      carbonMat.color.set('#22252b');
+      carbonMat.emissive.set('#060709');
+      carbonMat.emissiveIntensity = 0.12;
+      carbonMat.sheenColor.set('#d2d6de');
+      carbonMat.envMapIntensity = 1.42;
     }
   }
 
   const spikeRoot = new THREE.Group();
-  const innerMesh = new THREE.Mesh(surfaceGeo, carbonInnerMat);
-  innerMesh.renderOrder = 1;
-  const outerMesh = new THREE.Mesh(surfaceGeo, carbonOuterMat);
-  outerMesh.renderOrder = 2;
-  spikeRoot.add(innerMesh, outerMesh);
+  const spikeMesh = new THREE.Mesh(surfaceGeo, carbonMat);
+  spikeRoot.add(spikeMesh);
   scene.add(spikeRoot);
 
   syncMaterialTheme(document.documentElement.dataset.theme === 'dark');

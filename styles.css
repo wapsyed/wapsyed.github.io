@@ -139,6 +139,7 @@ code {
   height: 100vh;
   z-index: 0;
   display: block;
+  opacity: 0.50;
   cursor: grab;
   touch-action: pan-y;
 }
