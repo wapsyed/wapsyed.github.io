@@ -3,21 +3,33 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>wapsyed — Scientific Software, Data Atlases &amp; AI Skills</title>
-<meta name="description" content="Public open-source hub by wapsyed featuring an interactive 3D SARS-CoV-2 Spike Protein (PDB 6VSB) in Liquid Glass, the Nature News & Views AI skill, and original GitHub repositories."/>
+<title>wapsyed: Scientific Software, Data Atlases &amp; AI Skills</title>
+<meta name="description" content="Open-source computational biology workflows, multi-omic translation frameworks, the Nature News & Views AI skill, and an interactive 3D SARS-CoV-2 Spike trimer (PDB 6VSB)."/>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F4F6FA'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23B81D24'/%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
 
-<!-- Full-Bleed Interactive 3D SARS-CoV-2 Spike Protein (PDB 6VSB) Backdrop -->
-<canvas id="spike-stage" aria-label="Interactive 3D SARS-CoV-2 Spike glycoprotein trimer in Liquid Glass"></canvas>
+<!-- Plane 0: Subtle Atmospheric Studio Layer + Anti-Banding Grain -->
+<div class="atmosphere-layer" aria-hidden="true"></div>
+<div class="grain-layer" aria-hidden="true"></div>
 
+<!-- Plane 1: Full-Bleed Interactive 3D SARS-CoV-2 Spike Trimer (PDB 6VSB, 148k tris, Solid Frosted Carbon at 50% opacity) -->
+<canvas id="spike-stage" aria-label="Interactive 3D SARS-CoV-2 Spike glycoprotein trimer (PDB 6VSB)"></canvas>
+
+<!-- Bespoke Signature Move: Live Structural Orientation Readout & Soft Reset (Desktop) -->
+<button type="button" class="specimen-rail" id="specimenReset" aria-label="Reset 3D Spike protein orientation" title="Drag the canvas to inspect PDB 6VSB. Click to reset orientation.">
+  <span class="specimen-dot" aria-hidden="true"></span>
+  <span class="specimen-id">PDB 6VSB</span>
+  <span class="specimen-sep" aria-hidden="true">/</span>
+  <span class="specimen-telemetry" id="spikeYaw">YAW 340°</span>
+</button>
+
+<!-- Plane 2: Semantic Content & Liquid Glass Surfaces -->
 <div class="page-shell">
-  <!-- Floating Apple Liquid Glass Navigation Pill -->
   <div class="nav-wrap">
     <header class="nav-pill">
       <a class="brand" href="./">
@@ -27,9 +39,12 @@
       <nav class="nav-links" aria-label="Primary links">
         <a href="https://wapsyed.github.io/nature-news-and-views-style/">Nature Skill</a>
         <a href="#repositories">Repositories</a>
-        <a href="https://github.com/wapsyed" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://github.com/wapsyed" target="_blank" rel="noopener">
+          <span>GitHub</span>
+          <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
+        </a>
       </nav>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Light or Dark Liquid Glass theme">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Light Studio or Dark Obsidian theme">
         <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
@@ -39,85 +54,116 @@
   </div>
 
   <main class="wrap">
-    <!-- Keynote Minimalist Hero (Desktop: open typography beside 3D Spike; Mobile: crisp Liquid Glass card below 3D showcase) -->
-    <section class="hero">
-      <div class="hero-card">
-        <p class="hero-eyebrow">Systems Immunology · Bioinformatics · Scientific AI</p>
+    <!-- Act 1: Dimensional Parallax Hero (Headline leads cleanly; Spike breathes on the right on desktop and above on mobile) -->
+    <section class="hero" data-act="hero">
+      <div class="hero-card" id="heroCard">
         <h1>Scientific tools, atlases &amp; AI skills.</h1>
         <p class="hero-lead">
-          Open-source computational biology workflows, multi-omic translation frameworks, and editorial visualization systems by <strong>wapsyed</strong>. Drag anywhere on the canvas to rotate the prefusion SARS-CoV-2 Spike trimer.
+          Open computational biology workflows, multi-omic translation frameworks, and editorial visualization systems by <strong>wapsyed</strong>.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://wapsyed.github.io/nature-news-and-views-style/">Explore Nature Skill →</a>
+          <a class="btn btn-primary" href="https://wapsyed.github.io/nature-news-and-views-style/">
+            <span>Explore Nature Skill</span>
+            <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg>
+          </a>
           <a class="btn" href="#repositories">Browse Repositories</a>
         </div>
       </div>
     </section>
 
-    <!-- Featured Liquid Glass Showcase Card -->
-    <section class="featured-section" aria-labelledby="featured-heading">
+    <!-- Act 2: Featured Editorial Showcase (Single Glass Plane, Hairline Spec Column, Zero Nested Cards) -->
+    <section class="featured-section" data-act="featured" aria-labelledby="featured-heading">
       <div class="section-head">
         <h2 id="featured-heading">Featured Skill &amp; Design System</h2>
-        <span class="section-meta">Dedicated open-source repository</span>
+        <span class="section-meta">wapsyed/nature-news-and-views-style</span>
       </div>
 
-      <article class="glass-surface featured-card">
-        <div>
-          <div class="featured-kicker">wapsyed/nature-news-and-views-style · 6 Workflows</div>
+      <article class="glass-surface featured-card" id="featuredCard">
+        <div class="featured-main">
           <h3>Nature News &amp; Views Style</h3>
           <p>
-            Installable AI Agent Skill (<code>SKILL.md</code> + 15 curated plates) and interactive <strong>Nature ColorBrewer</strong> for organic editorial illustrations, 100% ungrouped 600 DPI Canva <code>.pptx</code> figures, Python/R charts, <strong>4:5 outreach carousels</strong>, <strong>animated <code>9:16</code> / <code>16:9</code> explainer videos</strong>, and <strong>minimalist <em>Nature</em> editorial slide decks (<code>.pptx</code> + PDF)</strong>.
+            Installable AI Agent Skill (<code>SKILL.md</code> + 15 curated plates) and interactive <strong>Nature ColorBrewer</strong> for organic biological art, 100% ungrouped 600 DPI Canva <code>.pptx</code> figures, Python/R charts, <strong>4:5 outreach carousels</strong>, <strong>animated <code>9:16</code> / <code>16:9</code> explainer videos</strong>, and <strong>minimalist <em>Nature</em> editorial slide decks (<code>.pptx</code> + PDF)</strong>.
           </p>
           <div class="featured-actions">
-            <a class="btn btn-primary btn-sm" href="https://wapsyed.github.io/nature-news-and-views-style/">Open Visual Guide &amp; ColorBrewer →</a>
-            <a class="btn btn-sm" href="https://wapsyed.github.io/nature-news-and-views-style/assets/Nature_News_and_Views_Design_System.pdf">4-Page Vector PDF ↓</a>
-            <a class="btn btn-sm" href="https://github.com/wapsyed/nature-news-and-views-style" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="btn btn-primary btn-sm" href="https://wapsyed.github.io/nature-news-and-views-style/">
+              <span>Explore Nature Skill</span>
+              <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg>
+            </a>
+            <a class="btn btn-sm" href="https://wapsyed.github.io/nature-news-and-views-style/assets/Nature_News_and_Views_Design_System.pdf">
+              <span>Vector PDF (4 pp.)</span>
+              <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v8M4.5 8.5L8 12l3.5-3.5"/></svg>
+            </a>
+            <a class="btn btn-sm" href="https://github.com/wapsyed/nature-news-and-views-style" target="_blank" rel="noopener">
+              <span>Source Repo</span>
+              <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
+            </a>
           </div>
         </div>
 
         <div class="featured-specs">
-          <div class="swatch-bar" title="Deep Nature Crimson + 3-Step Blue + Cool Greys">
-            <span style="background:#DCE2E8"></span>
-            <span style="background:#8A99A8"></span>
-            <span style="background:#4BA1D4"></span>
-            <span style="background:#0072B2"></span>
-            <span style="background:#0F2B4C"></span>
-            <span style="background:#B81D24"></span>
+          <div class="swatch-bar" role="img" aria-label="Nature editorial palette: cool greys, three-step blue progression, and Deep Nature Crimson">
+            <span style="background:#DCE2E8" title="#DCE2E8 Cool Grey Light"></span>
+            <span style="background:#8A99A8" title="#8A99A8 Cool Grey Dark"></span>
+            <span style="background:#4BA1D4" title="#4BA1D4 Sky Blue"></span>
+            <span style="background:#0072B2" title="#0072B2 Ocean Blue"></span>
+            <span style="background:#0F2B4C" title="#0F2B4C Deep Navy"></span>
+            <span style="background:#B81D24" title="#B81D24 Deep Nature Crimson"></span>
           </div>
-          <ul class="spec-list">
-            <li><span>Workflows</span><strong>Art · .pptx · Charts · 4:5 · Video · Decks</strong></li>
-            <li><span>ColorBrewer</span><strong>4 Python matplotlib SVGs</strong></li>
-            <li><span>Vector Booklet</span><strong>A4 Landscape · 0 Raster</strong></li>
-            <li><span>Platforms</span><strong>Gemini · Antigravity · Any AI</strong></li>
-          </ul>
+          <dl class="spec-list">
+            <div><dt>Workflows</dt><dd>6 Modes (W1 to W6)</dd></div>
+            <div><dt>Formats</dt><dd>Art, .pptx, Charts, 4:5, Video, Decks</dd></div>
+            <div><dt>ColorBrewer</dt><dd>4 Python matplotlib SVGs</dd></div>
+            <div><dt>Booklet</dt><dd>A4 Landscape, 0 Raster</dd></div>
+            <div><dt>Platforms</dt><dd>Gemini, Antigravity, Any AI</dd></div>
+          </dl>
         </div>
       </article>
     </section>
 
-    <!-- Auto-Synced Original Public Repositories -->
-    <section id="repositories" aria-labelledby="repos-heading">
+    <!-- Act 3: Working Surface — Auto-Synced Original Public Repositories -->
+    <section class="repos-section" id="repositories" data-act="repositories" aria-labelledby="repos-heading">
       <div class="section-head">
         <h2 id="repos-heading">Open-Source Repositories</h2>
-        <span class="section-meta" id="syncStatus">Syncing original public repositories…</span>
+        <span class="section-meta" id="syncStatus" aria-live="polite">Syncing public repositories…</span>
       </div>
 
       <div class="repo-controls">
-        <div class="pill-row" id="langFilters"></div>
-        <input type="search" id="repoSearch" class="search-input" placeholder="Search repositories…" aria-label="Search repositories"/>
+        <div class="pill-row" id="langFilters" role="group" aria-label="Filter repositories by primary language"></div>
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+          <input type="search" id="repoSearch" class="search-input" placeholder="Filter repositories…" aria-label="Filter repositories"/>
+          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+          </button>
+        </div>
       </div>
 
       <div class="repo-grid" id="repoGrid"></div>
     </section>
 
-    <footer class="glass-surface site-footer">
-      <span><strong>wapsyed</strong> · Public Open-Source Portfolio</span>
-      <span>3D Backdrop: SARS-CoV-2 prefusion Spike trimer (<code>PDB 6VSB</code>, RBD-up)</span>
+    <!-- Act 4: Resolved Closing Monograph (Holds and resolves instead of trailing off) -->
+    <footer class="glass-surface closing-monograph" data-act="close">
+      <div class="closing-primary">
+        <h2>Built for reproducible science and visual clarity.</h2>
+        <p>Every workflow, atlas, and design tool here is open-source and maintained on GitHub.</p>
+      </div>
+      <div class="closing-actions">
+        <a class="btn btn-primary btn-sm" href="https://github.com/wapsyed" target="_blank" rel="noopener">
+          <span>GitHub Profile</span>
+          <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
+        </a>
+        <a class="btn btn-sm" href="#top" id="backToTop">Back to Top</a>
+      </div>
+      <div class="closing-meta">
+        <span><strong>wapsyed</strong> · Open-Source Portfolio</span>
+        <span>3D Specimen: SARS-CoV-2 prefusion Spike trimer (<code>PDB 6VSB</code>, 22,000 heavy atoms, 148,506 tris)</span>
+      </div>
     </footer>
   </main>
 </div>
 
 <script>
-// Adaptive Light Studio / Dark Obsidian Liquid Glass toggle
+// Adaptive Light Studio / Dark Obsidian toggle
 const rootEl = document.documentElement;
 const toggleBtn = document.getElementById('themeToggle');
 const themeLabel = document.getElementById('themeLabel');
@@ -141,14 +187,72 @@ toggleBtn.addEventListener('click', () => {
   setTheme(rootEl.dataset.theme === 'dark' ? 'light' : 'dark');
 });
 
-// Subtle specular pointer sheen on Liquid Glass surfaces
-document.addEventListener('pointermove', (e) => {
-  const card = e.target.closest && e.target.closest('.glass-surface');
-  if (!card) return;
-  const r = card.getBoundingClientRect();
-  card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-  card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-}, { passive: true });
+document.getElementById('backToTop').addEventListener('click', (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
+
+// Subtle specular sheen following fine pointers only
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.addEventListener('pointermove', (e) => {
+    const card = e.target.closest && e.target.closest('.glass-surface');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+}
+
+// Scroll-Craft Choreography: differential parallax for Hero plane & gentle reveal for Featured/Close
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const heroCard = document.getElementById('heroCard');
+const featuredCard = document.getElementById('featuredCard');
+const atmosphereEl = document.querySelector('.atmosphere-layer');
+
+function syncScrollChoreography() {
+  const sy = window.scrollY;
+  const vh = Math.max(1, window.innerHeight);
+  const heroP = Math.min(1, Math.max(0, sy / (vh * 0.72)));
+  rootEl.style.setProperty('--hero-p', heroP.toFixed(4));
+
+  if (!prefersReducedMotion && window.innerWidth > 820) {
+    if (heroCard) {
+      const lift = heroP * -26;
+      const fade = 1 - heroP * 0.18;
+      heroCard.style.transform = `translate3d(0, ${lift.toFixed(1)}px, 0)`;
+      heroCard.style.opacity = fade.toFixed(3);
+    }
+    if (atmosphereEl) {
+      atmosphereEl.style.transform = `translate3d(0, ${(sy * -0.06).toFixed(1)}px, 0)`;
+    }
+  } else {
+    if (heroCard) {
+      heroCard.style.transform = '';
+      heroCard.style.opacity = '';
+    }
+    if (atmosphereEl) {
+      atmosphereEl.style.transform = '';
+    }
+  }
+}
+
+syncScrollChoreography();
+window.addEventListener('scroll', syncScrollChoreography, { passive: true });
+window.addEventListener('resize', syncScrollChoreography, { passive: true });
+
+// Subtle scroll-linked entrance for Featured showcase (starts visible for reduced-motion / no-JS)
+if (!prefersReducedMotion && featuredCard && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  featuredCard.classList.add('reveal-ready');
+  io.observe(featuredCard);
+}
 
 // Auto-synced Original Public Repositories (forks excluded) + static fallback
 const FALLBACK_REPOS = [
@@ -166,8 +270,14 @@ const FALLBACK_REPOS = [
 ];
 
 const EXCLUDE_NAMES = new Set(["wapsyed.github.io", "nature-news-and-views-style"]);
+const ICON_EXT = '<svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>';
+const ICON_STAR = '<svg class="ico-star" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.6l1.95 3.95 4.36.63-3.16 3.08.75 4.34L8 11.55 4.1 13.6l.75-4.34L1.69 6.18l4.36-.63L8 1.6z"/></svg>';
+
 let allRepos = [];
 let activeLang = "All";
+
+const searchInput = document.getElementById("repoSearch");
+const searchClear = document.getElementById("searchClear");
 
 function esc(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -194,8 +304,8 @@ function renderLangFilters() {
   const langs = ["All", ...Object.keys(counts).sort((a, b) => counts[b] - counts[a])];
   document.getElementById("langFilters").innerHTML = langs.map(l => {
     const cnt = l === "All" ? allRepos.length : counts[l];
-    const cls = l === activeLang ? "pill active" : "pill";
-    return `<button type="button" class="${cls}" data-lang="${esc(l)}">${esc(l)} (${cnt})</button>`;
+    const isActive = l === activeLang;
+    return `<button type="button" class="pill${isActive ? ' active' : ''}" aria-pressed="${isActive}" data-lang="${esc(l)}">${esc(l)} <span class="pill-count">${cnt}</span></button>`;
   }).join("");
 }
 
@@ -207,10 +317,28 @@ document.getElementById("langFilters").addEventListener("click", (e) => {
   renderRepos();
 });
 
-document.getElementById("repoSearch").addEventListener("input", renderRepos);
+searchInput.addEventListener("input", () => {
+  searchClear.hidden = !searchInput.value.trim();
+  renderRepos();
+});
+
+searchClear.addEventListener("click", () => {
+  searchInput.value = "";
+  searchClear.hidden = true;
+  renderRepos();
+  searchInput.focus();
+});
+
+function resetFilters() {
+  activeLang = "All";
+  searchInput.value = "";
+  searchClear.hidden = true;
+  renderLangFilters();
+  renderRepos();
+}
 
 function renderRepos() {
-  const q = (document.getElementById("repoSearch").value || "").trim().toLowerCase();
+  const q = (searchInput.value || "").trim().toLowerCase();
   const filtered = allRepos.filter(r => {
     const lang = r.language || "Other";
     if (activeLang !== "All" && lang !== activeLang) return false;
@@ -220,11 +348,19 @@ function renderRepos() {
 
   const grid = document.getElementById("repoGrid");
   if (!filtered.length) {
-    grid.innerHTML = `<div class="glass-surface repo-card" style="grid-column:1/-1;color:var(--ink-muted);">No matching repositories found.</div>`;
+    grid.innerHTML = `
+      <div class="glass-surface repo-empty">
+        <p>No repositories match <strong>${esc(q || activeLang)}</strong>.</p>
+        <button type="button" class="btn btn-sm" id="resetFilterBtn">Reset Filters</button>
+      </div>`;
+    document.getElementById("resetFilterBtn").addEventListener("click", resetFilters);
     return;
   }
 
-  grid.innerHTML = filtered.map(r => {
+  // Asymmetric emphasis: flagship documented repository spans 2 columns on wide screens when showing all
+  const useLeadSpan = activeLang === "All" && !q && filtered.length >= 4 && filtered.length % 2 === 1;
+
+  grid.innerHTML = filtered.map((r, idx) => {
     const year = r.updated_at ? new Date(r.updated_at).getFullYear() : "";
     const home = cleanUrl(r.homepage);
     const desc = r.description && r.description.trim()
@@ -232,11 +368,12 @@ function renderRepos() {
       : `<p class="repo-desc empty">Open-source scientific repository on GitHub.</p>`;
     const tags = [];
     if (r.language) tags.push(`<span class="tag lang">${esc(r.language)}</span>`);
-    if (r.stargazers_count > 0) tags.push(`<span class="tag star">★ ${r.stargazers_count}</span>`);
+    if (r.stargazers_count > 0) tags.push(`<span class="tag star">${ICON_STAR}<span>${r.stargazers_count}</span></span>`);
     (r.topics || []).slice(0, 3).forEach(t => tags.push(`<span class="tag">${esc(t)}</span>`));
 
+    const spanCls = (useLeadSpan && idx === 0) ? " repo-card--lead" : "";
     return `
-      <article class="glass-surface repo-card">
+      <article class="glass-surface repo-card${spanCls}">
         <div class="repo-top">
           <a class="repo-name" href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name)}</a>
           <span class="repo-year">${year}</span>
@@ -244,8 +381,8 @@ function renderRepos() {
         ${desc}
         <div class="repo-tags">${tags.join("")}</div>
         <div class="repo-foot">
-          <a class="repo-link" href="${esc(r.html_url)}" target="_blank" rel="noopener">Repository ↗</a>
-          ${home ? `<a class="repo-link secondary" href="${esc(home)}" target="_blank" rel="noopener">Live Site ↗</a>` : ""}
+          <a class="repo-link" href="${esc(r.html_url)}" target="_blank" rel="noopener"><span>Repository</span>${ICON_EXT}</a>
+          ${home ? `<a class="repo-link secondary" href="${esc(home)}" target="_blank" rel="noopener"><span>Live Site</span>${ICON_EXT}</a>` : ""}
         </div>
       </article>
     `;

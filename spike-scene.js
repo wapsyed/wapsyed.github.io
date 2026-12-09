@@ -1,26 +1,26 @@
 /**
  * Interactive 3D SARS-CoV-2 Prefusion Spike Protein (PDB 6VSB)
- * High-Detail Frosted Carbon Translucent Molecular Surface
- * - High-resolution molecular surface (~74k verts, ~148k tris, 1.32 A voxel, 1.78 A Gaussian)
+ * Solid 100%-Filled Frosted Carbon Surface (rendered at 50% canvas opacity) + 4-Act Scroll Choreography
+ * - High-resolution molecular surface (74k verts, 148k tris, 1.32 A voxel, 1.78 A Gaussian)
  *   computed from all 22,000 heavy atoms of RCSB PDB 6VSB with baked volumetric Ambient Occlusion
- * - Two-pass translucent Frosted Carbon material (inner back-face depth + matte satin outer shell
- *   with Fresnel frosted-glass sheen & volumetric crevice darkening)
- * - Ultra-minimalist interaction: gentle auto-orbit, scroll parallax, cursor parallax & free 360° drag
+ * - Single draw call, 100% opaque solid Frosted Carbon material; overall canvas opacity = 0.50 in CSS
+ * - 4-Act Scroll-Craft camera/pose choreography (Hero -> Featured -> Repositories -> Resolved Close)
+ * - Live structural yaw telemetry & one-click smooth orientation reset (`#specimenReset`)
  */
 
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
 const canvas = document.getElementById('spike-stage');
+const yawEl = document.getElementById('spikeYaw');
+const resetBtn = document.getElementById('specimenReset');
 
 function createStudioEnvironment(renderer, isDark) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   pmrem.compileEquirectangularShader();
 
   const envScene = new THREE.Scene();
-  // Architectural neutral-carbon studio environment for smoked frosted graphite depth
   envScene.background = new THREE.Color(isDark ? 0x0b0d12 : 0x1e222b);
 
-  // Soft overhead studio diffuser (neutral crisp white to sculpt matte frosted carbon)
   const topBox = new THREE.Mesh(
     new THREE.PlaneGeometry(20, 14),
     new THREE.MeshBasicMaterial({ color: isDark ? 0xededf0 : 0xf7f7f9, side: THREE.DoubleSide })
@@ -29,7 +29,6 @@ function createStudioEnvironment(renderer, isDark) {
   topBox.rotation.x = Math.PI / 2;
   envScene.add(topBox);
 
-  // Right neutral-silver vertical softbox (crisp frosted rim along trimer ridges)
   const rightStrip = new THREE.Mesh(
     new THREE.PlaneGeometry(6.5, 19),
     new THREE.MeshBasicMaterial({ color: isDark ? 0xe0e2e6 : 0xf0f1f4, side: THREE.DoubleSide })
@@ -38,7 +37,6 @@ function createStudioEnvironment(renderer, isDark) {
   rightStrip.rotation.y = -Math.PI / 2;
   envScene.add(rightStrip);
 
-  // Left neutral graphite architectural fill panel
   const leftPanel = new THREE.Mesh(
     new THREE.PlaneGeometry(14, 15),
     new THREE.MeshBasicMaterial({ color: isDark ? 0x45474d : 0x565960, side: THREE.DoubleSide })
@@ -47,7 +45,6 @@ function createStudioEnvironment(renderer, isDark) {
   leftPanel.rotation.y = Math.PI / 2;
   envScene.add(leftPanel);
 
-  // Backlight diffuser for translucent frosted-carbon edge glow
   const backPanel = new THREE.Mesh(
     new THREE.PlaneGeometry(14, 12),
     new THREE.MeshBasicMaterial({ color: isDark ? 0xd6d8dc : 0xe8e9ed, side: THREE.DoubleSide })
@@ -55,7 +52,6 @@ function createStudioEnvironment(renderer, isDark) {
   backPanel.position.set(-0.8, 2.0, -10.5);
   envScene.add(backPanel);
 
-  // Subtle dark carbon floor bounce
   const floorPanel = new THREE.Mesh(
     new THREE.PlaneGeometry(24, 24),
     new THREE.MeshBasicMaterial({ color: isDark ? 0x121316 : 0x222428, side: THREE.DoubleSide })
@@ -105,7 +101,6 @@ async function loadBinarySurface(url) {
   const invNorm = 1.0 / 127.0;
   for (let i = 0; i < normQ.length; i++) normals[i] = normQ[i] * invNorm;
 
-  // Map volumetric Ambient Occlusion into pure neutral carbon shading per vertex
   const colors = new Float32Array(nVerts * 3);
   for (let i = 0; i < nVerts; i++) {
     const ao = aoQ[i] / 255.0;
@@ -121,6 +116,12 @@ async function loadBinarySurface(url) {
   geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   geo.setIndex(new THREE.BufferAttribute(indices, 1));
   return geo;
+}
+
+// Piece-wise smoothstep helper for deliberate 4-act Scroll-Craft staging
+function smoothBand(p, a, b) {
+  const t = Math.min(1, Math.max(0, (p - a) / Math.max(0.0001, b - a)));
+  return t * t * (3 - 2 * t);
 }
 
 async function initSpike() {
@@ -142,7 +143,6 @@ async function initSpike() {
   const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
   camera.position.set(0, 0.08, 12.6);
 
-  // Neutral studio lighting tuned for pure translucent frosted carbon & high-relief crevices
   const hemiLight = new THREE.HemisphereLight(0xf2f3f5, 0x141518, 0.68);
   scene.add(hemiLight);
 
@@ -179,7 +179,7 @@ async function initSpike() {
     return;
   }
 
-  // 100% solid/opaque Frosted Carbon outer surface (single draw call; global 50% opacity applied to canvas)
+  // 100% Solid/Opaque Frosted Carbon Surface (single draw call; global 50% opacity via CSS canvas)
   const carbonMat = new THREE.MeshPhysicalMaterial({
     color: new THREE.Color('#23262c'),
     emissive: new THREE.Color('#060709'),
@@ -228,17 +228,29 @@ async function initSpike() {
     syncMaterialTheme(ev.detail && ev.detail.theme === 'dark');
   });
 
-  // Ultra-minimalist interaction: auto-orbit, scroll parallax, cursor parallax, free 360° drag
+  // Interaction state
   let isDragging = false;
   let lastX = 0;
   let lastY = 0;
   let velY = 0;
   let velX = 0;
-  let userRotY = -0.35;
-  let userRotX = 0.14;
+  const INIT_ROT_Y = -0.35;
+  const INIT_ROT_X = 0.14;
+  let userRotY = INIT_ROT_Y;
+  let userRotX = INIT_ROT_X;
+  let resetting = false;
   let pointerNX = 0;
   let pointerNY = 0;
   let scrollProgress = 0;
+  let lastDisplayedDeg = -1;
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      velY = 0;
+      velX = 0;
+      resetting = true;
+    });
+  }
 
   const updateScroll = () => {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -249,6 +261,7 @@ async function initSpike() {
 
   canvas.addEventListener('pointerdown', (e) => {
     isDragging = true;
+    resetting = false;
     lastX = e.clientX;
     lastY = e.clientY;
     canvas.setPointerCapture(e.pointerId);
@@ -278,7 +291,6 @@ async function initSpike() {
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
-  // Instant frame-0 framing (desktop preserved; mobile frames Spike cleanly between navbar & Hero card)
   const isMobileInit = window.innerWidth <= 820;
   spikeRoot.position.set(isMobileInit ? 0 : 2.15, isMobileInit ? 1.38 : 0.02, 0);
   spikeRoot.scale.setScalar(isMobileInit ? 0.56 : 1.10);
@@ -286,38 +298,77 @@ async function initSpike() {
 
   const clock = new THREE.Clock();
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pageVisible = !document.hidden;
+  document.addEventListener('visibilitychange', () => {
+    pageVisible = !document.hidden;
+    if (pageVisible) clock.getDelta();
+  });
 
   function animate() {
     requestAnimationFrame(animate);
+    if (!pageVisible) return;
+
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
 
-    if (!isDragging) {
+    if (resetting) {
+      userRotY += (INIT_ROT_Y - userRotY) * 0.12;
+      userRotX += (INIT_ROT_X - userRotX) * 0.12;
+      if (Math.abs(userRotY - INIT_ROT_Y) < 0.004 && Math.abs(userRotX - INIT_ROT_X) < 0.004) {
+        userRotY = INIT_ROT_Y;
+        userRotX = INIT_ROT_X;
+        resetting = false;
+      }
+    } else if (!isDragging) {
       velY *= 0.94;
       velX *= 0.94;
-      userRotY += velY + (prefersReduced ? 0 : dt * 0.14);
+      userRotY += velY + (prefersReduced ? 0 : dt * 0.11);
       userRotX = Math.max(-1.05, Math.min(1.05, userRotX + velX));
     }
 
     const isMobile = window.innerWidth <= 820;
-    const targetX = isMobile
-      ? 0.0
-      : THREE.MathUtils.lerp(2.15, 0.12, Math.min(1, scrollProgress * 1.35));
-    const targetY = isMobile
-      ? THREE.MathUtils.lerp(1.38, 0.08, Math.min(1, scrollProgress * 1.6)) + Math.sin(t * 0.7) * 0.05
-      : THREE.MathUtils.lerp(0.02, -0.32, scrollProgress) + Math.sin(t * 0.7) * 0.07;
-    const targetScale = isMobile
-      ? THREE.MathUtils.lerp(0.56, 0.52, scrollProgress)
-      : THREE.MathUtils.lerp(1.10, 1.00, scrollProgress);
 
-    spikeRoot.position.x += (targetX - spikeRoot.position.x) * 0.06;
-    spikeRoot.position.y += (targetY - spikeRoot.position.y) * 0.06;
-    spikeRoot.scale.setScalar(spikeRoot.scale.x + (targetScale - spikeRoot.scale.x) * 0.06);
+    // 4-Act Scroll-Craft Choreography (distinct spatial beat per section)
+    // Act 1 (0.00-0.25): Hero right-hand counterbalance
+    // Act 2 (0.25-0.55): Featured showcase gentle sculptural sweep & slight close-in
+    // Act 3 (0.55-0.85): Repository working surface — recedes calmly for scanability
+    // Act 4 (0.85-1.00): Closing monograph — resolves cleanly at center-right
+    const bFeat = smoothBand(scrollProgress, 0.06, 0.34);
+    const bRepo = smoothBand(scrollProgress, 0.38, 0.72);
+    const bClose = smoothBand(scrollProgress, 0.78, 1.00);
 
-    const targetRotY = userRotY + scrollProgress * 1.15 + pointerNX * 0.16;
-    const targetRotX = userRotX + scrollProgress * 0.24 + pointerNY * 0.10;
+    let targetX, targetY, targetScale;
+    if (isMobile) {
+      targetX = 0.0;
+      targetY = THREE.MathUtils.lerp(1.38, 0.08, bFeat) + (prefersReduced ? 0 : Math.sin(t * 0.65) * 0.04);
+      targetScale = THREE.MathUtils.lerp(0.56, 0.50, bRepo);
+    } else {
+      targetX = 2.15 - bFeat * 1.45 - bRepo * 0.75 + bClose * 1.15;
+      targetY = 0.02 - bFeat * 0.14 - bRepo * 0.14 + bClose * 0.22 + (prefersReduced ? 0 : Math.sin(t * 0.65) * 0.055);
+      targetScale = 1.10 + bFeat * 0.06 - bRepo * 0.18 + bClose * 0.06;
+    }
+
+    const scrollYaw = bFeat * 0.85 + bRepo * 0.75 + bClose * 0.45;
+    const scrollPitch = bFeat * 0.16 - bRepo * 0.08 + bClose * 0.06;
+
+    spikeRoot.position.x += (targetX - spikeRoot.position.x) * 0.065;
+    spikeRoot.position.y += (targetY - spikeRoot.position.y) * 0.065;
+    spikeRoot.scale.setScalar(spikeRoot.scale.x + (targetScale - spikeRoot.scale.x) * 0.065);
+
+    const pInfluence = prefersReduced ? 0 : 1;
+    const targetRotY = userRotY + scrollYaw + pointerNX * 0.14 * pInfluence;
+    const targetRotX = userRotX + scrollPitch + pointerNY * 0.08 * pInfluence;
     spikeRoot.rotation.y += (targetRotY - spikeRoot.rotation.y) * 0.08;
     spikeRoot.rotation.x += (targetRotX - spikeRoot.rotation.x) * 0.08;
+
+    // Update live structural yaw readout (only on integer degree change, zero DOM thrash)
+    if (yawEl && !isMobile) {
+      const deg = ((Math.round((spikeRoot.rotation.y * 180) / Math.PI) % 360) + 360) % 360;
+      if (deg !== lastDisplayedDeg) {
+        lastDisplayedDeg = deg;
+        yawEl.textContent = `YAW ${String(deg).padStart(3, '0')}°`;
+      }
+    }
 
     renderer.render(scene, camera);
   }
