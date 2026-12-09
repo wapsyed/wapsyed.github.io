@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-style="liquid-glass">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>wapsyed: 4 Editorial Aesthetic Directions (Live Preview)</title>
+<meta name="description" content="Interactive aesthetic preview comparing 4 minimalist editorial directions for wapsyed.github.io with the real 3D SARS-CoV-2 Spike trimer (PDB 6VSB)."/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F4F6FA'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23B81D24'/%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="themes.css"/>
+</head>
+<body>
+
+<!-- Plane 0: Atmospheric & Grain Layers -->
+<div class="atmosphere-layer" aria-hidden="true"></div>
+<div class="grain-layer" aria-hidden="true"></div>
+
+<!-- Plane 1: Real 3D SARS-CoV-2 Spike Trimer (PDB 6VSB, 148k tris, 100% solid at 50% canvas opacity) -->
+<canvas id="spike-stage" aria-label="Interactive 3D SARS-CoV-2 Spike glycoprotein trimer (PDB 6VSB)"></canvas>
+
+<!-- Live Structural Telemetry & Soft Reset (Desktop) -->
+<button type="button" class="specimen-rail" id="specimenReset" aria-label="Reset 3D Spike protein orientation" title="Drag the canvas to inspect PDB 6VSB. Click to reset orientation.">
+  <span class="specimen-dot" aria-hidden="true"></span>
+  <span class="specimen-id">PDB 6VSB</span>
+  <span class="specimen-sep" aria-hidden="true">/</span>
+  <span class="specimen-telemetry" id="spikeYaw">YAW 340°</span>
+</button>
+
+<!-- Floating Style Curatorial Switcher (Compare all 4 directions live — keys 1 to 4) -->
+<aside class="style-dock" aria-label="Switch aesthetic preview">
+  <div class="style-dock-inner">
+    <a class="dock-back" href="./" title="Return to live homepage">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 8h-9M7.5 4l-4 4 4 4"/></svg>
+      <span>Live Hub</span>
+    </a>
+    <div class="dock-tabs" role="tablist" aria-label="Editorial aesthetic directions">
+      <button type="button" class="dock-btn active" role="tab" aria-selected="true" data-pick="liquid-glass">
+        <span class="dock-swatch" style="background:linear-gradient(135deg,#ffffff 50%,#dce5f2 50%)"></span>
+        <span>1. Liquid Glass</span>
+      </button>
+      <button type="button" class="dock-btn" role="tab" aria-selected="false" data-pick="swiss-editorial">
+        <span class="dock-swatch" style="background:linear-gradient(135deg,#F5F2EB 55%,#B81D24 55%)"></span>
+        <span>2. Swiss Nature</span>
+      </button>
+      <button type="button" class="dock-btn" role="tab" aria-selected="false" data-pick="studio-ceramic">
+        <span class="dock-swatch" style="background:linear-gradient(135deg,#F4EFE7 55%,#A63429 55%)"></span>
+        <span>3. Studio Ceramic</span>
+      </button>
+      <button type="button" class="dock-btn" role="tab" aria-selected="false" data-pick="editorial-noir">
+        <span class="dock-swatch" style="background:linear-gradient(135deg,#0B0B0E 60%,#D92B36 60%)"></span>
+        <span>4. Editorial Noir</span>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- Plane 2: Semantic Content Surface -->
+<div class="page-shell">
+  <div class="nav-wrap">
+    <header class="nav-pill">
+      <a class="brand" href="./">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span>wapsyed</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary links">
+        <a href="https://wapsyed.github.io/nature-news-and-views-style/">Nature Skill</a>
+        <a href="#repositories">Repositories</a>
+        <a href="https://github.com/wapsyed" target="_blank" rel="noopener">
+          <span>GitHub</span>
+          <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
+        </a>
+      </nav>
+      <span class="style-badge" id="styleBadge">Liquid Glass · Carbon</span>
+    </header>
+  </div>
+
+  <main class="wrap">
+    <!-- Act 1: Dimensional Hero -->
+    <section class="hero" data-act="hero">
+      <div class="hero-card" id="heroCard">
+        <h1>Scientific tools, atlases &amp; AI skills.</h1>
+        <p class="hero-lead">
+          Open computational biology workflows, multi-omic translation frameworks, and editorial visualization systems by <strong>wapsyed</strong>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wapsyed.github.io/nature-news-and-views-style/">
+            <span>Explore Nature Skill</span>
+            <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg>
+          </a>
+          <a class="btn" href="#repositories">Browse Repositories</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act 2: Featured Skill Showcase -->
+    <section class="featured-section" data-act="featured" aria-labelledby="featured-heading">
+      <div class="section-head">
+        <h2 id="featured-heading">Featured Skill &amp; Design System</h2>
+        <span class="section-meta">wapsyed/nature-news-and-views-style</span>
+      </div>
+
+      <article class="surface featured-card" id="featuredCard">
+        <div class="featured-main">
+          <h3>Nature News &amp; Views Style</h3>
+          <p>
+            Installable AI Agent Skill (<code>SKILL.md</code> + 15 curated plates) and interactive <strong>Nature ColorBrewer</strong> for organic biological art, 100% ungrouped 600 DPI Canva <code>.pptx</code> figures, Python/R charts, <strong>4:5 outreach carousels</strong>, <strong>animated <code>9:16</code> / <code>16:9</code> explainer videos</strong>, and <strong>minimalist <em>Nature</em> editorial slide decks (<code>.pptx</code> + PDF)</strong>.
+          </p>
+          <div class="featured-actions">
+            <a class="btn btn-primary btn-sm" href="https://wapsyed.github.io/nature-news-and-views-style/">
+              <span>Explore Nature Skill</span>
+              <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg>
+            </a>
+            <a class="btn btn-sm" href="https://wapsyed.github.io/nature-news-and-views-style/assets/Nature_News_and_Views_Design_System.pdf">
+              <span>Vector PDF (4 pp.)</span>
+              <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v8M4.5 8.5L8 12l3.5-3.5"/></svg>
+            </a>
+            <a class="btn btn-sm" href="https://github.com/wapsyed/nature-news-and-views-style" target="_blank" rel="noopener">
+              <span>Source Repo</span>
+              <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="featured-specs">
+          <div class="swatch-bar" role="img" aria-label="Nature editorial palette">
+            <span style="background:#DCE2E8"></span>
+            <span style="background:#8A99A8"></span>
+            <span style="background:#4BA1D4"></span>
+            <span style="background:#0072B2"></span>
+            <span style="background:#0F2B4C"></span>
+            <span style="background:#B81D24"></span>
+          </div>
+          <dl class="spec-list">
+            <div><dt>Workflows</dt><dd>6 Modes (W1 to W6)</dd></div>
+            <div><dt>Formats</dt><dd>Art, .pptx, Charts, 4:5, Video, Decks</dd></div>
+            <div><dt>ColorBrewer</dt><dd>4 Python matplotlib SVGs</dd></div>
+            <div><dt>Booklet</dt><dd>A4 Landscape, 0 Raster</dd></div>
+            <div><dt>Platforms</dt><dd>Gemini, Antigravity, Any AI</dd></div>
+          </dl>
+        </div>
+      </article>
+    </section>
+
+    <!-- Act 3: Open-Source Repositories -->
+    <section class="repos-section" id="repositories" data-act="repositories" aria-labelledby="repos-heading">
+      <div class="section-head">
+        <h2 id="repos-heading">Open-Source Repositories</h2>
+        <span class="section-meta" id="syncStatus" aria-live="polite">11 original public repos · synced snapshot</span>
+      </div>
+
+      <div class="repo-controls">
+        <div class="pill-row" id="langFilters" role="group" aria-label="Filter repositories by language"></div>
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+          <input type="search" id="repoSearch" class="search-input" placeholder="Filter repositories…" aria-label="Filter repositories"/>
+          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="repo-grid" id="repoGrid"></div>
+    </section>
+
+    <!-- Act 4: Resolved Closing Monograph -->
+    <footer class="surface closing-monograph" data-act="close">
+      <div class="closing-primary">
+        <h2>Built for reproducible science and visual clarity.</h2>
+        <p>Every workflow, atlas, and design tool here is open-source and maintained on GitHub.</p>
+      </div>
+      <div class="closing-actions">
+        <a class="btn btn-primary btn-sm" href="https://github.com/wapsyed" target="_blank" rel="noopener">
+          <span>GitHub Profile</span>
+          <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
+        </a>
+        <a class="btn btn-sm" href="#top" id="backToTop">Back to Top</a>
+      </div>
+      <div class="closing-meta">
+        <span><strong>wapsyed</strong> · Aesthetic Direction Preview</span>
+        <span>3D Specimen: SARS-CoV-2 prefusion Spike trimer (<code>PDB 6VSB</code>, 148,506 tris)</span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script>
+const STYLES = {
+  'liquid-glass':    { badge: 'Liquid Glass · Carbon' },
+  'swiss-editorial': { badge: 'Swiss Nature · Graphite Print' },
+  'studio-ceramic':  { badge: 'Studio Ceramic · Warm Stone' },
+  'editorial-noir':  { badge: 'Editorial Noir · Obsidian' },
+};
+const STYLE_KEYS = Object.keys(STYLES);
+const rootEl = document.documentElement;
+const styleBadge = document.getElementById('styleBadge');
+
+function applyStyle(name, updateUrl = true) {
+  const key = STYLES[name] ? name : 'liquid-glass';
+  rootEl.dataset.style = key;
+  styleBadge.textContent = STYLES[key].badge;
+  document.querySelectorAll('.dock-btn').forEach(btn => {
+    const active = btn.dataset.pick === key;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+  if (updateUrl && history.replaceState) {
+    const u = new URL(window.location.href);
+    u.searchParams.set('style', key);
+    history.replaceState(null, '', u.toString());
+  }
+  window.dispatchEvent(new CustomEvent('wapsyed-style-change', { detail: { style: key } }));
+}
+
+const initialParam = new URLSearchParams(window.location.search).get('style');
+applyStyle(STYLES[initialParam] ? initialParam : 'liquid-glass', false);
+
+document.querySelectorAll('.dock-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyStyle(btn.dataset.pick, true));
+});
+
+// Keyboard shortcuts 1-4 for fast side-by-side comparison
+window.addEventListener('keydown', (e) => {
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+  const idx = parseInt(e.key, 10) - 1;
+  if (idx >= 0 && idx < STYLE_KEYS.length) applyStyle(STYLE_KEYS[idx], true);
+});
+
+document.getElementById('backToTop').addEventListener('click', (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
+
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.addEventListener('pointermove', (e) => {
+    const card = e.target.closest && e.target.closest('.surface');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+}
+
+// Scroll-Craft Hero parallax
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const heroCard = document.getElementById('heroCard');
+function syncHeroParallax() {
+  if (!prefersReducedMotion && window.innerWidth > 820 && heroCard) {
+    const heroP = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight * 0.72)));
+    heroCard.style.transform = `translate3d(0, ${(heroP * -26).toFixed(1)}px, 0)`;
+    heroCard.style.opacity = (1 - heroP * 0.16).toFixed(3);
+  } else if (heroCard) {
+    heroCard.style.transform = '';
+    heroCard.style.opacity = '';
+  }
+}
+syncHeroParallax();
+window.addEventListener('scroll', syncHeroParallax, { passive: true });
+window.addEventListener('resize', syncHeroParallax, { passive: true });
+
+// Auto-synced Repositories
+const FALLBACK_REPOS = [
+  { name: "mousetohuman_multilayer", description: "A multi-omic predictive framework for mouse-to-human translation of blood transcriptomes across vaccination, infection and injury.", homepage: "", html_url: "https://github.com/wapsyed/mousetohuman_multilayer", language: "HTML", topics: ["bioinformatics", "epigenomics", "genomics", "workflow"], stargazers_count: 1, updated_at: "2026-11-09T13:59:44Z", fork: false },
+  { name: "cursor", description: "Acesse o site para mais informações", homepage: "https://sites.google.com/view/cursocursor/home", html_url: "https://github.com/wapsyed/cursor", language: "HTML", topics: ["cursos", "tutorial"], stargazers_count: 12, updated_at: "2026-11-24T18:50:56Z", fork: false },
+  { name: "covidvax_atlas", description: "Transcriptomic atlas and comparative analysis of COVID-19 vaccination datasets.", homepage: "", html_url: "https://github.com/wapsyed/covidvax_atlas", language: "R", topics: [], stargazers_count: 2, updated_at: "2026-11-07T20:59:40Z", fork: false },
+  { name: "VaxGO", description: "Gene ontology and functional enrichment workflows for systems vaccinology.", homepage: "", html_url: "https://github.com/wapsyed/VaxGO", language: "HTML", topics: [], stargazers_count: 2, updated_at: "2025-11-24T22:01:54Z", fork: false },
+  { name: "upvacina", description: "", homepage: "", html_url: "https://github.com/wapsyed/upvacina", language: "HTML", topics: [], stargazers_count: 0, updated_at: "2026-11-09T13:59:59Z", fork: false },
+  { name: "mousetohuman_predict", description: "", homepage: "", html_url: "https://github.com/wapsyed/mousetohuman_predict", language: "HTML", topics: [], stargazers_count: 0, updated_at: "2026-09-18T05:18:09Z", fork: false },
+  { name: "collabs", description: "", homepage: "", html_url: "https://github.com/wapsyed/collabs", language: "HTML", topics: [], stargazers_count: 0, updated_at: "2026-09-22T01:47:03Z", fork: false },
+  { name: "iara_sorology", description: "", homepage: "", html_url: "https://github.com/wapsyed/iara_sorology", language: null, topics: [], stargazers_count: 0, updated_at: "2025-06-23T15:39:13Z", fork: false },
+  { name: "academicsnetwork", description: "Network de docentes da FCFRP-USP com suas linhas de pesquisa, palavras-chave, bloco, departamento e colaborações internacionais.", homepage: "https://wapsyed.github.io/academicsnetwork", html_url: "https://github.com/wapsyed/academicsnetwork", language: "JavaScript", topics: [], stargazers_count: 0, updated_at: "2019-08-19T17:59:01Z", fork: false },
+  { name: "rededeentidades", description: "Rede de entidades da FCFRP-USP criada pelo projeto Vidya Academics", homepage: "https://sites.google.com/view/vidyadrive/academics", html_url: "https://github.com/wapsyed/rededeentidades", language: "JavaScript", topics: [], stargazers_count: 0, updated_at: "2019-01-31T17:46:57Z", fork: false },
+  { name: "blog", description: "", homepage: "", html_url: "https://github.com/wapsyed/blog", language: null, topics: [], stargazers_count: 0, updated_at: "2019-02-05T19:48:41Z", fork: false }
+];
+
+const EXCLUDE_NAMES = new Set(["wapsyed.github.io", "nature-news-and-views-style"]);
+const ICON_EXT = '<svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>';
+const ICON_STAR = '<svg class="ico-star" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.6l1.95 3.95 4.36.63-3.16 3.08.75 4.34L8 11.55 4.1 13.6l.75-4.34L1.69 6.18l4.36-.63L8 1.6z"/></svg>';
+
+let allRepos = [];
+let activeLang = "All";
+const searchInput = document.getElementById("repoSearch");
+const searchClear = document.getElementById("searchClear");
+
+function esc(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function cleanUrl(u) {
+  if (!u) return "";
+  const t = u.trim();
+  return !t ? "" : (/^https?:\/\//i.test(t) ? t : "https://" + t);
+}
+function normalizeAndSort(list) {
+  return list
+    .filter(r => r && !r.fork && !r.private && !EXCLUDE_NAMES.has(r.name))
+    .sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0));
+}
+function renderLangFilters() {
+  const counts = {};
+  allRepos.forEach(r => { const lang = r.language || "Other"; counts[lang] = (counts[lang] || 0) + 1; });
+  const langs = ["All", ...Object.keys(counts).sort((a, b) => counts[b] - counts[a])];
+  document.getElementById("langFilters").innerHTML = langs.map(l => {
+    const cnt = l === "All" ? allRepos.length : counts[l];
+    const isActive = l === activeLang;
+    return `<button type="button" class="pill${isActive ? ' active' : ''}" aria-pressed="${isActive}" data-lang="${esc(l)}">${esc(l)} <span class="pill-count">${cnt}</span></button>`;
+  }).join("");
+}
+document.getElementById("langFilters").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-lang]");
+  if (!btn) return;
+  activeLang = btn.dataset.lang;
+  renderLangFilters();
+  renderRepos();
+});
+searchInput.addEventListener("input", () => { searchClear.hidden = !searchInput.value.trim(); renderRepos(); });
+searchClear.addEventListener("click", () => { searchInput.value = ""; searchClear.hidden = true; renderRepos(); searchInput.focus(); });
+
+function renderRepos() {
+  const q = (searchInput.value || "").trim().toLowerCase();
+  const filtered = allRepos.filter(r => {
+    const lang = r.language || "Other";
+    if (activeLang !== "All" && lang !== activeLang) return false;
+    if (!q) return true;
+    return [r.name, r.description || "", lang, ...(r.topics || [])].join(" ").toLowerCase().includes(q);
+  });
+  const grid = document.getElementById("repoGrid");
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="surface repo-empty"><p>No repositories match <strong>${esc(q || activeLang)}</strong>.</p><button type="button" class="btn btn-sm" id="resetFilterBtn">Reset Filters</button></div>`;
+    document.getElementById("resetFilterBtn").addEventListener("click", () => {
+      activeLang = "All"; searchInput.value = ""; searchClear.hidden = true; renderLangFilters(); renderRepos();
+    });
+    return;
+  }
+  const useLeadSpan = activeLang === "All" && !q && filtered.length >= 4 && filtered.length % 2 === 1;
+  grid.innerHTML = filtered.map((r, idx) => {
+    const year = r.updated_at ? new Date(r.updated_at).getFullYear() : "";
+    const home = cleanUrl(r.homepage);
+    const desc = r.description && r.description.trim()
+      ? `<p class="repo-desc">${esc(r.description)}</p>`
+      : `<p class="repo-desc empty">Open-source scientific repository on GitHub.</p>`;
+    const tags = [];
+    if (r.language) tags.push(`<span class="tag lang">${esc(r.language)}</span>`);
+    if (r.stargazers_count > 0) tags.push(`<span class="tag star">${ICON_STAR}<span>${r.stargazers_count}</span></span>`);
+    (r.topics || []).slice(0, 3).forEach(t => tags.push(`<span class="tag">${esc(t)}</span>`));
+    const spanCls = (useLeadSpan && idx === 0) ? " repo-card--lead" : "";
+    return `
+      <article class="surface repo-card${spanCls}">
+        <div class="repo-top">
+          <a class="repo-name" href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name)}</a>
+          <span class="repo-year">${year}</span>
+        </div>
+        ${desc}
+        <div class="repo-tags">${tags.join("")}</div>
+        <div class="repo-foot">
+          <a class="repo-link" href="${esc(r.html_url)}" target="_blank" rel="noopener"><span>Repository</span>${ICON_EXT}</a>
+          ${home ? `<a class="repo-link secondary" href="${esc(home)}" target="_blank" rel="noopener"><span>Live Site</span>${ICON_EXT}</a>` : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+allRepos = normalizeAndSort(FALLBACK_REPOS);
+renderLangFilters();
+renderRepos();
+
+fetch("https://api.github.com/users/wapsyed/repos?per_page=100&type=owner&sort=updated", { headers: { "Accept": "application/vnd.github+json" } })
+  .then(res => { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+  .then(data => {
+    if (Array.isArray(data) && data.length) {
+      allRepos = normalizeAndSort(data);
+      renderLangFilters();
+      renderRepos();
+      document.getElementById("syncStatus").textContent = `${allRepos.length} original public repos · live from GitHub`;
+    }
+  })
+  .catch(() => {});
+</script>
+<script type="module" src="themes-spike.js"></script>
+</body>
+</html>
