@@ -1,264 +1,154 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>wapsyed — Public Scientific Projects &amp; AI Skills</title>
-<meta name="description" content="Public hub of bioinformatics pipelines, scientific software, and AI research skills by wapsyed — automatically synced with original GitHub repositories."/>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFFFFF'/%3E%3Crect x='4' y='4' width='8' height='24' fill='%23B81D24'/%3E%3Crect x='15' y='4' width='13' height='24' fill='%230F2B4C'/%3E%3C/svg%3E"/>
+<title>wapsyed — Scientific Software, Data Atlases &amp; AI Skills</title>
+<meta name="description" content="Public open-source hub by wapsyed featuring an interactive 3D SARS-CoV-2 Spike Protein (PDB 6VSB) in Liquid Glass, the Nature News & Views AI skill, and original GitHub repositories."/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F4F6FA'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23B81D24'/%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
-<style>
-  :root {
-    --white: #FFFFFF;
-    --band: #F5F6F7;
-    --crimson: #B81D24;
-    --crimson-dk: #961720;
-    --sky: #4BA1D4;
-    --blue: #0072B2;
-    --navy: #0F2B4C;
-    --ink: #1A1A1A;
-    --muted: #5A5750;
-    --rule: #E5E7EB;
-    --font-sans: 'Inter', 'Liberation Sans', Helvetica, Arial, sans-serif;
-    --font-display: 'Barlow Condensed', 'Liberation Sans', Helvetica, Arial, sans-serif;
-    --font-mono: 'JetBrains Mono', 'Liberation Mono', ui-monospace, monospace;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--white); color: var(--ink);
-    font-family: var(--font-sans); font-size: 14px; line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration: none; }
-  code { font-family: var(--font-mono); font-size: 12px; }
-
-  .topbar {
-    position: sticky; top: 0; z-index: 30;
-    background: rgba(255,255,255,0.98); border-bottom: 1.5px solid var(--ink);
-  }
-  .topbar-inner {
-    max-width: 1100px; margin: 0 auto; padding: 0 24px;
-    display: flex; align-items: center; justify-content: space-between; min-height: 54px; gap: 16px;
-  }
-  .brand { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
-  .brand-mark { width: 8px; height: 20px; background: var(--crimson); display: inline-block; }
-  .brand-title {
-    font-family: var(--font-display); font-weight: 800; font-size: 20px;
-    letter-spacing: 0.04em; text-transform: uppercase; line-height: 1;
-  }
-  .top-nav { display: flex; align-items: center; gap: 18px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
-  .top-nav a:hover { color: var(--ink); }
-
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 40px 24px 72px; }
-
-  .hero { max-width: 780px; margin-bottom: 34px; }
-  .kicker {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--crimson); margin-bottom: 8px;
-  }
-  .hero h1 {
-    font-family: var(--font-display); font-weight: 800; font-size: clamp(36px, 5vw, 52px);
-    line-height: 1.0; letter-spacing: 0.015em; text-transform: uppercase; margin: 0 0 12px;
-  }
-  .hero p { font-size: 15.5px; color: #333333; margin: 0; line-height: 1.58; }
-
-  .btn {
-    display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-sans);
-    font-size: 12px; font-weight: 600; padding: 7px 13px; border-radius: 3px;
-    border: 1px solid var(--ink); cursor: pointer; background: #FFFFFF; color: var(--ink);
-  }
-  .btn:hover { background: var(--band); }
-  .btn-primary { background: var(--crimson); border-color: var(--crimson); color: #FFFFFF; }
-  .btn-primary:hover { background: var(--crimson-dk); border-color: var(--crimson-dk); }
-  .btn-subtle { border-color: var(--rule); color: var(--muted); }
-  .btn-subtle:hover { border-color: var(--ink); color: var(--ink); }
-
-  /* Featured Project Card */
-  .section-label {
-    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
-    border-top: 2px solid var(--ink); padding-top: 10px; margin-bottom: 16px;
-  }
-  .section-label h2 {
-    font-family: var(--font-display); font-weight: 800; font-size: 24px;
-    letter-spacing: 0.02em; text-transform: uppercase; margin: 0; line-height: 1.05;
-  }
-  .section-meta { font-size: 12px; color: var(--muted); }
-
-  .featured-card {
-    border: 1px solid var(--rule); border-top: 3px solid var(--crimson);
-    padding: 24px 26px; margin-bottom: 42px; background: #FFFFFF;
-    display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 24px; align-items: center;
-  }
-  .featured-eyebrow {
-    font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--crimson);
-    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;
-  }
-  .featured-card h3 {
-    font-family: var(--font-display); font-weight: 800; font-size: 30px;
-    text-transform: uppercase; letter-spacing: 0.02em; margin: 0 0 8px; line-height: 1.02;
-  }
-  .featured-card p { margin: 0 0 16px; font-size: 14px; color: #333; line-height: 1.55; }
-  .featured-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .featured-swatch-panel {
-    border: 1px solid var(--rule); background: var(--band); padding: 14px 16px;
-  }
-  .swatch-strip { display: flex; height: 22px; margin-bottom: 10px; border: 1px solid rgba(0,0,0,0.08); }
-  .swatch-strip span { flex: 1; }
-  .featured-facts { margin: 0; padding: 0; list-style: none; font-size: 12px; color: #333; }
-  .featured-facts li { padding: 3.5px 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 8px; }
-  .featured-facts li:last-child { border-bottom: none; }
-  .featured-facts strong { color: var(--ink); }
-
-  /* Filter Toolbar */
-  .repo-controls {
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-    margin-bottom: 16px;
-  }
-  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pill {
-    font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; padding: 4px 10px;
-    border-radius: 2px; border: 1px solid #CBD5E1; background: #FFFFFF; color: var(--ink); cursor: pointer;
-  }
-  .pill.active, .pill:hover { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
-  .search-input {
-    font-family: var(--font-sans); font-size: 12.5px; padding: 6px 11px; width: 240px; max-width: 100%;
-    border: 1px solid #CBD5E1; border-radius: 2px; color: var(--ink); background: #FFFFFF;
-  }
-  .search-input:focus { outline: none; border-color: var(--ink); }
-
-  /* Repo Grid */
-  .repo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .repo-card {
-    border: 1px solid var(--rule); border-top: 2px solid var(--navy);
-    padding: 16px 18px; background: #FFFFFF; display: flex; flex-direction: column;
-    transition: border-color .15s;
-  }
-  .repo-card:hover { border-top-color: var(--crimson); }
-  .repo-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
-  .repo-name { font-size: 15px; font-weight: 700; word-break: break-word; }
-  .repo-name:hover { color: var(--crimson); }
-  .repo-year { font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
-  .repo-desc {
-    margin: 0 0 12px; font-size: 12.5px; color: #3F3F3F; line-height: 1.48; flex: 1;
-  }
-  .repo-desc.empty { color: #8A99A8; font-style: italic; }
-  .repo-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
-  .tag {
-    font-size: 10.5px; font-weight: 600; padding: 2px 6px; border-radius: 2px;
-    background: var(--band); color: var(--ink);
-  }
-  .tag.lang { background: #EBF3F9; color: var(--navy); }
-  .tag.star { background: #FDF2F2; color: var(--crimson); }
-  .repo-foot {
-    display: flex; gap: 8px; flex-wrap: wrap; padding-top: 10px;
-    border-top: 1px solid var(--rule); margin-top: auto;
-  }
-  .repo-link { font-size: 12px; font-weight: 600; color: var(--blue); }
-  .repo-link:hover { text-decoration: underline; }
-  .repo-link.secondary { color: var(--muted); }
-
-  footer {
-    border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 16px;
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-    font-size: 12px; color: var(--muted);
-  }
-
-  @media (max-width: 920px) {
-    .featured-card { grid-template-columns: 1fr; }
-    .repo-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 620px) {
-    .repo-grid { grid-template-columns: 1fr; }
-    .topbar-inner { flex-wrap: wrap; padding: 8px 16px; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="./">
-      <span class="brand-mark"></span>
-      <span class="brand-title">wapsyed projects</span>
-    </a>
-    <nav class="top-nav" aria-label="Primary links">
-      <a href="https://wapsyed.github.io/nature-news-and-views-style/">Nature Skill</a>
-      <a href="#repositories">Repositories</a>
-      <a href="https://github.com/wapsyed" target="_blank" rel="noopener">GitHub ↗</a>
-    </nav>
-  </div>
-</header>
+<!-- Full-Bleed Interactive 3D SARS-CoV-2 Spike Protein (PDB 6VSB) Backdrop -->
+<canvas id="spike-stage" aria-label="Interactive 3D SARS-CoV-2 Spike glycoprotein trimer in Liquid Glass"></canvas>
 
-<main class="wrap">
-  <section class="hero">
-    <div class="kicker">Open-Source Research Portfolio · Bioinformatics &amp; Scientific AI</div>
-    <h1>Scientific Tools, Data Atlases &amp; AI Skills</h1>
-    <p>
-      A public directory of open-source repositories created by <strong>wapsyed</strong> — spanning systems immunology, multi-omic translation, bioinformatics workflows, and publication-grade scientific visualization. Original public repositories sync automatically from GitHub (forks excluded).
-    </p>
-  </section>
-
-  <!-- FEATURED SKILL & DESIGN SYSTEM -->
-  <div class="section-label">
-    <h2>Featured · AI Skill &amp; Editorial Design System</h2>
-    <span class="section-meta">Dedicated public repository + interactive GitHub Pages site</span>
+<div class="page-shell">
+  <!-- Floating Apple Liquid Glass Navigation Pill -->
+  <div class="nav-wrap">
+    <header class="nav-pill">
+      <a class="brand" href="./">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span>wapsyed</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary links">
+        <a href="https://wapsyed.github.io/nature-news-and-views-style/">Nature Skill</a>
+        <a href="#repositories">Repositories</a>
+        <a href="https://github.com/wapsyed" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Light or Dark Liquid Glass theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span id="themeLabel">Obsidian</span>
+      </button>
+    </header>
   </div>
 
-  <article class="featured-card">
-    <div>
-      <div class="featured-eyebrow">wapsyed/nature-news-and-views-style · 4 Workflows</div>
-      <h3>Nature News &amp; Views Style</h3>
-      <p>
-        Installable AI Agent Skill (<code>SKILL.md</code> + 15 curated plates) and interactive <strong>Nature ColorBrewer</strong> for generating organic editorial biological illustrations, 100% ungrouped 600 DPI Canva <code>.pptx</code> figures, Python/R charts, and 4:5 warm-cream scientific outreach carousels.
+  <main class="wrap">
+    <!-- Keynote Minimalist Hero (Right space lets the interactive 3D Liquid Glass Spike breathe) -->
+    <section class="hero">
+      <p class="hero-eyebrow">Systems Immunology · Bioinformatics · Scientific AI</p>
+      <h1>Scientific tools, atlases &amp; AI skills.</h1>
+      <p class="hero-lead">
+        Open-source computational biology workflows, multi-omic translation frameworks, and editorial visualization systems by <strong>wapsyed</strong>. Drag anywhere on the canvas to rotate the prefusion SARS-CoV-2 Spike trimer.
       </p>
-      <div class="featured-actions">
-        <a class="btn btn-primary" href="https://wapsyed.github.io/nature-news-and-views-style/">Open Interactive Guide &amp; ColorBrewer →</a>
-        <a class="btn" href="https://wapsyed.github.io/nature-news-and-views-style/assets/Nature_News_and_Views_Design_System.pdf">4-Page Vector PDF ↓</a>
-        <a class="btn btn-subtle" href="https://github.com/wapsyed/nature-news-and-views-style" target="_blank" rel="noopener">GitHub ↗</a>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://wapsyed.github.io/nature-news-and-views-style/">Explore Nature Skill →</a>
+        <a class="btn" href="#repositories">Browse Repositories</a>
       </div>
-    </div>
-    <div class="featured-swatch-panel">
-      <div class="swatch-strip" title="Deep Nature Crimson + 3-Step Blue + Cool Greys">
-        <span style="background:#DCE2E8"></span>
-        <span style="background:#8A99A8"></span>
-        <span style="background:#4BA1D4"></span>
-        <span style="background:#0072B2"></span>
-        <span style="background:#0F2B4C"></span>
-        <span style="background:#B81D24"></span>
+    </section>
+
+    <!-- Featured Liquid Glass Showcase Card -->
+    <section class="featured-section" aria-labelledby="featured-heading">
+      <div class="section-head">
+        <h2 id="featured-heading">Featured Skill &amp; Design System</h2>
+        <span class="section-meta">Dedicated open-source repository</span>
       </div>
-      <ul class="featured-facts">
-        <li><span>Workflows</span><strong>W1 Art · W2 .pptx · W3 R/Py · W4 4:5</strong></li>
-        <li><span>ColorBrewer</span><strong>4 Python matplotlib Vector SVGs</strong></li>
-        <li><span>Vector Booklet</span><strong>4-Page A4 Landscape (0 Raster)</strong></li>
-        <li><span>Install Target</span><strong>Gemini Gem · Antigravity · Any AI</strong></li>
-      </ul>
-    </div>
-  </article>
 
-  <!-- AUTO-SYNCED PUBLIC REPOSITORIES -->
-  <div class="section-label" id="repositories">
-    <h2>Public Original Repositories</h2>
-    <span class="section-meta" id="syncStatus">Loading live repositories from GitHub…</span>
-  </div>
+      <article class="glass-surface featured-card">
+        <div>
+          <div class="featured-kicker">wapsyed/nature-news-and-views-style · 4 Workflows</div>
+          <h3>Nature News &amp; Views Style</h3>
+          <p>
+            Installable AI Agent Skill (<code>SKILL.md</code> + 15 curated visual plates) and interactive <strong>Nature ColorBrewer</strong> for organic editorial biological illustrations, 100% ungrouped 600 DPI Canva <code>.pptx</code> figures, Python/R charts, and 4:5 warm-cream outreach carousels.
+          </p>
+          <div class="featured-actions">
+            <a class="btn btn-primary btn-sm" href="https://wapsyed.github.io/nature-news-and-views-style/">Open Visual Guide &amp; ColorBrewer →</a>
+            <a class="btn btn-sm" href="https://wapsyed.github.io/nature-news-and-views-style/assets/Nature_News_and_Views_Design_System.pdf">4-Page Vector PDF ↓</a>
+            <a class="btn btn-sm" href="https://github.com/wapsyed/nature-news-and-views-style" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
 
-  <div class="repo-controls">
-    <div class="pill-row" id="langFilters"></div>
-    <input type="search" id="repoSearch" class="search-input" placeholder="Filter repositories…" aria-label="Filter repositories" oninput="renderRepos()"/>
-  </div>
+        <div class="featured-specs">
+          <div class="swatch-bar" title="Deep Nature Crimson + 3-Step Blue + Cool Greys">
+            <span style="background:#DCE2E8"></span>
+            <span style="background:#8A99A8"></span>
+            <span style="background:#4BA1D4"></span>
+            <span style="background:#0072B2"></span>
+            <span style="background:#0F2B4C"></span>
+            <span style="background:#B81D24"></span>
+          </div>
+          <ul class="spec-list">
+            <li><span>Workflows</span><strong>Art · .pptx · R/Py · 4:5</strong></li>
+            <li><span>ColorBrewer</span><strong>4 Python matplotlib SVGs</strong></li>
+            <li><span>Vector Booklet</span><strong>A4 Landscape · 0 Raster</strong></li>
+            <li><span>Platforms</span><strong>Gemini · Antigravity · Any AI</strong></li>
+          </ul>
+        </div>
+      </article>
+    </section>
 
-  <div class="repo-grid" id="repoGrid"></div>
+    <!-- Auto-Synced Original Public Repositories -->
+    <section id="repositories" aria-labelledby="repos-heading">
+      <div class="section-head">
+        <h2 id="repos-heading">Open-Source Repositories</h2>
+        <span class="section-meta" id="syncStatus">Syncing original public repositories…</span>
+      </div>
 
-  <footer>
-    <span><strong>wapsyed</strong> · Public Open-Source Portfolio (<code>wapsyed.github.io</code>)</span>
-    <span>Auto-synced via GitHub API (original public repos only · forks excluded)</span>
-  </footer>
-</main>
+      <div class="repo-controls">
+        <div class="pill-row" id="langFilters"></div>
+        <input type="search" id="repoSearch" class="search-input" placeholder="Search repositories…" aria-label="Search repositories"/>
+      </div>
+
+      <div class="repo-grid" id="repoGrid"></div>
+    </section>
+
+    <footer class="glass-surface site-footer">
+      <span><strong>wapsyed</strong> · Public Open-Source Portfolio</span>
+      <span>3D Backdrop: SARS-CoV-2 prefusion Spike trimer (<code>PDB 6VSB</code>, RBD-up)</span>
+    </footer>
+  </main>
+</div>
 
 <script>
-// Static snapshot fallback from GitHub (original non-fork public repos) for instant paint & rate-limit resilience
+// Adaptive Light Studio / Dark Obsidian Liquid Glass toggle
+const rootEl = document.documentElement;
+const toggleBtn = document.getElementById('themeToggle');
+const themeLabel = document.getElementById('themeLabel');
+const themeIcon = document.getElementById('themeIcon');
+
+function setTheme(theme) {
+  rootEl.dataset.theme = theme;
+  try { localStorage.setItem('wapsyed-theme', theme); } catch (_) {}
+  const isDark = theme === 'dark';
+  themeLabel.textContent = isDark ? 'Light Studio' : 'Obsidian';
+  themeIcon.innerHTML = isDark
+    ? '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>'
+    : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+  window.dispatchEvent(new CustomEvent('wapsyed-theme-change', { detail: { theme } }));
+}
+
+const savedTheme = (() => { try { return localStorage.getItem('wapsyed-theme'); } catch (_) { return null; } })();
+setTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+toggleBtn.addEventListener('click', () => {
+  setTheme(rootEl.dataset.theme === 'dark' ? 'light' : 'dark');
+});
+
+// Subtle specular pointer sheen on Liquid Glass surfaces
+document.addEventListener('pointermove', (e) => {
+  const card = e.target.closest && e.target.closest('.glass-surface');
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}, { passive: true });
+
+// Auto-synced Original Public Repositories (forks excluded) + static fallback
 const FALLBACK_REPOS = [
   { name: "mousetohuman_multilayer", description: "A multi-omic predictive framework for mouse-to-human translation of blood transcriptomes across vaccination, infection and injury.", homepage: "", html_url: "https://github.com/wapsyed/mousetohuman_multilayer", language: "HTML", topics: ["bioinformatics", "epigenomics", "genomics", "workflow"], stargazers_count: 1, updated_at: "2026-11-09T13:59:44Z", fork: false },
   { name: "cursor", description: "Acesse o site para mais informações", homepage: "https://sites.google.com/view/cursocursor/home", html_url: "https://github.com/wapsyed/cursor", language: "HTML", topics: ["cursos", "tutorial"], stargazers_count: 12, updated_at: "2026-11-24T18:50:56Z", fork: false },
@@ -284,8 +174,7 @@ function esc(s) {
 function cleanUrl(u) {
   if (!u) return "";
   const t = u.trim();
-  if (!t) return "";
-  return /^https?:\/\//i.test(t) ? t : "https://" + t;
+  return !t ? "" : (/^https?:\/\//i.test(t) ? t : "https://" + t);
 }
 
 function normalizeAndSort(list) {
@@ -301,19 +190,22 @@ function renderLangFilters() {
     counts[lang] = (counts[lang] || 0) + 1;
   });
   const langs = ["All", ...Object.keys(counts).sort((a, b) => counts[b] - counts[a])];
-  const bar = document.getElementById("langFilters");
-  bar.innerHTML = langs.map(l => {
+  document.getElementById("langFilters").innerHTML = langs.map(l => {
     const cnt = l === "All" ? allRepos.length : counts[l];
     const cls = l === activeLang ? "pill active" : "pill";
-    return `<button type="button" class="${cls}" onclick="setLang('${esc(l)}')">${esc(l)} (${cnt})</button>`;
+    return `<button type="button" class="${cls}" data-lang="${esc(l)}">${esc(l)} (${cnt})</button>`;
   }).join("");
 }
 
-function setLang(l) {
-  activeLang = l;
+document.getElementById("langFilters").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-lang]");
+  if (!btn) return;
+  activeLang = btn.dataset.lang;
   renderLangFilters();
   renderRepos();
-}
+});
+
+document.getElementById("repoSearch").addEventListener("input", renderRepos);
 
 function renderRepos() {
   const q = (document.getElementById("repoSearch").value || "").trim().toLowerCase();
@@ -321,13 +213,12 @@ function renderRepos() {
     const lang = r.language || "Other";
     if (activeLang !== "All" && lang !== activeLang) return false;
     if (!q) return true;
-    const hay = [r.name, r.description || "", lang, ...(r.topics || [])].join(" ").toLowerCase();
-    return hay.includes(q);
+    return [r.name, r.description || "", lang, ...(r.topics || [])].join(" ").toLowerCase().includes(q);
   });
 
   const grid = document.getElementById("repoGrid");
   if (!filtered.length) {
-    grid.innerHTML = `<div style="grid-column:1/-1;padding:24px;border:1px solid var(--rule);color:var(--muted);">No matching repositories found.</div>`;
+    grid.innerHTML = `<div class="glass-surface repo-card" style="grid-column:1/-1;color:var(--ink-muted);">No matching repositories found.</div>`;
     return;
   }
 
@@ -343,7 +234,7 @@ function renderRepos() {
     (r.topics || []).slice(0, 3).forEach(t => tags.push(`<span class="tag">${esc(t)}</span>`));
 
     return `
-      <article class="repo-card">
+      <article class="glass-surface repo-card">
         <div class="repo-top">
           <a class="repo-name" href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name)}</a>
           <span class="repo-year">${year}</span>
@@ -359,7 +250,6 @@ function renderRepos() {
   }).join("");
 }
 
-// Instant initial render from fallback, then refresh live from GitHub API
 allRepos = normalizeAndSort(FALLBACK_REPOS);
 renderLangFilters();
 renderRepos();
@@ -373,12 +263,13 @@ fetch("https://api.github.com/users/wapsyed/repos?per_page=100&type=owner&sort=u
       allRepos = normalizeAndSort(data);
       renderLangFilters();
       renderRepos();
-      document.getElementById("syncStatus").textContent = `${allRepos.length} original public repos · synced live with GitHub`;
+      document.getElementById("syncStatus").textContent = `${allRepos.length} original public repos · live from GitHub`;
     }
   })
   .catch(() => {
-    document.getElementById("syncStatus").textContent = `${allRepos.length} original public repos · cached snapshot`;
+    document.getElementById("syncStatus").textContent = `${allRepos.length} original public repos · synced snapshot`;
   });
 </script>
+<script type="module" src="spike-scene.js"></script>
 </body>
 </html>
