@@ -5,10 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Wasim Syed (@wapsyed): Systems Vaccinology, Bioinformatics &amp; AI Skills</title>
 <meta name="description" content="GitHub portfolio of Wasim Syed (@wapsyed): systems vaccinology, multi-omic translation, scientific visualization, AI research skills, and science communication."/>
+<script>
+(function () {
+  try {
+    if (localStorage.getItem('wapsyed-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    if (localStorage.getItem('wapsyed-lang') === 'pt') document.documentElement.lang = 'pt-BR';
+  } catch (_) {}
+})();
+</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23F8F7F4'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='%23B81D24'/%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="styles.css"/>
 </head>
 <body id="top">
@@ -22,12 +30,18 @@
 
 <!-- Plane 2: Ultra-Lean Editorial Noir Light / Dark (Liquid Glass reserved for Nav + Featured Skill) -->
 <div class="page-shell">
-  <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Light or Noir Dark theme">
-    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-    </svg>
-    <span id="themeLabel">Noir</span>
-  </button>
+  <div class="site-topbar" role="navigation" aria-label="Primary navigation">
+    <a class="nav-pill accent-link" href="cv/" data-i18n="nav_cv">CV</a>
+    <button type="button" class="nav-pill" id="langToggle" aria-label="Toggle English or Portuguese">
+      <span id="langEN" class="active-lang">EN</span><span>/</span><span id="langPT">PT</span>
+    </button>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Light or Noir Dark theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <span id="themeLabel">Noir</span>
+    </button>
+  </div>
 
   <main class="wrap">
     <!-- Act 1: Editorial Monograph Profile Hero (Full First Screen, Live Synced with GitHub) -->
@@ -64,7 +78,7 @@
         </div>
 
         <p class="hero-lead" id="profileBio">
-          Pharmacist (FCFRP-USP, Brazil), PhD in Biotechnology (USP, Brazil). Science communicator at Pro-Vaccine Union (UPVacina, USP) and UN Halo Project.
+          <span data-i18n="hero_bio">Pharmacist-Biochemist (FCFRP-USP), PhD in Biotechnology (ICB-USP, 2026), and TT-V FAPESP Fellow at Prof. Angela Kaysel Cruz's lab (FMRP-USP) working on <em>Leishmania</em> and transcriptomics. Science communicator at UPVacina (IEA-RP USP), UN Team Halo, and CTVacinas (2026).</span>
         </p>
 
         <nav class="profile-links" aria-label="Academic and social profiles">
@@ -91,90 +105,80 @@
         </nav>
 
         <ul class="focus-list" aria-label="Research and communication focus">
-          <li>Systems Vaccinology</li>
-          <li>Multi-Omic Translation</li>
-          <li>Scientific Visualization &amp; AI</li>
-          <li>Science Communication</li>
+          <li data-i18n="focus_1">Systems Vaccinology</li>
+          <li data-i18n="focus_2">Multi-Omic Translation</li>
+          <li data-i18n="focus_3">Scientific Visualization &amp; AI</li>
+          <li data-i18n="focus_4">Science Communication</li>
         </ul>
 
         <div class="hero-actions">
           <a class="btn btn-primary" href="#projects">
-            <span>Main Projects</span>
+            <span data-i18n="btn_projects">Main Projects</span>
             <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M4 8.5l4 4 4-4"/></svg>
           </a>
-          <a class="btn" href="#repositories">Browse Repositories</a>
+          <a class="btn" href="cv/" data-i18n="btn_cv">Full CV &amp; PDFs</a>
         </div>
       </div>
     </section>
 
-    <!-- Act 2: GitHub Activity (Pure Editorial Typography + Hairlines, No Boxed Card) -->
-    <section class="activity-section" id="activity" data-act="activity" aria-labelledby="activity-heading">
+    <!-- Act 3.5: Compact CV Snapshot (Links to /cv/ without bloating the homepage) -->
+    <section class="cv-snapshot" id="cv-snapshot" aria-labelledby="snapshot-heading">
       <div class="section-head">
-        <h2 id="activity-heading">GitHub Activity</h2>
-        <span class="section-meta" id="activityMeta">1,004 contributions · last 12 months</span>
+        <h2 id="snapshot-heading" data-i18n="snap_heading">Curriculum Vitae — Snapshot</h2>
+        <span class="section-meta" data-i18n="snap_meta">Updated 2026</span>
       </div>
-
-      <div class="activity-band">
-        <div class="activity-heatmap-pane">
-          <div class="pane-head">
-            <h3 class="pane-title">Contribution Calendar</h3>
-            <span class="pane-note" id="heatmapReadout">Last 34 weeks · hover a day</span>
-          </div>
-          <div class="heatmap-scroll">
-            <div class="heatmap-months" id="heatmapMonths" aria-hidden="true"></div>
-            <div class="heatmap-grid" id="heatmapGrid" role="img" aria-label="GitHub contribution heatmap for wapsyed"></div>
-          </div>
-          <div class="heatmap-legend">
-            <span class="legend-source" id="activitySource">Synced snapshot + live GitHub events</span>
-            <div class="legend-scale" aria-hidden="true">
-              <span>Less</span>
-              <i class="hm-swatch" data-level="0"></i>
-              <i class="hm-swatch" data-level="1"></i>
-              <i class="hm-swatch" data-level="2"></i>
-              <i class="hm-swatch" data-level="3"></i>
-              <i class="hm-swatch" data-level="4"></i>
-              <span>More</span>
-            </div>
-          </div>
+      <div class="cv-snapshot-grid">
+        <div class="snap-item">
+          <span class="snap-label" data-i18n="snap_now_l">Current Position</span>
+          <span class="snap-value" data-i18n="snap_now_v">TT-V FAPESP Fellow · Prof. Angela Kaysel Cruz Lab (FMRP-USP) — <em>Leishmania</em> &amp; transcriptomics</span>
         </div>
-
-        <div class="activity-feed-pane">
-          <div class="pane-head">
-            <h3 class="pane-title">Recently Active</h3>
-            <a class="pane-link" href="https://github.com/wapsyed?tab=repositories" target="_blank" rel="noopener">
-              <span>All repos</span>
-              <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
-            </a>
-          </div>
-          <ul class="recent-list" id="recentList"></ul>
+        <div class="snap-item">
+          <span class="snap-label" data-i18n="snap_phd_l">Education</span>
+          <span class="snap-value" data-i18n="snap_phd_v">PhD in Biotechnology, ICB-USP / Butantan (2026) · BEPE at CCHMC · B.Pharm., FCFRP-USP (2021)</span>
         </div>
+        <div class="snap-item">
+          <span class="snap-label" data-i18n="snap_press_l">Outreach &amp; Selected Press</span>
+          <span class="snap-value" data-i18n="snap_press_v">CTVacinas (2026) · UN Team Halo · Jornal Nacional · Fantástico · Vox · Pesquisa FAPESP</span>
+        </div>
+        <div class="snap-item">
+          <span class="snap-label" data-i18n="snap_teach_l">Teaching &amp; Publications</span>
+          <span class="snap-value" data-i18n="snap_teach_v">R &amp; Bioinformatics instructor (USP, RSG-Brazil, CONBRAI 2026) · <em>npj Vaccines</em>, <em>PLOS Glob Public Health</em>, <em>Vaccines</em>, <em>bioRxiv</em></span>
+        </div>
+      </div>
+      <div class="snap-cta-row">
+        <a class="btn btn-primary btn-sm" href="cv/" data-i18n="snap_btn_cv">Open full CV (EN/PT + PDFs) →</a>
+        <a class="btn btn-sm" href="cv/#services" data-i18n="snap_btn_serv">Collaborate / Services</a>
       </div>
     </section>
 
     <!-- Act 3: Main Projects (Asymmetric Squared 8px Liquid Glass Showcase) -->
     <section class="featured-section" id="projects" data-act="featured" aria-labelledby="featured-heading">
       <div class="section-head">
-        <h2 id="featured-heading">Main Projects</h2>
-        <span class="section-meta">3 selected works</span>
+        <h2 id="featured-heading" data-i18n="sec_projects">Main Projects</h2>
+        <span class="section-meta" data-i18n="sec_projects_meta">3 selected works</span>
       </div>
 
       <article class="glass-surface featured-card" id="featuredCard">
+        <div class="ga-thumb-wrap">
+          <img class="ga-thumb" src="assets/projects/aesthetic-science-ga.jpg" alt="Graphical abstract: Aesthetic Science editorial workflow" data-i18n-alt="ga_aes_alt"/>
+          <span class="ga-caption" data-i18n="ga_aes_caption">Graphical abstract · Aesthetic Science workflow</span>
+        </div>
         <div class="featured-main">
           <h3>Aesthetic Science</h3>
-          <p>
+          <p data-i18n="proj_aes_desc">
             Editorial AI Agent Skill suite (starting with <strong>Style 01: Nature Editorial</strong> — <code>SKILL.md</code> + 11 editorial plates + 6 real generated examples), interactive <strong>ColorBrewer</strong>, and <strong>18-chart Python/R Gallery</strong> for organic biological art, Canva-editable layered <code>.pdf</code> figures, <strong>4:5 outreach carousels</strong>, <strong>animated <code>9:16</code> / <code>16:9</code> explainer videos</strong>, <strong>editorial slide decks</strong>, and <strong>1-page paper briefings</strong>.
           </p>
           <div class="featured-actions">
             <a class="btn btn-primary btn-sm" href="https://wapsyed.github.io/aesthetic-science/">
-              <span>Interactive Guide</span>
+              <span data-i18n="proj_aes_btn_guide">Interactive Guide</span>
               <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg>
             </a>
             <a class="btn btn-sm" href="https://wapsyed.github.io/aesthetic-science/charts.html">
-              <span>Chart Gallery (18 Py/R)</span>
+              <span data-i18n="proj_aes_btn_charts">Chart Gallery (18 Py/R)</span>
               <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg>
             </a>
             <a class="btn btn-sm" href="https://github.com/wapsyed/aesthetic-science" target="_blank" rel="noopener">
-              <span>Source Repo</span>
+              <span data-i18n="proj_aes_btn_repo">Source Repo</span>
               <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
             </a>
           </div>
@@ -190,69 +194,77 @@
             <span style="background:#B81D24" title="#B81D24 Deep Nature Crimson"></span>
           </div>
           <dl class="spec-list">
-            <div><dt>Workflows</dt><dd>7 Modes (W1 to W7)</dd></div>
-            <div><dt>Formats</dt><dd>Art, .pdf/.pptx, Charts, 4:5, Video, Decks, 1-p. Briefings</dd></div>
-            <div><dt>Examples</dt><dd>6 Real Outputs + 11 Nature Plates</dd></div>
-            <div><dt>Booklet</dt><dd>A4 Landscape, 0 Raster</dd></div>
-            <div><dt>Install</dt><dd>Gemini Gem (GitHub Auto-Load)</dd></div>
+            <div><dt data-i18n="spec_workflows_l">Workflows</dt><dd data-i18n="spec_workflows_v">7 Modes (W1 to W7)</dd></div>
+            <div><dt data-i18n="spec_formats_l">Formats</dt><dd data-i18n="spec_formats_v">Art, .pdf/.pptx, Charts, 4:5, Video, Decks, 1-p. Briefings</dd></div>
+            <div><dt data-i18n="spec_examples_l">Examples</dt><dd data-i18n="spec_examples_v">6 Real Outputs + 11 Nature Plates</dd></div>
+            <div><dt data-i18n="spec_booklet_l">Booklet</dt><dd data-i18n="spec_booklet_v">A4 Landscape, 0 Raster</dd></div>
+            <div><dt data-i18n="spec_install_l">Install</dt><dd data-i18n="spec_install_v">Gemini Gem (GitHub Auto-Load)</dd></div>
           </dl>
         </div>
       </article>
 
       <div class="projects-pair">
         <article class="glass-surface project-card">
+          <img class="ga-thumb" src="assets/projects/covidvax-atlas-ga.jpg" alt="Graphical abstract: COVID-19 Vaccination Atlas systems vaccinology" data-i18n-alt="ga_covid_alt"/>
+          <span class="ga-caption" data-i18n="ga_covid_caption">Graphical abstract · 5 platforms → immune signatures</span>
           <div class="project-top">
             <h3>COVID-19 Vaccination Atlas</h3>
             <span class="project-venue">npj Vaccines · 2025</span>
           </div>
-          <p>
+          <p data-i18n="proj_covid_desc">
             Integrative systems vaccinology analysis of <strong>681 bulk RNA-seq samples from 343 participants</strong> across five COVID-19 vaccine platforms (BBIBP-CorV, ZF2001, ChAdOx1, mRNA-1273, BNT162b2) and SARS-CoV-2 infection, identifying transcriptional markers including <em>LHFPL2</em>, <em>FYN</em>, and <em>TYMP</em>.
           </p>
           <dl class="spec-list project-specs">
-            <div><dt>Cohort</dt><dd>681 RNA-seq · 343 participants</dd></div>
-            <div><dt>Scope</dt><dd>5 COVID-19 + 13 other vaccines</dd></div>
-            <div><dt>Stack</dt><dd>R · Shiny · Systems Vaccinology</dd></div>
+            <div><dt data-i18n="spec_cohort_l">Cohort</dt><dd data-i18n="spec_cohort_v">681 RNA-seq · 343 participants</dd></div>
+            <div><dt data-i18n="spec_scope_l">Scope</dt><dd data-i18n="spec_scope_v">5 COVID-19 + 13 other vaccines</dd></div>
+            <div><dt data-i18n="spec_stack_l">Stack</dt><dd data-i18n="spec_stack_v">R · Shiny · Systems Vaccinology</dd></div>
           </dl>
           <div class="project-actions">
             <a class="repo-link" href="https://github.com/wapsyed/covidvax_atlas" target="_blank" rel="noopener">
-              <span>GitHub Repo</span>
+              <span data-i18n="btn_repo">GitHub Repo</span>
               <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
             </a>
             <a class="repo-link secondary" href="https://doi.org/10.1038/s41541-025-01148-3" target="_blank" rel="noopener">
-              <span>Paper</span>
+              <span data-i18n="btn_paper">Paper</span>
               <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
             </a>
             <a class="repo-link secondary" href="https://wapsyed.shinyapps.io/Interactive_CovidOnly_Heatmap/" target="_blank" rel="noopener">
-              <span>Gene Explorer</span>
+              <span data-i18n="btn_gene_explorer">Gene Explorer</span>
               <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
             </a>
           </div>
         </article>
 
         <article class="glass-surface project-card">
+          <img class="ga-thumb" src="assets/projects/mousetohuman-ga.jpg" alt="Graphical abstract: Multilayer Mouse-to-Human Prediction framework" data-i18n-alt="ga_mouse_alt"/>
+          <span class="ga-caption" data-i18n="ga_mouse_caption">Graphical abstract · Cross-species multi-omic translation</span>
           <div class="project-top">
             <h3>Multilayer Mouse-to-Human Prediction</h3>
-            <span class="project-venue">Genes &amp; Immunity · Under Review</span>
+            <span class="project-venue">bioRxiv · 2026</span>
           </div>
-          <p>
+          <p data-i18n="proj_mouse_desc">
             Multi-omic predictive framework translating murine blood transcriptomes to human immune responses across vaccination, bacterial infection (<em>S. aureus</em>, <em>E. coli</em>), and sterile injury by combining transcriptional modules, sequence evolution, and cis-regulatory layers.
           </p>
           <dl class="spec-list project-specs">
-            <div><dt>Models</dt><dd>Random Forest &amp; Lasso (LOCO-CV)</dd></div>
-            <div><dt>Performance</dt><dd>ROC-AUC = 0.85 (direction)</dd></div>
-            <div><dt>Companion</dt><dd>mousetohuman_predict</dd></div>
+            <div><dt data-i18n="spec_models_l">Models</dt><dd data-i18n="spec_models_v">Random Forest &amp; Lasso (LOCO-CV)</dd></div>
+            <div><dt data-i18n="spec_perf_l">Performance</dt><dd data-i18n="spec_perf_v">ROC-AUC = 0.85 (direction)</dd></div>
+            <div><dt data-i18n="spec_companion_l">Companion</dt><dd>mousetohuman_predict</dd></div>
           </dl>
           <div class="project-actions">
-            <a class="repo-link" href="https://wapsyed.github.io/mousetohuman_multilayer/" target="_blank" rel="noopener">
-              <span>Project Site</span>
+            <a class="repo-link" href="https://doi.org/10.64898/2026.09.18.752716" target="_blank" rel="noopener">
+              <span data-i18n="btn_biorxiv_pdf">bioRxiv PDF</span>
+              <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
+            </a>
+            <a class="repo-link secondary" href="https://wapsyed.github.io/mousetohuman_multilayer/" target="_blank" rel="noopener">
+              <span data-i18n="btn_project_site">Project Site</span>
               <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
             </a>
             <a class="repo-link secondary" href="https://github.com/wapsyed/mousetohuman_multilayer" target="_blank" rel="noopener">
-              <span>GitHub Repo</span>
+              <span data-i18n="btn_repo">GitHub Repo</span>
               <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
             </a>
             <a class="repo-link secondary" href="https://github.com/wapsyed/mousetohuman_predict" target="_blank" rel="noopener">
-              <span>Predict Tool</span>
+              <span data-i18n="btn_predict_tool">Predict Tool</span>
               <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
             </a>
           </div>
@@ -260,32 +272,55 @@
       </div>
     </section>
 
-    <!-- Act 4: Open-Source Repositories (Editorial Typographic Index with Hairline Rows) -->
-    <section class="repos-section" id="repositories" data-act="repositories" aria-labelledby="repos-heading">
+<!-- Act 2: GitHub Activity (Pure Editorial Typography + Hairlines, No Boxed Card) -->
+    <section class="activity-section" id="activity" data-act="activity" aria-labelledby="activity-heading">
       <div class="section-head">
-        <h2 id="repos-heading">Open-Source Repositories</h2>
-        <span class="section-meta" id="syncStatus" aria-live="polite">Syncing public repositories…</span>
+        <h2 id="activity-heading" data-i18n="sec_activity">GitHub Activity</h2>
+        <span class="section-meta" id="activityMeta">1,004 contributions · last 12 months</span>
       </div>
 
-      <div class="repo-controls">
-        <div class="pill-row" id="langFilters" role="group" aria-label="Filter repositories by primary language"></div>
-        <div class="search-wrap">
-          <svg class="search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
-          <input type="search" id="repoSearch" class="search-input" placeholder="Filter repositories…" aria-label="Filter repositories"/>
-          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
-          </button>
+      <div class="activity-band">
+        <div class="activity-heatmap-pane">
+          <div class="pane-head">
+            <h3 class="pane-title" data-i18n="pane_calendar">Contribution Calendar</h3>
+            <span class="pane-note" id="heatmapReadout">Last 34 weeks · hover a day</span>
+          </div>
+          <div class="heatmap-scroll">
+            <div class="heatmap-months" id="heatmapMonths" aria-hidden="true"></div>
+            <div class="heatmap-grid" id="heatmapGrid" role="img" aria-label="GitHub contribution heatmap for wapsyed"></div>
+          </div>
+          <div class="heatmap-legend">
+            <span class="legend-source" id="activitySource">Synced snapshot + live GitHub events</span>
+            <div class="legend-scale" aria-hidden="true">
+              <span data-i18n="legend_less">Less</span>
+              <i class="hm-swatch" data-level="0"></i>
+              <i class="hm-swatch" data-level="1"></i>
+              <i class="hm-swatch" data-level="2"></i>
+              <i class="hm-swatch" data-level="3"></i>
+              <i class="hm-swatch" data-level="4"></i>
+              <span data-i18n="legend_more">More</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-feed-pane">
+          <div class="pane-head">
+            <h3 class="pane-title" data-i18n="pane_recent">Recently Active</h3>
+            <a class="pane-link" href="https://github.com/wapsyed?tab=repositories" target="_blank" rel="noopener">
+              <span data-i18n="all_repos">All repos</span>
+              <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>
+            </a>
+          </div>
+          <ul class="recent-list" id="recentList"></ul>
         </div>
       </div>
-
-      <div class="repo-index" id="repoGrid"></div>
     </section>
 
     <!-- Act 5: Pure Editorial Colophon (Human Voice, Hairline Rule, No Boxed Card) -->
     <footer class="editorial-colophon" data-act="close">
       <div class="colophon-main">
         <h2>Wasim Syed</h2>
-        <p>Pharmacist (FCFRP-USP, Brazil) and PhD in Biotechnology (USP, Brazil). Open to scientific collaborations and public communication on vaccines.</p>
+        <p data-i18n="colophon_text">Pharmacist (FCFRP-USP, Brazil) and PhD in Biotechnology (USP, Brazil). Open to scientific collaborations and public communication on vaccines.</p>
       </div>
       <div class="colophon-links">
         <a href="https://github.com/wapsyed" target="_blank" rel="noopener">GitHub</a>
@@ -293,15 +328,229 @@
         <a href="https://orcid.org/0000-0002-2032-3902" target="_blank" rel="noopener">ORCID</a>
         <a href="http://lattes.cnpq.br/8623018285245680" target="_blank" rel="noopener">Lattes</a>
         <a href="https://bv.fapesp.br/pt/pesquisador/715494/wasim-aluisio-prates-syed/" target="_blank" rel="noopener">FAPESP</a>
-        <a href="#top" id="backToTop" class="colophon-top">Top ↑</a>
+        <a href="cv/" data-i18n="nav_cv">CV</a>
+        <a href="cv/#services" data-i18n="foot_collab">Collaborate / Services</a>
+        <a href="mailto:wasim.syed@usp.br?subject=Collaboration%20%2F%20Contact" data-i18n="foot_email">Email</a>
+        <a href="#top" id="backToTop" class="colophon-top" data-i18n="colophon_top">Top ↑</a>
       </div>
       <div class="colophon-note">
-        <span>@wapsyed · São Paulo, Brazil</span>
-        <span>Structure: SARS-CoV-2 prefusion Spike (<code>PDB 6VSB</code>), Goodsell-style molecular rendering</span>
+        <span data-i18n="colophon_loc">@wapsyed · São Paulo, Brazil</span>
+        <span data-i18n="colophon_struct">Structure: SARS-CoV-2 prefusion Spike (<code>PDB 6VSB</code>), Goodsell-style molecular rendering</span>
       </div>
     </footer>
   </main>
 </div>
+
+<script>
+// EN/PT toggle for Homepage (loaded before the dynamic renderers)
+const HOME_I18N = {
+  en: {
+    nav_cv: "CV",
+    hero_bio: "Pharmacist-Biochemist (FCFRP-USP), PhD in Biotechnology (ICB-USP, 2026), and TT-V FAPESP Fellow at Prof. Angela Kaysel Cruz's lab (FMRP-USP) working on <em>Leishmania</em> and transcriptomics. Science communicator at UPVacina (IEA-RP USP), UN Team Halo, and CTVacinas (2026).",
+    focus_1: "Systems Vaccinology",
+    focus_2: "Multi-Omic Translation",
+    focus_3: "Scientific Visualization &amp; AI",
+    focus_4: "Science Communication",
+    btn_projects: "Main Projects",
+    btn_cv: "Full CV &amp; PDFs",
+    snap_heading: "Curriculum Vitae — Snapshot",
+    snap_meta: "Updated 2026",
+    snap_now_l: "Current Position",
+    snap_now_v: "TT-V FAPESP Fellow · Prof. Angela Kaysel Cruz Lab (FMRP-USP) — <em>Leishmania</em> &amp; transcriptomics",
+    snap_phd_l: "Education",
+    snap_phd_v: "PhD in Biotechnology, ICB-USP / Butantan (2026) · BEPE at CCHMC · B.Pharm., FCFRP-USP (2021)",
+    snap_press_l: "Outreach &amp; Selected Press",
+    snap_press_v: "CTVacinas (2026) · UN Team Halo · Jornal Nacional · Fantástico · Vox · Pesquisa FAPESP",
+    snap_teach_l: "Teaching &amp; Publications",
+    snap_teach_v: "R &amp; Bioinformatics instructor (USP, RSG-Brazil, CONBRAI 2026) · <em>npj Vaccines</em>, <em>PLOS Glob Public Health</em>, <em>Vaccines</em>, <em>bioRxiv</em>",
+    snap_btn_cv: "Open full CV (EN/PT + PDFs) →",
+    snap_btn_serv: "Collaborate / Services",
+    sec_projects: "Main Projects",
+    sec_projects_meta: "3 selected works",
+    ga_aes_alt: "Graphical abstract: Aesthetic Science editorial workflow",
+    ga_aes_caption: "Graphical abstract · Aesthetic Science workflow",
+    proj_aes_desc: "Editorial AI Agent Skill suite (starting with <strong>Style 01: Nature Editorial</strong> — <code>SKILL.md</code> + 11 editorial plates + 6 real generated examples), interactive <strong>ColorBrewer</strong>, and <strong>18-chart Python/R Gallery</strong> for organic biological art, Canva-editable layered <code>.pdf</code> figures, <strong>4:5 outreach carousels</strong>, <strong>animated <code>9:16</code> / <code>16:9</code> explainer videos</strong>, <strong>editorial slide decks</strong>, and <strong>1-page paper briefings</strong>.",
+    proj_aes_btn_guide: "Interactive Guide",
+    proj_aes_btn_charts: "Chart Gallery (18 Py/R)",
+    proj_aes_btn_repo: "Source Repo",
+    spec_workflows_l: "Workflows",
+    spec_workflows_v: "7 Modes (W1 to W7)",
+    spec_formats_l: "Formats",
+    spec_formats_v: "Art, .pdf/.pptx, Charts, 4:5, Video, Decks, 1-p. Briefings",
+    spec_examples_l: "Examples",
+    spec_examples_v: "6 Real Outputs + 11 Nature Plates",
+    spec_booklet_l: "Booklet",
+    spec_booklet_v: "A4 Landscape, 0 Raster",
+    spec_install_l: "Install",
+    spec_install_v: "Gemini Gem (GitHub Auto-Load)",
+    ga_covid_alt: "Graphical abstract: COVID-19 Vaccination Atlas systems vaccinology",
+    ga_covid_caption: "Graphical abstract · 5 platforms → immune signatures",
+    proj_covid_desc: "Integrative systems vaccinology analysis of <strong>681 bulk RNA-seq samples from 343 participants</strong> across five COVID-19 vaccine platforms (BBIBP-CorV, ZF2001, ChAdOx1, mRNA-1273, BNT162b2) and SARS-CoV-2 infection, identifying transcriptional markers including <em>LHFPL2</em>, <em>FYN</em>, and <em>TYMP</em>.",
+    spec_cohort_l: "Cohort",
+    spec_cohort_v: "681 RNA-seq · 343 participants",
+    spec_scope_l: "Scope",
+    spec_scope_v: "5 COVID-19 + 13 other vaccines",
+    spec_stack_l: "Stack",
+    spec_stack_v: "R · Shiny · Systems Vaccinology",
+    btn_repo: "GitHub Repo",
+    btn_paper: "Paper",
+    btn_gene_explorer: "Gene Explorer",
+    ga_mouse_alt: "Graphical abstract: Multilayer Mouse-to-Human Prediction framework",
+    ga_mouse_caption: "Graphical abstract · Cross-species multi-omic translation",
+    proj_mouse_desc: "Multi-omic predictive framework translating murine blood transcriptomes to human immune responses across vaccination, bacterial infection (<em>S. aureus</em>, <em>E. coli</em>), and sterile injury by combining transcriptional modules, sequence evolution, and cis-regulatory layers.",
+    spec_models_l: "Models",
+    spec_models_v: "Random Forest &amp; Lasso (LOCO-CV)",
+    spec_perf_l: "Performance",
+    spec_perf_v: "ROC-AUC = 0.85 (direction)",
+    spec_companion_l: "Companion",
+    btn_biorxiv_pdf: "bioRxiv PDF",
+    btn_project_site: "Project Site",
+    btn_predict_tool: "Predict Tool",
+    sec_activity: "GitHub Activity",
+    activity_meta: "{n} contributions · last 12 months",
+    pane_calendar: "Contribution Calendar",
+    heatmap_default: "Last {n} weeks · hover a day",
+    heatmap_aria: "GitHub contribution heatmap for wapsyed",
+    activity_source_snapshot: "Synced snapshot + live GitHub events",
+    activity_source_live: "Live synced with GitHub public events",
+    legend_less: "Less",
+    legend_more: "More",
+    pane_recent: "Recently Active",
+    all_repos: "All repos",
+    repo_fallback: "Repository",
+    contrib_one: "contribution",
+    contrib_many: "contributions",
+    colophon_text: "Pharmacist (FCFRP-USP, Brazil) and PhD in Biotechnology (USP, Brazil). Open to scientific collaborations and public communication on vaccines.",
+    colophon_top: "Top ↑",
+    colophon_loc: "@wapsyed · São Paulo, Brazil",
+    colophon_struct: "Structure: SARS-CoV-2 prefusion Spike (<code>PDB 6VSB</code>), Goodsell-style molecular rendering",
+    foot_collab: "Collaborate / Services",
+    foot_email: "Email"
+  },
+  pt: {
+    nav_cv: "CV",
+    hero_bio: "Farmacêutico-Bioquímico (FCFRP-USP), Doutor em Biotecnologia (ICB-USP, 2026) e bolsista TT-V FAPESP no laboratório da Profa. Angela Kaysel Cruz (FMRP-USP), atuando com <em>Leishmania</em> e transcriptômica. Divulgador científico na UPVacina (IEA-RP USP), Equipe Halo (ONU) e CTVacinas (2026).",
+    focus_1: "Vacinologia de Sistemas",
+    focus_2: "Tradução Multi-ômica",
+    focus_3: "Visualização Científica e IA",
+    focus_4: "Divulgação Científica",
+    btn_projects: "Projetos principais",
+    btn_cv: "CV completo e PDFs",
+    snap_heading: "Currículo — Resumo",
+    snap_meta: "Atualizado em 2026",
+    snap_now_l: "Atuação atual",
+    snap_now_v: "Bolsista TT-V FAPESP · Lab. Profa. Angela Kaysel Cruz (FMRP-USP) — <em>Leishmania</em> e transcriptômica",
+    snap_phd_l: "Formação",
+    snap_phd_v: "Doutorado em Biotecnologia, ICB-USP / Butantan (2026) · BEPE no CCHMC · Farmácia-Bioquímica, FCFRP-USP (2021)",
+    snap_press_l: "Divulgação e imprensa",
+    snap_press_v: "CTVacinas (2026) · Equipe Halo (ONU) · Jornal Nacional · Fantástico · Vox · Pesquisa FAPESP",
+    snap_teach_l: "Ensino e publicações",
+    snap_teach_v: "Ministrante de R e Bioinformática (USP, RSG-Brazil, CONBRAI 2026) · <em>npj Vaccines</em>, <em>PLOS Glob Public Health</em>, <em>Vaccines</em>, <em>bioRxiv</em>",
+    snap_btn_cv: "Abrir CV completo (EN/PT + PDFs) →",
+    snap_btn_serv: "Colaborar / Serviços",
+    sec_projects: "Projetos principais",
+    sec_projects_meta: "3 trabalhos selecionados",
+    ga_aes_alt: "Resumo gráfico: fluxo editorial Aesthetic Science",
+    ga_aes_caption: "Resumo gráfico · Fluxo Aesthetic Science",
+    proj_aes_desc: "Suíte editorial de Agent Skills de IA (começando pelo <strong>Estilo 01: Nature Editorial</strong> — <code>SKILL.md</code> + 11 pranchas editoriais + 6 exemplos reais gerados), <strong>ColorBrewer</strong> interativo e <strong>galeria de 18 gráficos em Python/R</strong> para arte biológica orgânica, figuras em <code>.pdf</code> em camadas editáveis no Canva, <strong>carrosséis de divulgação 4:5</strong>, <strong>vídeos explicativos animados <code>9:16</code> / <code>16:9</code></strong>, <strong>slides editoriais</strong> e <strong>briefings de 1 página</strong>.",
+    proj_aes_btn_guide: "Guia interativo",
+    proj_aes_btn_charts: "Galeria de gráficos (18 Py/R)",
+    proj_aes_btn_repo: "Repositório",
+    spec_workflows_l: "Fluxos",
+    spec_workflows_v: "7 modos (W1 a W7)",
+    spec_formats_l: "Formatos",
+    spec_formats_v: "Arte, .pdf/.pptx, Gráficos, 4:5, Vídeo, Slides, Briefings de 1 p.",
+    spec_examples_l: "Exemplos",
+    spec_examples_v: "6 resultados reais + 11 pranchas Nature",
+    spec_booklet_l: "Cartilha",
+    spec_booklet_v: "A4 paisagem, 0 raster",
+    spec_install_l: "Instalação",
+    spec_install_v: "Gemini Gem (carregamento automático via GitHub)",
+    ga_covid_alt: "Resumo gráfico: Atlas de Vacinação COVID-19 e vacinologia de sistemas",
+    ga_covid_caption: "Resumo gráfico · 5 plataformas → assinaturas imunes",
+    proj_covid_desc: "Análise integrativa de vacinologia de sistemas de <strong>681 amostras de RNA-seq em massa de 343 participantes</strong> em cinco plataformas vacinais contra COVID-19 (BBIBP-CorV, ZF2001, ChAdOx1, mRNA-1273, BNT162b2) e infecção por SARS-CoV-2, identificando marcadores transcricionais como <em>LHFPL2</em>, <em>FYN</em> e <em>TYMP</em>.",
+    spec_cohort_l: "Coorte",
+    spec_cohort_v: "681 RNA-seq · 343 participantes",
+    spec_scope_l: "Escopo",
+    spec_scope_v: "5 vacinas COVID-19 + 13 outras vacinas",
+    spec_stack_l: "Stack",
+    spec_stack_v: "R · Shiny · Vacinologia de Sistemas",
+    btn_repo: "Repositório GitHub",
+    btn_paper: "Artigo",
+    btn_gene_explorer: "Explorador de genes",
+    ga_mouse_alt: "Resumo gráfico: arcabouço de predição multicamadas camundongo-humano",
+    ga_mouse_caption: "Resumo gráfico · Tradução multi-ômica entre espécies",
+    proj_mouse_desc: "Arcabouço preditivo multi-ômico que traduz transcriptomas sanguíneos murinos para respostas imunes humanas em vacinação, infecção bacteriana (<em>S. aureus</em>, <em>E. coli</em>) e lesão estéril, combinando módulos transcricionais, evolução de sequências e camadas regulatórias em cis.",
+    spec_models_l: "Modelos",
+    spec_models_v: "Random Forest e Lasso (LOCO-CV)",
+    spec_perf_l: "Desempenho",
+    spec_perf_v: "ROC-AUC = 0,85 (direção)",
+    spec_companion_l: "Ferramenta complementar",
+    btn_biorxiv_pdf: "PDF bioRxiv",
+    btn_project_site: "Site do projeto",
+    btn_predict_tool: "Ferramenta de predição",
+    sec_activity: "Atividade no GitHub",
+    activity_meta: "{n} contribuições · últimos 12 meses",
+    pane_calendar: "Calendário de contribuições",
+    heatmap_default: "Últimas {n} semanas · passe o mouse em um dia",
+    heatmap_aria: "Mapa de calor de contribuições do GitHub de wapsyed",
+    activity_source_snapshot: "Snapshot sincronizado + eventos do GitHub ao vivo",
+    activity_source_live: "Sincronizado ao vivo com eventos públicos do GitHub",
+    legend_less: "Menos",
+    legend_more: "Mais",
+    pane_recent: "Atividade recente",
+    all_repos: "Todos os repositórios",
+    repo_fallback: "Repositório",
+    contrib_one: "contribuição",
+    contrib_many: "contribuições",
+    colophon_text: "Farmacêutico (FCFRP-USP, Brasil) e Doutor em Biotecnologia (USP, Brasil). Aberto a colaborações científicas e divulgação pública sobre vacinas.",
+    colophon_top: "Topo ↑",
+    colophon_loc: "@wapsyed · São Paulo, Brasil",
+    colophon_struct: "Estrutura: Spike pré-fusão do SARS-CoV-2 (<code>PDB 6VSB</code>), renderização molecular estilo Goodsell",
+    foot_collab: "Colaborar / Serviços",
+    foot_email: "E-mail"
+  }
+};
+
+let homeLang = "en";
+function tHome(key) {
+  const dict = HOME_I18N[homeLang] || HOME_I18N.en;
+  return dict[key] !== undefined ? dict[key] : (HOME_I18N.en[key] !== undefined ? HOME_I18N.en[key] : key);
+}
+
+function setHomeLang(lang, persist) {
+  homeLang = lang === "pt" ? "pt" : "en";
+  document.documentElement.lang = homeLang === "pt" ? "pt-BR" : "en";
+  const enBtn = document.getElementById("langEN");
+  const ptBtn = document.getElementById("langPT");
+  if (enBtn) enBtn.classList.toggle("active-lang", homeLang === "en");
+  if (ptBtn) ptBtn.classList.toggle("active-lang", homeLang === "pt");
+  const toggle = document.getElementById("langToggle");
+  if (toggle) toggle.setAttribute("aria-label", homeLang === "pt" ? "Alternar entre inglês e português" : "Toggle English or Portuguese");
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    const dict = HOME_I18N[homeLang] || HOME_I18N.en;
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+    const k = el.getAttribute("data-i18n-alt");
+    const dict = HOME_I18N[homeLang] || HOME_I18N.en;
+    if (dict[k] !== undefined) el.setAttribute("alt", dict[k]);
+  });
+  if (persist) {
+    try { localStorage.setItem("wapsyed-lang", homeLang); } catch (_) {}
+  }
+  if (typeof window.onHomeLangChange === "function") window.onHomeLangChange(homeLang);
+}
+
+(function initHomeLang() {
+  let saved = null;
+  try { saved = localStorage.getItem("wapsyed-lang"); } catch (_) {}
+  setHomeLang(saved === "pt" ? "pt" : "en", false);
+  const toggle = document.getElementById("langToggle");
+  if (toggle) toggle.addEventListener("click", () => setHomeLang(homeLang === "en" ? "pt" : "en", true));
+})();
+</script>
 
 <script>
 // Adaptive Editorial Light (default) / Editorial Noir Dark toggle
@@ -360,7 +609,8 @@ if (!prefersReducedMotion && featuredCard && 'IntersectionObserver' in window) {
   io.observe(featuredCard);
 }
 
-// Live GitHub Profile Sync (avatar, name, affiliation, location, bio)
+// Live GitHub Profile Sync (avatar, name, affiliation, location)
+// The professional bio stays in the bilingual span above, so it is not overwritten here.
 fetch("https://api.github.com/users/wapsyed", {
   headers: { "Accept": "application/vnd.github+json" }
 })
@@ -370,11 +620,10 @@ fetch("https://api.github.com/users/wapsyed", {
     if (user.name) document.getElementById("profileName").textContent = user.name;
     if (user.company) document.getElementById("profileCompany").textContent = user.company.replace(/^@/, "");
     if (user.location) document.getElementById("profileLocation").textContent = user.location;
-    if (user.bio && user.bio.trim()) document.getElementById("profileBio").textContent = user.bio.trim();
   })
   .catch(() => {});
 
-// Auto-synced Original Public Repositories (forks excluded) + static fallback
+// Synced Public Repositories snapshot (used by the Recently Active feed; full index lives on /cv/)
 const FALLBACK_REPOS = [
   { name: "aesthetic-science", description: "Nature News & Views and Nature Graphics editorial design system, AI Agent Skill, interactive ColorBrewer, and pure-vector PDF.", homepage: "https://wapsyed.github.io/aesthetic-science/", html_url: "https://github.com/wapsyed/aesthetic-science", language: "HTML", topics: ["design-system", "scientific-visualization"], stargazers_count: 0, updated_at: "2026-12-09T04:36:00Z", pushed_at: "2026-12-09T04:36:00Z", fork: false },
   { name: "wapsyed.github.io", description: "Public portfolio and project hub for wapsyed: bioinformatics tools, scientific software, and AI research skills.", homepage: "https://wapsyed.github.io/", html_url: "https://github.com/wapsyed/wapsyed.github.io", language: "HTML", topics: ["portfolio", "bioinformatics"], stargazers_count: 0, updated_at: "2026-12-09T05:29:00Z", pushed_at: "2026-12-09T05:29:00Z", fork: false },
@@ -391,38 +640,33 @@ const FALLBACK_REPOS = [
   { name: "blog", description: "", homepage: "", html_url: "https://github.com/wapsyed/blog", language: null, topics: [], stargazers_count: 0, updated_at: "2019-02-05T19:48:41Z", pushed_at: "2019-02-05T19:48:41Z", fork: false }
 ];
 
-const EXCLUDE_NAMES = new Set(["wapsyed.github.io", "aesthetic-science", "nature-news-and-views-style"]);
 const ICON_EXT = '<svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11v4.5"/></svg>';
-const ICON_STAR = '<svg class="ico-star" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.6l1.95 3.95 4.36.63-3.16 3.08.75 4.34L8 11.55 4.1 13.6l.75-4.34L1.69 6.18l4.36-.63L8 1.6z"/></svg>';
 
-let allRepos = [];
 let rawOwnedRepos = [];
-let activeLang = "All";
-const searchInput = document.getElementById("repoSearch");
-const searchClear = document.getElementById("searchClear");
+let lastCalendarData = null;
+let lastLiveUpdated = false;
 
 function esc(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-function cleanUrl(u) {
-  if (!u) return "";
-  const t = u.trim();
-  return !t ? "" : (/^https?:\/\//i.test(t) ? t : "https://" + t);
 }
 function normalizeOwned(list) {
   return list
     .filter(r => r && !r.fork && !r.private)
     .sort((a, b) => new Date(b.pushed_at || b.updated_at || 0) - new Date(a.pushed_at || a.updated_at || 0));
 }
-function normalizeAndSort(list) {
-  return normalizeOwned(list).filter(r => !EXCLUDE_NAMES.has(r.name));
-}
 
+const MONTHS_I18N = {
+  en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  pt: ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"]
+};
+function monthsShort() {
+  return MONTHS_I18N[homeLang] || MONTHS_I18N.en;
+}
 function formatShortDate(iso) {
   if (!iso) return "";
   const d = new Date(iso);
   if (isNaN(d.getTime())) return "";
-  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const months = monthsShort();
   return `${months[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
 }
 
@@ -431,7 +675,7 @@ function renderRecentActivity(list) {
   if (!el) return;
   const top4 = list.slice(0, 4);
   el.innerHTML = top4.map(r => {
-    const lang = r.language || "Repository";
+    const lang = r.language || tHome("repo_fallback");
     const dt = formatShortDate(r.pushed_at || r.updated_at);
     return `
       <li class="recent-item">
@@ -450,8 +694,6 @@ function renderRecentActivity(list) {
 }
 
 // Editorial Contribution Heatmap (Grey -> Deep Nature Crimson, zero GitHub green)
-const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-
 function contribLevel(c) {
   if (!c || c <= 0) return 0;
   if (c <= 2) return 1;
@@ -468,7 +710,11 @@ function renderHeatmap(data, liveUpdated) {
   const sourceEl = document.getElementById("activitySource");
   if (!grid || !data || !Array.isArray(data.weeks)) return;
 
+  lastCalendarData = data;
+  lastLiveUpdated = !!liveUpdated;
+
   const weeks = data.weeks;
+  const months = monthsShort();
   grid.style.setProperty("--weeks", weeks.length);
   monthsEl.style.setProperty("--weeks", weeks.length);
 
@@ -479,7 +725,7 @@ function renderHeatmap(data, liveUpdated) {
     const m = parseInt(firstDay.d.slice(5, 7), 10) - 1;
     if (m !== lastMonth && (idx === 0 || idx > 1)) {
       lastMonth = m;
-      return `<span>${MONTHS_SHORT[m]}</span>`;
+      return `<span>${months[m]}</span>`;
     }
     return `<span></span>`;
   });
@@ -495,20 +741,20 @@ function renderHeatmap(data, liveUpdated) {
         continue;
       }
       const lvl = contribLevel(day.c);
-      const label = `${day.c} contribution${day.c === 1 ? "" : "s"} on ${formatShortDate(day.d + "T12:00:00Z")}`;
+      const unit = day.c === 1 ? tHome("contrib_one") : tHome("contrib_many");
+      const label = `${day.c} ${unit} · ${formatShortDate(day.d + "T12:00:00Z")}`;
       col.push(`<span class="hm-cell" data-level="${lvl}" data-tip="${esc(label)}" title="${esc(label)}"></span>`);
     }
     cells.push(`<div class="hm-col">${col.join("")}</div>`);
   });
   grid.innerHTML = cells.join("");
+  grid.setAttribute("aria-label", tHome("heatmap_aria"));
 
-  const totalFmt = Number(data.total_year_contributions || 0).toLocaleString("en-US");
-  metaEl.textContent = `${totalFmt} contributions · last 12 months`;
-  if (liveUpdated) {
-    sourceEl.textContent = "Live synced with GitHub public events";
-  }
+  const totalFmt = Number(data.total_year_contributions || 0).toLocaleString(homeLang === "pt" ? "pt-BR" : "en-US");
+  metaEl.textContent = tHome("activity_meta").replace("{n}", totalFmt);
+  sourceEl.textContent = liveUpdated ? tHome("activity_source_live") : tHome("activity_source_snapshot");
 
-  const defaultReadout = `Last ${weeks.length} weeks · hover a day`;
+  const defaultReadout = tHome("heatmap_default").replace("{n}", weeks.length);
   readout.textContent = defaultReadout;
   grid.onmouseover = (e) => {
     const cell = e.target.closest && e.target.closest(".hm-cell[data-tip]");
@@ -521,6 +767,11 @@ function renderHeatmap(data, liveUpdated) {
     scroller.scrollLeft = scroller.scrollWidth;
   }
 }
+
+window.onHomeLangChange = () => {
+  if (lastCalendarData) renderHeatmap(lastCalendarData, lastLiveUpdated);
+  renderRecentActivity(rawOwnedRepos);
+};
 
 fetch("assets/github-activity.json?v=1")
   .then(res => res.ok ? res.json() : null)
@@ -562,102 +813,8 @@ fetch("assets/github-activity.json?v=1")
   })
   .catch(() => {});
 
-function renderLangFilters() {
-  const counts = {};
-  allRepos.forEach(r => { const lang = r.language || "Other"; counts[lang] = (counts[lang] || 0) + 1; });
-  const langs = ["All", ...Object.keys(counts).sort((a, b) => counts[b] - counts[a])];
-  document.getElementById("langFilters").innerHTML = langs.map(l => {
-    const cnt = l === "All" ? allRepos.length : counts[l];
-    const isActive = l === activeLang;
-    return `<button type="button" class="pill${isActive ? ' active' : ''}" aria-pressed="${isActive}" data-lang="${esc(l)}">${esc(l)} <span class="pill-count">${cnt}</span></button>`;
-  }).join("");
-}
-
-document.getElementById("langFilters").addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-lang]");
-  if (!btn) return;
-  activeLang = btn.dataset.lang;
-  renderLangFilters();
-  renderRepos();
-});
-
-searchInput.addEventListener("input", () => {
-  searchClear.hidden = !searchInput.value.trim();
-  renderRepos();
-});
-searchClear.addEventListener("click", () => {
-  searchInput.value = "";
-  searchClear.hidden = true;
-  renderRepos();
-  searchInput.focus();
-});
-
-function resetFilters() {
-  activeLang = "All";
-  searchInput.value = "";
-  searchClear.hidden = true;
-  renderLangFilters();
-  renderRepos();
-}
-
-function renderRepos() {
-  const q = (searchInput.value || "").trim().toLowerCase();
-  const filtered = allRepos.filter(r => {
-    const lang = r.language || "Other";
-    if (activeLang !== "All" && lang !== activeLang) return false;
-    if (!q) return true;
-    return [r.name, r.description || "", lang, ...(r.topics || [])].join(" ").toLowerCase().includes(q);
-  });
-
-  const grid = document.getElementById("repoGrid");
-  if (!filtered.length) {
-    grid.innerHTML = `
-      <div class="repo-empty">
-        <p>No repositories match <strong>${esc(q || activeLang)}</strong>.</p>
-        <button type="button" class="btn btn-sm" id="resetFilterBtn">Reset Filters</button>
-      </div>`;
-    document.getElementById("resetFilterBtn").addEventListener("click", resetFilters);
-    return;
-  }
-
-  grid.innerHTML = filtered.map(r => {
-    const year = r.updated_at ? new Date(r.updated_at).getFullYear() : "";
-    const home = cleanUrl(r.homepage);
-    const desc = r.description && r.description.trim()
-      ? `<p class="repo-desc">${esc(r.description)}</p>`
-      : `<p class="repo-desc empty">Open-source repository on GitHub.</p>`;
-    const metaBits = [];
-    if (r.language) metaBits.push(`<span class="repo-lang">${esc(r.language)}</span>`);
-    if (r.stargazers_count > 0) metaBits.push(`<span class="repo-star">${ICON_STAR}<span>${r.stargazers_count}</span></span>`);
-    (r.topics || []).slice(0, 3).forEach(t => metaBits.push(`<span class="repo-topic">${esc(t)}</span>`));
-
-    return `
-      <article class="repo-row">
-        <div class="repo-primary">
-          <div class="repo-title-line">
-            <a class="repo-name" href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name)}</a>
-            <span class="repo-year-mobile">${year}</span>
-          </div>
-          ${desc}
-          ${metaBits.length ? `<div class="repo-meta-line">${metaBits.join("")}</div>` : ""}
-        </div>
-        <div class="repo-aside">
-          <span class="repo-year">${year}</span>
-          <div class="repo-links">
-            <a class="repo-link" href="${esc(r.html_url)}" target="_blank" rel="noopener"><span>Repository</span>${ICON_EXT}</a>
-            ${home ? `<a class="repo-link secondary" href="${esc(home)}" target="_blank" rel="noopener"><span>Live Site</span>${ICON_EXT}</a>` : ""}
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("");
-}
-
 rawOwnedRepos = normalizeOwned(FALLBACK_REPOS);
-allRepos = normalizeAndSort(FALLBACK_REPOS);
 renderRecentActivity(rawOwnedRepos);
-renderLangFilters();
-renderRepos();
 
 fetch("https://api.github.com/users/wapsyed/repos?per_page=100&type=owner&sort=pushed", {
   headers: { "Accept": "application/vnd.github+json" }
@@ -666,17 +823,12 @@ fetch("https://api.github.com/users/wapsyed/repos?per_page=100&type=owner&sort=p
   .then(data => {
     if (Array.isArray(data) && data.length) {
       rawOwnedRepos = normalizeOwned(data);
-      allRepos = normalizeAndSort(data);
       renderRecentActivity(rawOwnedRepos);
-      renderLangFilters();
-      renderRepos();
-      document.getElementById("syncStatus").textContent = `${allRepos.length} original public repos · live from GitHub`;
     }
   })
-  .catch(() => {
-    document.getElementById("syncStatus").textContent = `${allRepos.length} original public repos · synced snapshot`;
-  });
+  .catch(() => {});
 </script>
 <script type="module" src="spike-scene.js"></script>
+
 </body>
 </html>

@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CV — Wasim A. Prates-Syed (@wapsyed)</title>
+<meta name="description" content="Curriculum Vitae prototype for Wasim A. Prates-Syed: Pharmacist, PhD in Biotechnology (USP), TT-V FAPESP Fellow (FMRP-USP), Bioinformatics & Science Communication."/>
+<script>
+(function () {
+  try {
+    if (localStorage.getItem('wapsyed-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    if (localStorage.getItem('wapsyed-lang') === 'pt') document.documentElement.lang = 'pt-BR';
+  } catch (_) {}
+})();
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23F8F7F4'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='%23B81D24'/%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet"/>
+<style>
+/* ==========================================================================
+   wapsyed.github.io/cv — Editorial Monograph CV Prototype
+   Mirrors the exact Light (Archival Paper) / Noir Dark tokens of wapsyed.github.io
+   ========================================================================== */
+:root {
+  --bg-top: #faf9f6;
+  --bg-mid: #f6f5f1;
+  --bg-bot: #f1efe9;
+  --ink: #151517;
+  --ink-secondary: #3f3e3b;
+  --ink-muted: #5c5a55;
+  --accent: #b81d24;
+  --accent-hover: #961720;
+  --accent-soft: rgba(184, 29, 36, 0.09);
+  --accent-ink: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-bg-hover: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(21, 21, 23, 0.12);
+  --pill-bg: rgba(255, 255, 255, 0.68);
+  --pill-active-bg: #151517;
+  --pill-active-ink: #faf9f6;
+  --tag-bg: rgba(21, 21, 23, 0.055);
+  --tag-crimson-bg: rgba(184, 29, 36, 0.10);
+  --tag-crimson-ink: #961720;
+  --divider: rgba(21, 21, 23, 0.12);
+  --divider-strong: rgba(21, 21, 23, 0.22);
+  --nav-bg: rgba(250, 249, 246, 0.84);
+  --e1: 0 4px 14px rgba(21, 21, 23, 0.045), 0 1px 2px rgba(21, 21, 23, 0.035);
+  --font-display: "Montserrat", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --radius-xl: 8px;
+  --radius-md: 5px;
+  --radius-sm: 4px;
+}
+
+[data-theme="dark"] {
+  --bg-top: #0b0b0e;
+  --bg-mid: #08080a;
+  --bg-bot: #050507;
+  --ink: #f3f2ee;
+  --ink-secondary: #bebcb5;
+  --ink-muted: #93918a;
+  --accent: #d92b36;
+  --accent-hover: #ee3c47;
+  --accent-soft: rgba(217, 43, 54, 0.18);
+  --glass-bg: rgba(18, 18, 22, 0.78);
+  --glass-bg-hover: rgba(24, 24, 30, 0.90);
+  --glass-border: rgba(243, 242, 238, 0.13);
+  --pill-bg: rgba(243, 242, 238, 0.05);
+  --pill-active-bg: #f3f2ee;
+  --pill-active-ink: #09090b;
+  --tag-bg: rgba(243, 242, 238, 0.075);
+  --tag-crimson-bg: rgba(217, 43, 54, 0.18);
+  --tag-crimson-ink: #ff949a;
+  --divider: rgba(243, 242, 238, 0.13);
+  --divider-strong: rgba(243, 242, 238, 0.24);
+  --nav-bg: rgba(11, 11, 14, 0.82);
+  --e1: 0 6px 20px rgba(0, 0, 0, 0.36);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sticky Editorial Nav */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--divider);
+}
+.topbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.nav-brand {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: color 0.18s var(--ease-out);
+}
+.nav-brand:hover { color: var(--accent); }
+.nav-sep { color: var(--divider-strong); font-size: 12px; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.18s var(--ease-out);
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.chip-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--ink-secondary);
+  background: var(--pill-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.18s var(--ease-out);
+}
+.chip-toggle:hover { border-color: var(--divider-strong); color: var(--ink); }
+.chip-toggle .active-lang { color: var(--accent); font-weight: 500; }
+.chip-toggle svg { width: 13px; height: 13px; }
+
+/* Main Column */
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+}
+
+/* Header / Profile Monograph */
+.cv-header {
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--divider-strong);
+}
+.cv-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cv-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--accent);
+}
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-xl);
+  object-fit: cover;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--e1);
+  flex-shrink: 0;
+}
+.profile-identity h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin: 0 0 6px;
+}
+.profile-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.cv-bio {
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  max-width: 78ch;
+  margin: 0 0 22px;
+}
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  background: var(--pill-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  transition: all 0.18s var(--ease-out);
+}
+.social-link:hover { border-color: var(--accent); color: var(--accent); }
+.social-link svg { width: 13px; height: 13px; opacity: 0.85; }
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.18s var(--ease-out);
+}
+.btn:hover { background: var(--glass-bg-hover); border-color: var(--divider-strong); }
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+.btn svg { width: 14px; height: 14px; }
+
+/* View Mode Notice (for Industry 1-2p vs Academic Full CV preview) */
+.mode-banner {
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: var(--accent-soft);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mode-banner.visible { display: flex; }
+.mode-banner strong { color: var(--ink); }
+.mode-banner button {
+  background: none;
+  border: 1px solid var(--divider-strong);
+  border-radius: var(--radius-sm);
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Sections */
+section.cv-section {
+  padding: 38px 0;
+  border-bottom: 1px solid var(--divider);
+  scroll-margin-top: 68px;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.section-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* Filter Pills */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.pill {
+  padding: 5px 11px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  background: var(--pill-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.16s var(--ease-out);
+}
+.pill:hover { border-color: var(--divider-strong); color: var(--ink); }
+.pill.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  border-color: var(--pill-active-bg);
+}
+
+/* Timeline (Education & Experience) */
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+.tl-item {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--divider);
+}
+.tl-item:first-child { border-top: none; padding-top: 4px; }
+.tl-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  padding-top: 3px;
+}
+.tl-role {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 3px;
+}
+.tl-org {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+.tl-desc {
+  font-size: 14px;
+  color: var(--ink-secondary);
+  margin: 0;
+  max-width: 72ch;
+}
+.tl-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--tag-bg);
+  color: var(--ink-secondary);
+}
+.tag.crimson {
+  background: var(--tag-crimson-bg);
+  color: var(--tag-crimson-ink);
+}
+
+/* Publications & Teaching Rows */
+.entry-list { display: flex; flex-direction: column; }
+.entry-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 16px;
+  align-items: start;
+  padding: 14px 0;
+  border-top: 1px solid var(--divider);
+}
+.entry-row:first-child { border-top: none; padding-top: 4px; }
+.entry-year {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  padding-top: 2px;
+}
+.entry-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.42;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+.entry-sub {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+.entry-venue {
+  font-style: italic;
+  color: var(--ink);
+}
+.entry-link {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  padding-top: 2px;
+}
+.entry-link:hover { text-decoration: underline; }
+
+/* Scientific Design Grid */
+.design-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.design-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: 18px 20px;
+  box-shadow: var(--e1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.design-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.design-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+}
+.design-card p {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  margin: 0;
+  line-height: 1.55;
+}
+.design-card a {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  text-decoration: none;
+  align-self: flex-start;
+}
+.design-card a:hover { text-decoration: underline; }
+
+/* Skills Columns */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.skill-col h3 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--divider-strong);
+}
+.skill-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+/* Services / Collaborate */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.service-card {
+  border-top: 2px solid var(--divider-strong);
+  padding: 14px 2px 6px;
+}
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+.service-card p {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* Footer / Colophon */
+.colophon {
+  padding-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.colophon strong { color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
+.colophon-note {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+/* Industry 1-2 page mode hides long academic lists */
+body.mode-industry .academic-only { display: none !important; }
+.hidden-by-filter { display: none !important; }
+
+/* Responsive */
+@media (max-width: 760px) {
+  .nav-links { display: none; }
+  .tl-item { grid-template-columns: 1fr; gap: 4px; }
+  .entry-row { grid-template-columns: 52px 1fr; gap: 10px; }
+  .entry-link { grid-column: 2; }
+  .design-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: 1fr; }
+  .profile-head { align-items: flex-start; }
+}
+
+/* Print / PDF Stylesheet */
+@media print {
+  .topbar, .filter-row, .action-row, .mode-banner, .social-row { display: none !important; }
+  body { background: #fff !important; color: #111 !important; font-size: 10pt; line-height: 1.4; }
+  .wrap { max-width: 100%; padding: 0; }
+  section.cv-section { padding: 14pt 0; break-inside: avoid; }
+  .design-card { box-shadow: none; border-color: #ccc; padding: 10pt; }
+  .tl-item, .entry-row { padding: 7pt 0; }
+  a { color: #111 !important; text-decoration: none !important; }
+  .cv-eyebrow::before { background: #b81d24 !important; }
+}
+
+/* === Open-Source Repositories (moved from Homepage) === */
+.repo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.repo-search-input {
+  padding: 6px 11px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--pill-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  min-width: 210px;
+}
+.repo-search-input:focus { outline: none; border-color: var(--accent); }
+.repo-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  padding: 13px 0;
+  border-top: 1px solid var(--divider);
+  align-items: start;
+}
+.repo-row:first-child { border-top: none; padding-top: 4px; }
+.repo-name {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+.repo-name:hover { color: var(--accent); }
+.repo-desc {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin: 3px 0 6px;
+}
+.repo-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.repo-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.repo-aside a { color: var(--accent); text-decoration: none; }
+.repo-aside a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .repo-row { grid-template-columns: 1fr; }
+  .repo-aside { flex-direction: row; gap: 12px; align-items: center; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="nav-left">
+      <a class="nav-brand" href="../" id="navHome">← wapsyed.github.io</a>
+      <span class="nav-sep" aria-hidden="true">/</span>
+      <nav class="nav-links" aria-label="CV sections">
+        <a href="#experience" data-i18n="nav_exp">Experience</a>
+        <a href="#publications" data-i18n="nav_pub">Publications</a>
+        <a href="#teaching" data-i18n="nav_teach">Teaching</a>
+        <a href="#design" data-i18n="nav_design">Design</a>
+        <a href="#media" data-i18n="nav_media">Media</a>
+        <a href="#repositories" data-i18n="nav_repos">Repos</a>
+        <a href="#skills" data-i18n="nav_skills">Skills</a>
+        <a href="#services" data-i18n="nav_services">Collaborate</a>
+      </nav>
+    </div>
+    <div class="nav-controls">
+      <button type="button" class="chip-toggle" id="langToggle" aria-label="Toggle English or Portuguese">
+        <span id="langEN" class="active-lang">EN</span>
+        <span>/</span>
+        <span id="langPT">PT</span>
+      </button>
+      <button type="button" class="chip-toggle" id="themeToggle" aria-label="Toggle Light or Noir Dark theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <span id="themeLabel">Noir</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Header / Lattes Bio -->
+  <div class="cv-header">
+    <p class="cv-eyebrow" data-i18n="eyebrow">Curriculum Vitae · Updated 2026</p>
+    <div class="profile-head">
+      <img class="profile-avatar" src="https://avatars.githubusercontent.com/u/26858000?v=4" alt="Wasim A. Prates-Syed"/>
+      <div class="profile-identity">
+        <h1>Wasim A. Prates-Syed</h1>
+        <p class="profile-meta">
+          <span>@wapsyed</span><span>·</span>
+          <span data-i18n="meta_role">PhD in Biotechnology · TT-V FAPESP Fellow</span><span>·</span>
+          <span>Ribeirão Preto, SP, Brazil</span>
+        </p>
+      </div>
+    </div>
+
+    <p class="cv-bio" data-i18n="bio">
+      Pharmacist-Biochemist (FCFRP-USP), PhD in Biotechnology (ICB-USP, 2026), and TT-V FAPESP Fellow in Prof. Angela Kaysel Cruz's lab (FMRP-USP) working on <em>Leishmania</em> and transcriptomics. During his PhD (advised by Dr. Gustavo Cabral de Miranda, with a BEPE FAPESP fellowship at CCHMC), he developed SARS-CoV-2 vaccine candidates, cross-species mouse-to-human translational transcriptomics frameworks, and a human COVID-19 vaccination transcriptomic atlas. Science communicator since 2019: founder of Vidya Academics and Liga de Ômicas (FCFRP-USP), co-founder and coordinator of União Pró-Vacina (IEA-RP USP) and Rede Todos Pelas Vacinas, UN Verified Team Halo guide (with the Vaccine Confidence Project and Gavi), and CTVacinas science communicator (2026).
+    </p>
+
+    <div class="social-row">
+      <a class="social-link" href="https://github.com/wapsyed" target="_blank" rel="noopener">GitHub</a>
+      <a class="social-link" href="https://orcid.org/0000-0002-2032-3902" target="_blank" rel="noopener">ORCID</a>
+      <a class="social-link" href="http://lattes.cnpq.br/8623018285245680" target="_blank" rel="noopener">Lattes</a>
+      <a class="social-link" href="https://scholar.google.com.br/citations?hl=pt-BR&user=h4_QeR8AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="social-link" href="https://bv.fapesp.br/pt/pesquisador/715494/wasim-aluisio-prates-syed/" target="_blank" rel="noopener">FAPESP</a>
+      <a class="social-link" href="https://www.instagram.com/dr.wasimvacinas/" target="_blank" rel="noopener">@dr.wasimvacinas</a>
+    </div>
+
+    <div class="action-row">
+      <a class="btn btn-primary" id="btnAcademicPdf" href="../assets/cv/Wasim_Prates_Syed_Academic_CV_2026.pdf" target="_blank" rel="noopener" data-i18n="btn_academic">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg>
+        <span>Academic CV (PDF)</span>
+      </a>
+      <a class="btn" id="btnIndustryPdf" href="../assets/cv/Wasim_Prates_Syed_Industry_Resume_2026.pdf" target="_blank" rel="noopener" data-i18n="btn_industry">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 2.5h10v11H3zM5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg>
+        <span>Industry Resume (1–2p PDF)</span>
+      </a>
+      <a class="btn" id="contactBtn" href="mailto:wasim.syed@usp.br?subject=Collaboration%20%2F%20Contact" data-i18n="btn_contact">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3.5" width="12" height="9" rx="1.2"/><path d="m2.5 4.2 5.5 4.3 5.5-4.3"/></svg>
+        <span>Send Email</span>
+      </a>
+    </div>
+
+    <div class="mode-banner" id="modeBanner">
+      <span id="modeBannerText"><strong>Industry Resume preview (1–2 pages):</strong> Condensed view for biotech/pharma &amp; data science.</span>
+      <button type="button" id="exitIndustryBtn" data-i18n="btn_back_full">Back to Full CV</button>
+    </div>
+  </div>
+
+  <!-- 1. Education & Experience -->
+  <section class="cv-section" id="experience">
+    <div class="section-head">
+      <h2 data-i18n="sec_exp">Education &amp; Research Experience</h2>
+      <span class="section-meta" data-i18n="meta_exp">2016–2026</span>
+    </div>
+    <div class="timeline">
+      <article class="tl-item">
+        <div class="tl-date" data-i18n="d_postdoc">2026 – Present</div>
+        <div>
+          <h3 class="tl-role" data-i18n="r_postdoc">TT-V FAPESP Fellow — Transcriptomics &amp; <em>Leishmania</em></h3>
+          <p class="tl-org">FMRP-USP · Prof. Angela Kaysel Cruz Lab (Ribeirão Preto, SP)</p>
+          <p class="tl-desc" data-i18n="desc_postdoc">Technical Training Level 5 fellowship focused on comparative genomics and transcriptomic analysis of <em>Leishmania</em> species using R, Bioconductor, Python, and reproducible NGS pipelines.</p>
+          <div class="tl-tags">
+            <span class="tag crimson">FAPESP TT-V</span>
+            <span class="tag">Leishmania</span>
+            <span class="tag">RNA-seq</span>
+            <span class="tag">R / Bioconductor</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="tl-item">
+        <div class="tl-date">2026</div>
+        <div>
+          <h3 class="tl-role" data-i18n="r_ctv">Science Communicator</h3>
+          <p class="tl-org">CTVacinas (Centro de Tecnologia de Vacinas)</p>
+          <p class="tl-desc" data-i18n="desc_ctv">Public communication and scientific translation on vaccine technology, immunization, and infectious disease research.</p>
+        </div>
+      </article>
+
+      <article class="tl-item">
+        <div class="tl-date">2021 – 2026</div>
+        <div>
+          <h3 class="tl-role" data-i18n="r_phd">PhD in Biotechnology (Direct Doctorate)</h3>
+          <p class="tl-org">ICB-USP / IPT / Instituto Butantan · Dr. Gustavo Cabral de Miranda</p>
+          <p class="tl-desc" data-i18n="desc_phd">Developed VLP/mRNA vaccine candidates against SARS-CoV-2, built the human COVID-19 Vaccination Atlas (<em>npj Vaccines</em>, 2025), and created a multi-omic mouse-to-human predictive framework (<em>bioRxiv</em>, 2026). Includes BEPE FAPESP fellowship at Cincinnati Children's Hospital Medical Center (CCHMC).</p>
+          <div class="tl-tags">
+            <span class="tag crimson">FAPESP PhD + BEPE</span>
+            <span class="tag">Systems Vaccinology</span>
+            <span class="tag">CCHMC</span>
+            <span class="tag">VLP / mRNA</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="tl-item academic-only">
+        <div class="tl-date">2022</div>
+        <div>
+          <h3 class="tl-role" data-i18n="r_spec">Postgraduate Specialization in Bioinformatics</h3>
+          <p class="tl-org">Faculdade Unyleya (380 hours)</p>
+          <p class="tl-desc" data-i18n="desc_spec">Lato sensu specialization covering sequence analysis, statistical modeling, and computational biology workflows.</p>
+        </div>
+      </article>
+
+      <article class="tl-item">
+        <div class="tl-date">2016 – 2021</div>
+        <div>
+          <h3 class="tl-role" data-i18n="r_bpharm">B.Pharm. in Pharmacy-Biochemistry</h3>
+          <p class="tl-org">FCFRP-USP (Ribeirão Preto, SP)</p>
+          <p class="tl-desc" data-i18n="desc_bpharm">PIBIC/CNPq Undergraduate Researcher in Structural Bioinformatics (Dept. of Genetics, FMRP-USP, advised by Prof. Silvana Giuliatti): CYP2C19 pharmacogenetics, TMPRSS2 modeling, and COVID-19 drug repurposing. Also conducted recombinant MMP-9 expression research (Prof. Raquel Gerlach).</p>
+          <div class="tl-tags">
+            <span class="tag">PIBIC / CNPq</span>
+            <span class="tag">Structural Bioinformatics</span>
+            <span class="tag">Molecular Docking</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. Publications -->
+  <section class="cv-section" id="publications">
+    <div class="section-head">
+      <h2 data-i18n="sec_pub">Publications</h2>
+      <span class="section-meta" data-i18n="meta_pub">8 selected works</span>
+    </div>
+    <div class="filter-row" id="pubFilters">
+      <button type="button" class="pill active" data-filter="all" data-i18n="f_all">All</button>
+      <button type="button" class="pill" data-filter="article" data-i18n="f_articles">Peer-Reviewed</button>
+      <button type="button" class="pill" data-filter="preprint" data-i18n="f_preprints">Preprints</button>
+      <button type="button" class="pill" data-filter="book" data-i18n="f_books">Books &amp; Chapters</button>
+    </div>
+    <div class="entry-list" id="pubList">
+      <article class="entry-row" data-cat="preprint">
+        <div class="entry-year">2026</div>
+        <div>
+          <h3 class="entry-title">From mice to humans: A multi-omic predictive framework for translational immunology</h3>
+          <p class="entry-sub"><strong>Prates-Syed, W. A.</strong>, Lira, A. A., Cortes, N., Silva, J. D., Hamaguchi, B., Carvalho, E., et al., Hagan, T., Cabral-Miranda, G. · <span class="entry-venue">bioRxiv</span> (Sep 24, 2026).</p>
+        </div>
+        <a class="entry-link" href="https://doi.org/10.64898/2026.09.18.752716" target="_blank" rel="noopener">DOI ↗</a>
+      </article>
+
+      <article class="entry-row" data-cat="article">
+        <div class="entry-year">2025</div>
+        <div>
+          <h3 class="entry-title">Association between peripheral markers in women with malaria in pregnancy and small newborns: A cross-sectional study</h3>
+          <p class="entry-sub">Dos Santos, M. I., Carvalho Júnior, A. R., de Oliveira, G. M., Gomes, L. C., <strong>Prates-Syed, W. A.</strong>, et al., Dombrowski, J. G. · <span class="entry-venue">PLOS Global Public Health</span>, 5(12):e0005526.</p>
+        </div>
+        <a class="entry-link" href="https://doi.org/10.1371/journal.pgph.0005526" target="_blank" rel="noopener">DOI ↗</a>
+      </article>
+
+      <article class="entry-row" data-cat="article">
+        <div class="entry-year">2025</div>
+        <div>
+          <h3 class="entry-title">COVID-19 vaccination atlas using an integrative systems vaccinology approach</h3>
+          <p class="entry-sub"><strong>Prates-Syed, W. A.</strong>, Fonseca, D. L. M. D., Pour, S. Z., Lira, A., Cortes, N., et al., Cabral-Marques, O., Cabral-Miranda, G. · <span class="entry-venue">npj Vaccines</span>, 10(1):111.</p>
+        </div>
+        <a class="entry-link" href="https://doi.org/10.1038/s41541-025-01148-3" target="_blank" rel="noopener">DOI ↗</a>
+      </article>
+
+      <article class="entry-row academic-only" data-cat="book">
+        <div class="entry-year">2024</div>
+        <div>
+          <h3 class="entry-title">Vacinas: aspectos históricos, imunológicos e tecnológicos</h3>
+          <p class="entry-sub">SECAD / Artmed · <span class="entry-venue">Book chapter</span>.</p>
+        </div>
+        <a class="entry-link" href="https://portal.secad.artmed.com.br/artigo/vacinas-aspectos-historicos-imunologicos-e-tecnologicos" target="_blank" rel="noopener">Link ↗</a>
+      </article>
+
+      <article class="entry-row" data-cat="article">
+        <div class="entry-year">2022</div>
+        <div>
+          <h3 class="entry-title">Vaccines against Emerging and Neglected Infectious Diseases: An Overview</h3>
+          <p class="entry-sub">Vuitika, L., <strong>Prates-Syed, W. A.</strong>, Silva, J. D. Q., Crema, K. P., et al., Cabral-Miranda, G. · <span class="entry-venue">Vaccines</span>, 10(9), 1385.</p>
+        </div>
+        <a class="entry-link" href="https://doi.org/10.3390/vaccines10091385" target="_blank" rel="noopener">DOI ↗</a>
+      </article>
+
+      <article class="entry-row" data-cat="article">
+        <div class="entry-year">2021</div>
+        <div>
+          <h3 class="entry-title">VLP-Based COVID-19 Vaccines: An Adaptable Technology against the Threat of New Variants</h3>
+          <p class="entry-sub"><strong>Prates-Syed, W. A.</strong>, Chaves, L. C. S., Crema, K. P., Vuitika, L., et al., Cabral-Miranda, G. · <span class="entry-venue">Vaccines</span>, 9(12), 1409.</p>
+        </div>
+        <a class="entry-link" href="https://doi.org/10.3390/vaccines9121409" target="_blank" rel="noopener">DOI ↗</a>
+      </article>
+
+      <article class="entry-row academic-only" data-cat="book">
+        <div class="entry-year">2021</div>
+        <div>
+          <h3 class="entry-title">Tudo que você precisa saber sobre a COVID-19: Doença, Prevenção e Fake News</h3>
+          <p class="entry-sub">Garbellini, C. P. A., <strong>Prates-Syed, W. A.</strong>, Corbani, M., et al. · <span class="entry-venue">Digital Book (ISBN 978-65-00-41261-1)</span>.</p>
+        </div>
+        <a class="entry-link" href="https://sites.google.com/fcfrp.usp.br/fcfrp-usp/" target="_blank" rel="noopener">Ebook ↗</a>
+      </article>
+
+      <article class="entry-row academic-only" data-cat="book">
+        <div class="entry-year">2021</div>
+        <div>
+          <h3 class="entry-title">Opinião não é estudo! Precisamos de mais Medicina Baseada em Evidências</h3>
+          <p class="entry-sub">In: <em>Ciências da saúde: aprendizados, ensino e pesquisa no cenário contemporâneo</em> · <span class="entry-venue">Amplla Editora</span> (ISBN 978-65-88332-52-8).</p>
+        </div>
+        <a class="entry-link" href="https://doi.org/10.51859/amplla.csa528.2121-1" target="_blank" rel="noopener">DOI ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. Teaching, Workshops & Talks -->
+  <section class="cv-section academic-only" id="teaching">
+    <div class="section-head">
+      <h2 data-i18n="sec_teach">Teaching, Workshops &amp; Selected Talks</h2>
+      <span class="section-meta" data-i18n="meta_teach">Selected 2022–2026</span>
+    </div>
+    <div class="entry-list">
+      <article class="entry-row">
+        <div class="entry-year">2026</div>
+        <div>
+          <h3 class="entry-title" data-i18n="t_conbrai">Invited Talk — "Vaccine development: from bench to clinical application"</h3>
+          <p class="entry-sub">CONBRAI 2026 · 1 h</p>
+        </div>
+        <span class="tag">Talk</span>
+      </article>
+      <article class="entry-row">
+        <div class="entry-year">2026</div>
+        <div>
+          <h3 class="entry-title" data-i18n="t_rsg">Instructor — "Introduction to R Programming"</h3>
+          <p class="entry-sub">Start Bioinfo 2026 · RSG-Brazil · 3 h</p>
+        </div>
+        <span class="tag crimson">Course</span>
+      </article>
+      <article class="entry-row">
+        <div class="entry-year">2026</div>
+        <div>
+          <h3 class="entry-title" data-i18n="t_verao">Instructor — "Introduction to R with Bioinformatics Applications"</h3>
+          <p class="entry-sub">XVI Curso de Verão em Bioinformática (USP)</p>
+        </div>
+        <span class="tag crimson">Course</span>
+      </article>
+      <article class="entry-row">
+        <div class="entry-year">2025</div>
+        <div>
+          <h3 class="entry-title">Poster &amp; Conference Presentations — IMMUNO 2025 &amp; CIFARP 2025</h3>
+          <p class="entry-sub" data-i18n="t_2025_sub">Translational systems vaccinology (humans vs. animal models) &amp; COVID-19 Vaccination Atlas.</p>
+        </div>
+        <span class="tag">Poster</span>
+      </article>
+      <article class="entry-row">
+        <div class="entry-year">2024</div>
+        <div>
+          <h3 class="entry-title">Oral Presentation &amp; Poster — X-Meeting 2024 (20th Brazilian Bioinformatics Congress)</h3>
+          <p class="entry-sub">Also taught "Introduction to data analysis in R" (RSG-Brazil, 10 h) &amp; "R and Bioinformatics" (IV Winter Course, Instituto Butantan).</p>
+        </div>
+        <span class="tag crimson">Oral</span>
+      </article>
+      <article class="entry-row">
+        <div class="entry-year">2023</div>
+        <div>
+          <h3 class="entry-title">Instructor — III Winter Course in Biotechnology (ICB-USP)</h3>
+          <p class="entry-sub">Courses 113558 &amp; 113594 (20 h each).</p>
+        </div>
+        <span class="tag">Course</span>
+      </article>
+      <article class="entry-row">
+        <div class="entry-year">2022</div>
+        <div>
+          <h3 class="entry-title">Workshop &amp; Talk — VI Biotechnology Academic Week (UNILA)</h3>
+          <p class="entry-sub">"Vaccine design for infectious diseases" (6 h workshop) &amp; "History of biotechnology told through vaccines".</p>
+        </div>
+        <span class="tag">Workshop</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. Scientific Design, Dashboards & Illustrations -->
+  <section class="cv-section" id="design">
+    <div class="section-head">
+      <h2 data-i18n="sec_design">Scientific Design, Dashboards &amp; Illustrations</h2>
+      <span class="section-meta" data-i18n="meta_design">Visual communication &amp; data viz</span>
+    </div>
+    <div class="design-grid">
+      <article class="design-card">
+        <div>
+          <div class="design-card-top">
+            <h3>Aesthetic Science</h3>
+            <span class="tag crimson">AI Skill</span>
+          </div>
+          <p data-i18n="d_aes">Editorial AI Agent Skill suite (Nature Editorial system), interactive ColorBrewer, 18-chart Python/R gallery, Canva-editable vector PDFs, carousels, and explainer videos.</p>
+        </div>
+        <a href="https://wapsyed.github.io/aesthetic-science/" target="_blank" rel="noopener">wapsyed.github.io/aesthetic-science ↗</a>
+      </article>
+
+      <article class="design-card">
+        <div>
+          <div class="design-card-top">
+            <h3 data-i18n="d_book_title">Book Illustrations: MyNews Explica</h3>
+            <span class="tag">2023</span>
+          </div>
+          <p data-i18n="d_book">Technical and scientific illustrations created for <em>MyNews Explica: Sistema Imunológico e Vacinas</em> (Gustavo Cabral de Miranda).</p>
+        </div>
+        <span class="section-meta" data-i18n="d_book_note">Technical Illustration</span>
+      </article>
+
+      <article class="design-card">
+        <div>
+          <div class="design-card-top">
+            <h3 data-i18n="d_dash_title">Epidemiological &amp; Vaccine Dashboards</h3>
+            <span class="tag">Flourish / Shiny</span>
+          </div>
+          <p data-i18n="d_dash">Interactive visualizations including ANVISA Vaccines 2022 Sunburst, Vaccine Timeline, COVID-19 Gene Explorer, and Measles/Polio surveillance maps.</p>
+        </div>
+        <a href="https://public.flourish.studio/visualisation/14514461/" target="_blank" rel="noopener">Flourish Sunburst ↗</a>
+      </article>
+
+      <article class="design-card">
+        <div>
+          <div class="design-card-top">
+            <h3 data-i18n="d_3d_title">3D Proteins, AR &amp; Academic Networks</h3>
+            <span class="tag">PyMOL / JS</span>
+          </div>
+          <p data-i18n="d_3d">Augmented-reality molecular modeling guides (PyMOL) and interactive faculty collaboration network for FCFRP-USP (Vidya Academics).</p>
+        </div>
+        <a href="https://github.com/wapsyed/academicsnetwork" target="_blank" rel="noopener">academicsnetwork ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. Selected Media & Science Communication -->
+  <section class="cv-section" id="media">
+    <div class="section-head">
+      <h2 data-i18n="sec_media">Selected Media &amp; Science Communication</h2>
+      <span class="section-meta" data-i18n="meta_media">10 curated highlights</span>
+    </div>
+    <div class="filter-row" id="mediaFilters">
+      <button type="button" class="pill active" data-filter="all" data-i18n="f_all">All</button>
+      <button type="button" class="pill" data-filter="press" data-i18n="f_press">Press &amp; Broadcast</button>
+      <button type="button" class="pill" data-filter="un" data-i18n="f_un">UN &amp; Networks</button>
+      <button type="button" class="pill" data-filter="podcast" data-i18n="f_pod">Podcasts &amp; Opinion</button>
+    </div>
+    <div class="entry-list" id="mediaList">
+      <article class="entry-row" data-cat="press">
+        <div class="entry-year">2025</div>
+        <div>
+          <h3 class="entry-title">Pesquisa FAPESP — 70 years of the polio vaccine</h3>
+          <p class="entry-sub">Interview on vaccine history and impact in preventing thousands of deaths.</p>
+        </div>
+        <a class="entry-link" href="https://revistapesquisa.fapesp.br/lancada-ha-70-anos-vacina-antipolio-evitou-milhares-de-mortes/" target="_blank" rel="noopener">Read ↗</a>
+      </article>
+
+      <article class="entry-row" data-cat="press">
+        <div class="entry-year">2022</div>
+        <div>
+          <h3 class="entry-title">Vox — How Brazil survived its president's vaccine skepticism</h3>
+          <p class="entry-sub">International feature quoting Brazilian vaccine researchers and communicators.</p>
+        </div>
+        <a class="entry-link" href="https://www.vox.com/22909351/brazil-vaccines-bolsonaro-covid-19-misinformation" target="_blank" rel="noopener">Read ↗</a>
+      </article>
+
+      <article class="entry-row" data-cat="press">
+        <div class="entry-year">2022</div>
+        <div>
+          <h3 class="entry-title">Fantástico (TV Globo) — One year of COVID-19 vaccination in Brazil</h3>
+          <p class="entry-sub">National primetime TV interview (also featured in Aug 2021 on booster doses).</p>
+        </div>
+        <a class="entry-link" href="https://globoplay.globo.com/v/10215213/" target="_blank" rel="noopener">Watch ↗</a>
+      </article>
+
+      <article class="entry-row" data-cat="un">
+        <div class="entry-year">2022</div>
+        <div>
+          <h3 class="entry-title">United Nations Brazil — Team Halo &amp; Drauzio Varella collaboration</h3>
+          <p class="entry-sub">Verified global UN initiative with the Vaccine Confidence Project and Gavi (Vaccine Alliance).</p>
+        </div>
+        <a class="entry-link" href="https://brasil.un.org/pt-br/181034-equipe-halo-e-drauzio-varella-fecham-colaboracao-para-gerar-conteudos-exclusivos-sobre-covid" target="_blank" rel="noopener">Read ↗</a>
+      </article>
+
+      <article class="entry-row" data-cat="press">
+        <div class="entry-year">2021</div>
+        <div>
+          <h3 class="entry-title">Jornal Nacional (TV Globo) — Civil society &amp; UN campaign against fake news</h3>
+          <p class="entry-sub">National broadcast covering Rede Todos Pelas Vacinas and União Pró-Vacina.</p>
+        </div>
+        <a class="entry-link" href="https://globoplay.globo.com/v/9213249" target="_blank" rel="noopener">Watch ↗</a>
+      </article>
+
+      <article class="entry-row" data-cat="un">
+        <div class="entry-year">2021</div>
+        <div>
+          <h3 class="entry-title">Rede Todos Pelas Vacinas — Co-founder</h3>
+          <p class="entry-sub">Coalition uniting Brazilian science communication groups in pro-vaccine campaigns (featured by UN Brazil &amp; Ministry of Health).</p>
+        </div>
+        <a class="entry-link" href="https://brasil.un.org/pt-br/108218-todos-pelas-vacinas-reune-organizacoes-de-divulgacao-cientifica-em-acoes-pro-vacinacao" target="_blank" rel="noopener">UN ↗</a>
+      </article>
+
+      <article class="entry-row" data-cat="press">
+        <div class="entry-year">2021</div>
+        <div>
+          <h3 class="entry-title">The World (PRX) — Brazil's vaccination success &amp; Zé Gotinha</h3>
+          <p class="entry-sub">International radio/editorial interview on Brazilian immunization culture.</p>
+        </div>
+        <a class="entry-link" href="https://theworld.org/media/2021-11-17/brazil-s-vaccination-success-owes-something-1980s-cartoon-character" target="_blank" rel="noopener">Read ↗</a>
+      </article>
+
+      <article class="entry-row" data-cat="press">
+        <div class="entry-year">2021</div>
+        <div>
+          <h3 class="entry-title">CNN Brasil / El País / Folha de S.Paulo / Estadão</h3>
+          <p class="entry-sub">Recurring expert commentary on vaccine platforms, variants, and anti-vaccine misinformation (2020–2021).</p>
+        </div>
+        <a class="entry-link" href="https://brasil.elpais.com/brasil/2021-01-18/cientistas-brasileiros-travam-guerra-contra-a-desinformacao-bolsonarista-por-vacinacao.html" target="_blank" rel="noopener">El País ↗</a>
+      </article>
+
+      <article class="entry-row" data-cat="podcast">
+        <div class="entry-year">2020–21</div>
+        <div>
+          <h3 class="entry-title">Scriptwriter &amp; Director — Jornal da USP Podcasts &amp; VacinaPod</h3>
+          <p class="entry-sub"><em>Fake News Não Pod</em>, <em>Informe COVID-19</em> (Jornal da USP), and <em>VacinaPod</em> (UPVacina).</p>
+        </div>
+        <a class="entry-link" href="https://jornal.usp.br/campus-ribeirao-preto/informe-covid-traz-informacoes-da-pandemia-pautadas-pela-ciencia/" target="_blank" rel="noopener">USP ↗</a>
+      </article>
+
+      <article class="entry-row" data-cat="podcast">
+        <div class="entry-year">2022</div>
+        <div>
+          <h3 class="entry-title">Poder360 — "Se a vacina não impede a transmissão, ela funciona para quê?"</h3>
+          <p class="entry-sub">Opinion column on vaccine efficacy and public health communication.</p>
+        </div>
+        <a class="entry-link" href="https://www.poder360.com.br/opiniao/se-a-vacina-nao-impede-a-transmissao-ela-funciona-para-que/" target="_blank" rel="noopener">Read ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5.5 Open-Source Repositories (moved from homepage) -->
+  <section class="cv-section" id="repositories">
+    <div class="section-head">
+      <h2 data-i18n="sec_repos">Open-Source Repositories</h2>
+      <span class="section-meta" id="syncStatus">Public GitHub repositories · live sync</span>
+    </div>
+    <div class="repo-controls">
+      <div class="filter-row" id="langFilters" style="margin-bottom:0;"></div>
+      <input type="search" id="repoSearch" class="repo-search-input" placeholder="Filter repositories…" aria-label="Filter repositories" data-i18n-placeholder="repo_search_placeholder"/>
+    </div>
+    <div id="repoGrid"></div>
+  </section>
+
+  <!-- 6. Technical Stack -->
+  <section class="cv-section" id="skills">
+    <div class="section-head">
+      <h2 data-i18n="sec_skills">Technical Skills</h2>
+      <span class="section-meta" data-i18n="meta_skills">Core stack</span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-col">
+        <h3 data-i18n="sk_lang">Languages</h3>
+        <ul>
+          <li>R (Tidyverse, rstatix, ggplot2)</li>
+          <li>Shiny / Bioconductor</li>
+          <li>Python</li>
+          <li>Bash / Unix</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3 data-i18n="sk_bio">Bioinformatics</h3>
+        <ul>
+          <li>RNA-seq &amp; Transcriptomics</li>
+          <li>Systems Vaccinology</li>
+          <li>GSEA / RRHO / Enrichment</li>
+          <li>PyMOL &amp; Autodock Vina</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3 data-i18n="sk_des">Design &amp; Data Viz</h3>
+        <ul>
+          <li>Adobe Illustrator / Photoshop</li>
+          <li>BioRender / Vector PDFs</li>
+          <li>Flourish / Interactive HTML</li>
+          <li>Canva Pro / 3D &amp; AR</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3 data-i18n="sk_com">Communication</h3>
+        <ul>
+          <li>Scientific Writing (PT / EN)</li>
+          <li>Podcast Scriptwriting</li>
+          <li>Video Editing &amp; Outreach</li>
+          <li>Workshops &amp; R Teaching</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Collaborate / Services -->
+  <section class="cv-section" id="services">
+    <div class="section-head">
+      <h2 data-i18n="sec_services">Collaborate &amp; Services</h2>
+      <span class="section-meta" data-i18n="meta_services">How I can help your project</span>
+    </div>
+    <div class="services-grid">
+      <article class="service-card">
+        <h3 data-i18n="sv_lab_t">For Laboratories</h3>
+        <p data-i18n="sv_lab_d">Statistical &amp; transcriptomic analysis, custom Graphical Abstracts, and hands-on R/Bioinformatics team training.</p>
+      </article>
+      <article class="service-card">
+        <h3 data-i18n="sv_inst_t">For Institutions</h3>
+        <p data-i18n="sv_inst_d">Public health campaigns, evidence-based science communication strategies, and interactive data-viz reports.</p>
+      </article>
+      <article class="service-card">
+        <h3 data-i18n="sv_res_t">For Researchers</h3>
+        <p data-i18n="sv_res_d">Experimental design consulting, sample-size/power calculations, and editorial visual polishing for theses and papers.</p>
+      </article>
+    </div>
+    <a class="btn btn-primary" href="mailto:wasim.syed@usp.br?subject=Project%20%2F%20Collaboration%20Inquiry" data-i18n="sv_cta">
+      Get in touch via email ↗
+    </a>
+  </section>
+
+  <!-- Footer / Colophon -->
+  <footer class="colophon">
+    <div>
+      <strong>Wasim A. Prates-Syed</strong><br/>
+      <span data-i18n="foot_sub">Pharmacist-Biochemist · PhD in Biotechnology (USP) · TT-V FAPESP Fellow (FMRP-USP)</span>
+    </div>
+    <div class="colophon-note" data-i18n="foot_ref">
+      Academic references available upon request · No plaintext email exposed
+    </div>
+  </footer>
+</main>
+
+<script>
+const I18N = {
+  en: {
+    nav_exp: "Experience", nav_pub: "Publications", nav_teach: "Teaching",
+    nav_design: "Design", nav_media: "Media", nav_repos: "Repos", nav_skills: "Skills", nav_services: "Collaborate",
+    eyebrow: "Curriculum Vitae · Updated 2026",
+    meta_role: "PhD in Biotechnology · TT-V FAPESP Fellow",
+    bio: "Pharmacist-Biochemist (FCFRP-USP), PhD in Biotechnology (ICB-USP, 2026), and TT-V FAPESP Fellow in Prof. Angela Kaysel Cruz's lab (FMRP-USP) working on <em>Leishmania</em> and transcriptomics. During his PhD (advised by Dr. Gustavo Cabral de Miranda, with a BEPE FAPESP fellowship at CCHMC), he developed SARS-CoV-2 vaccine candidates, cross-species mouse-to-human translational transcriptomics frameworks, and a human COVID-19 vaccination transcriptomic atlas. Science communicator since 2019: founder of Vidya Academics and Liga de Ômicas (FCFRP-USP), co-founder and coordinator of União Pró-Vacina (IEA-RP USP) and Rede Todos Pelas Vacinas, UN Verified Team Halo guide (with the Vaccine Confidence Project and Gavi), and CTVacinas science communicator (2026).",
+    btn_academic: "Academic CV (PDF)", btn_industry: "Industry Resume (1–2p PDF)", btn_contact: "Send Email",
+    btn_back_full: "Back to Full CV",
+    mode_industry: "<strong>Industry Resume preview (1–2 pages):</strong> Condensed view for biotech/pharma &amp; data science. Use browser Print → Save as PDF.",
+    sec_exp: "Education & Research Experience", meta_exp: "2016–2026",
+    d_postdoc: "2026 – Present",
+    r_postdoc: "TT-V FAPESP Fellow — Transcriptomics &amp; <em>Leishmania</em>",
+    desc_postdoc: "Technical Training Level 5 fellowship focused on comparative genomics and transcriptomic analysis of <em>Leishmania</em> species using R, Bioconductor, Python, and reproducible NGS pipelines.",
+    r_ctv: "Science Communicator",
+    desc_ctv: "Public communication and scientific translation on vaccine technology, immunization, and infectious disease research.",
+    r_phd: "PhD in Biotechnology (Direct Doctorate)",
+    desc_phd: "Developed VLP/mRNA vaccine candidates against SARS-CoV-2, built the human COVID-19 Vaccination Atlas (<em>npj Vaccines</em>, 2025), and created a multi-omic mouse-to-human predictive framework (<em>bioRxiv</em>, 2026). Includes BEPE FAPESP fellowship at Cincinnati Children's Hospital Medical Center (CCHMC).",
+    r_spec: "Postgraduate Specialization in Bioinformatics",
+    desc_spec: "Lato sensu specialization covering sequence analysis, statistical modeling, and computational biology workflows.",
+    r_bpharm: "B.Pharm. in Pharmacy-Biochemistry",
+    desc_bpharm: "PIBIC/CNPq Undergraduate Researcher in Structural Bioinformatics (Dept. of Genetics, FMRP-USP, advised by Prof. Silvana Giuliatti): CYP2C19 pharmacogenetics, TMPRSS2 modeling, and COVID-19 drug repurposing. Also conducted recombinant MMP-9 expression research (Prof. Raquel Gerlach).",
+    sec_pub: "Publications", meta_pub: "8 selected works",
+    f_all: "All", f_articles: "Peer-Reviewed", f_preprints: "Preprints", f_books: "Books & Chapters",
+    f_press: "Press & Broadcast", f_un: "UN & Networks", f_pod: "Podcasts & Opinion",
+    sec_teach: "Teaching, Workshops & Selected Talks", meta_teach: "Selected 2022–2026",
+    t_conbrai: "Invited Talk — \"Vaccine development: from bench to clinical application\"",
+    t_rsg: "Instructor — \"Introduction to R Programming\"",
+    t_verao: "Instructor — \"Introduction to R with Bioinformatics Applications\"",
+    t_2025_sub: "Translational systems vaccinology (humans vs. animal models) &amp; COVID-19 Vaccination Atlas.",
+    sec_design: "Scientific Design, Dashboards & Illustrations", meta_design: "Visual communication & data viz",
+    d_aes: "Editorial AI Agent Skill suite (Nature Editorial system), interactive ColorBrewer, 18-chart Python/R gallery, Canva-editable vector PDFs, carousels, and explainer videos.",
+    d_book_title: "Book Illustrations: MyNews Explica", d_book_note: "Technical Illustration",
+    d_book: "Technical and scientific illustrations created for <em>MyNews Explica: Sistema Imunológico e Vacinas</em> (Gustavo Cabral de Miranda).",
+    d_dash_title: "Epidemiological & Vaccine Dashboards",
+    d_dash: "Interactive visualizations including ANVISA Vaccines 2022 Sunburst, Vaccine Timeline, COVID-19 Gene Explorer, and Measles/Polio surveillance maps.",
+    d_3d_title: "3D Proteins, AR & Academic Networks",
+    d_3d: "Augmented-reality molecular modeling guides (PyMOL) and interactive faculty collaboration network for FCFRP-USP (Vidya Academics).",
+    sec_media: "Selected Media & Science Communication", meta_media: "10 curated highlights",
+    sec_repos: "Open-Source Repositories", sec_skills: "Technical Skills", meta_skills: "Core stack",
+    repo_all: "All", repo_none: "No repositories match this filter.", repo_no_desc: "Open-source repository on GitHub.",
+    repo_live: "Live ↗", repo_github: "GitHub ↗",
+    repo_sync_loading: "Public GitHub repositories · live sync",
+    repo_sync_live: "{n} public repos · live from GitHub",
+    repo_sync_snapshot: "{n} public repos · snapshot",
+    repo_search_placeholder: "Filter repositories…",
+    sk_lang: "Languages", sk_bio: "Bioinformatics", sk_des: "Design & Data Viz", sk_com: "Communication",
+    sec_services: "Collaborate & Services", meta_services: "How I can help your project",
+    sv_lab_t: "For Laboratories", sv_lab_d: "Statistical &amp; transcriptomic analysis, custom Graphical Abstracts, and hands-on R/Bioinformatics team training.",
+    sv_inst_t: "For Institutions", sv_inst_d: "Public health campaigns, evidence-based science communication strategies, and interactive data-viz reports.",
+    sv_res_t: "For Researchers", sv_res_d: "Experimental design consulting, sample-size/power calculations, and editorial visual polishing for theses and papers.",
+    sv_cta: "Get in touch via email ↗",
+    foot_sub: "Pharmacist-Biochemist · PhD in Biotechnology (USP) · TT-V FAPESP Fellow (FMRP-USP)",
+    foot_ref: "Academic references available upon request · No plaintext email exposed"
+  },
+  pt: {
+    nav_exp: "Experiência", nav_pub: "Publicações", nav_teach: "Ensino",
+    nav_design: "Design", nav_media: "Imprensa", nav_repos: "Repos", nav_skills: "Habilidades", nav_services: "Colaborar",
+    eyebrow: "Currículo · Atualizado em 2026",
+    meta_role: "Doutor em Biotecnologia · Bolsista TT-V FAPESP",
+    bio: "Bacharel em Farmácia-Bioquímica pela FCFRP-USP, Doutor em Biotecnologia pelo ICB-USP (2026) e bolsista TT-V FAPESP no laboratório da Profa. Dra. Angela Kaysel Cruz (FMRP-USP), atuando com <em>Leishmania</em> e transcriptômica. No doutorado (orientado pelo Dr. Gustavo Cabral de Miranda, com estágio BEPE FAPESP no CCHMC), desenvolveu vacinas contra SARS-CoV-2, modelos de transcriptômica translacional entre camundongo e humano e um atlas transcriptômico de vacinas contra COVID-19 em humanos. Divulgador científico desde 2019: fundador da Liga de Ômicas (FCFRP-USP) e do Vidya Academics, cofundador e coordenador da União Pró-Vacina (IEA-RP USP) e da Rede Todos Pelas Vacinas, guia da Equipe Halo (ONU Verificado, com Vaccine Confidence Project e Gavi) e divulgador científico do CTVacinas (2026).",
+    btn_academic: "CV Acadêmico (PDF)", btn_industry: "Currículo Indústria (1–2p PDF)", btn_contact: "Enviar e-mail",
+    btn_back_full: "Voltar ao CV completo",
+    mode_industry: "<strong>Prévia Currículo Indústria (1–2 páginas):</strong> Versão enxuta para biotech, pharma e ciência de dados. Use Imprimir → Salvar como PDF.",
+    sec_exp: "Formação e Experiência em Pesquisa", meta_exp: "2016–2026",
+    d_postdoc: "2026 – Atual",
+    r_postdoc: "Bolsista TT-V FAPESP — Transcriptômica e <em>Leishmania</em>",
+    desc_postdoc: "Treinamento Técnico Nível V focado em genômica comparativa e transcriptômica de espécies de <em>Leishmania</em> usando R, Bioconductor, Python e pipelines reprodutíveis de NGS.",
+    r_ctv: "Divulgador Científico",
+    desc_ctv: "Comunicação pública e tradução científica sobre tecnologias vacinais, imunização e doenças infecciosas.",
+    r_phd: "Doutorado Direto em Biotecnologia",
+    desc_phd: "Desenvolvimento de vacinas de VLP/mRNA contra SARS-CoV-2, criação do Atlas de Vacinação COVID-19 (<em>npj Vaccines</em>, 2025) e modelo multiômico translacional camundongo-humano (<em>bioRxiv</em>, 2026). Inclui bolsa BEPE FAPESP no Cincinnati Children's Hospital Medical Center (CCHMC).",
+    r_spec: "Especialização em Bioinformática",
+    desc_spec: "Pós-graduação lato sensu em análise de sequências, modelagem estatística e fluxos computacionais em biologia.",
+    r_bpharm: "Graduação em Farmácia-Bioquímica",
+    desc_bpharm: "Iniciação Científica (PIBIC/CNPq) em Bioinformática Estrutural no Depto. de Genética da FMRP-USP (Profa. Dra. Silvana Giuliatti): farmacogenética de CYP2C19, modelagem de TMPRSS2 e reposicionamento de fármacos para COVID-19. Também atuou com expressão de MMP-9 recombinante (Profa. Dra. Raquel Gerlach).",
+    sec_pub: "Publicações", meta_pub: "8 trabalhos selecionados",
+    f_all: "Todos", f_articles: "Artigos", f_preprints: "Preprints", f_books: "Livros e Capítulos",
+    f_press: "Imprensa e TV", f_un: "ONU e Redes", f_pod: "Podcasts e Colunas",
+    sec_teach: "Ensino, Minicursos e Palestras", meta_teach: "Destaques 2022–2026",
+    t_conbrai: "Palestra convidada — \"Desenvolvimento de vacinas: do laboratório à aplicação clínica\"",
+    t_rsg: "Ministrante — \"Introdução à Linguagem R\"",
+    t_verao: "Ministrante — \"Introdução ao R com aplicações na Bioinformática\"",
+    t_2025_sub: "Vacinologia de sistemas translacional (humanos vs. modelos animais) e Atlas de Vacinação COVID-19.",
+    sec_design: "Design Científico, Dashboards e Ilustrações", meta_design: "Visualização de dados e arte técnica",
+    d_aes: "Suite editorial de Agent Skill (sistema Nature Editorial), ColorBrewer interativo, galeria de 18 gráficos Python/R, PDFs vetoriais editáveis no Canva, carrosséis e vídeos.",
+    d_book_title: "Ilustrações de Livro: MyNews Explica", d_book_note: "Ilustração Técnica",
+    d_book: "Elaboração de ilustrações técnicas e científicas para o livro <em>MyNews Explica: Sistema Imunológico e Vacinas</em> (Gustavo Cabral de Miranda).",
+    d_dash_title: "Dashboards Epidemiológicos e Vacinais",
+    d_dash: "Visualizações interativas incluindo Sunburst de Vacinas ANVISA 2022, Linha do Tempo das Vacinas, Gene Explorer COVID-19 e mapas de sarampo e poliomielite.",
+    d_3d_title: "Proteínas 3D, RA e Redes Acadêmicas",
+    d_3d: "Guias de modelagem molecular com Realidade Aumentada (PyMOL) e rede interativa de docentes da FCFRP-USP (Vidya Academics).",
+    sec_media: "Imprensa e Divulgação Selecionada", meta_media: "10 destaques curados",
+    sec_repos: "Repositórios Open-Source", sec_skills: "Competências Técnicas", meta_skills: "Stack principal",
+    repo_all: "Todos", repo_none: "Nenhum repositório corresponde a este filtro.", repo_no_desc: "Repositório open-source no GitHub.",
+    repo_live: "Site ↗", repo_github: "GitHub ↗",
+    repo_sync_loading: "Repositórios públicos do GitHub · sincronização ao vivo",
+    repo_sync_live: "{n} repositórios públicos · sincronizados do GitHub",
+    repo_sync_snapshot: "{n} repositórios públicos · snapshot",
+    repo_search_placeholder: "Filtrar repositórios…",
+    sk_lang: "Linguagens", sk_bio: "Bioinformática", sk_des: "Design e Data Viz", sk_com: "Comunicação",
+    sec_services: "Colaborar e Serviços", meta_services: "Como posso ajudar o seu projeto",
+    sv_lab_t: "Para Laboratórios", sv_lab_d: "Análise estatística e transcriptômica, criação de Graphical Abstracts e treinamento prático de equipe em R e Bioinformática.",
+    sv_inst_t: "Para Instituições", sv_inst_d: "Campanhas de saúde pública, estratégias de divulgação científica baseadas em evidências e relatórios interativos.",
+    sv_res_t: "Para Pesquisadores", sv_res_d: "Consultoria em delineamento experimental, cálculo de poder amostral e polimento visual de teses e artigos.",
+    sv_cta: "Entrar em contato por e-mail ↗",
+    foot_sub: "Farmacêutico-Bioquímico · Doutor em Biotecnologia (USP) · Bolsista TT-V FAPESP (FMRP-USP)",
+    foot_ref: "Referências acadêmicas disponíveis sob consulta · Sem e-mail exposto em texto plano"
+  }
+};
+
+let currentLang = "en";
+function tCv(key) {
+  const dict = I18N[currentLang] || I18N.en;
+  return dict[key] !== undefined ? dict[key] : (I18N.en[key] !== undefined ? I18N.en[key] : key);
+}
+function applyLang(lang, persist) {
+  currentLang = lang === "pt" ? "pt" : "en";
+  document.documentElement.lang = currentLang === "pt" ? "pt-BR" : "en";
+  const enBtn = document.getElementById("langEN");
+  const ptBtn = document.getElementById("langPT");
+  if (enBtn) enBtn.classList.toggle("active-lang", currentLang === "en");
+  if (ptBtn) ptBtn.classList.toggle("active-lang", currentLang === "pt");
+  const langToggle = document.getElementById("langToggle");
+  if (langToggle) langToggle.setAttribute("aria-label", currentLang === "pt" ? "Alternar entre inglês e português" : "Toggle English or Portuguese");
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (I18N[currentLang][key] !== undefined) {
+      el.innerHTML = I18N[currentLang][key];
+    }
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (I18N[currentLang][key] !== undefined) {
+      el.setAttribute("placeholder", I18N[currentLang][key]);
+    }
+  });
+  if (document.body.classList.contains("mode-industry")) {
+    document.getElementById("modeBannerText").innerHTML = I18N[currentLang].mode_industry;
+  }
+  if (persist) {
+    try { localStorage.setItem("wapsyed-lang", currentLang); } catch (_) {}
+  }
+  if (typeof refreshRepoSection === "function") refreshRepoSection();
+}
+
+document.getElementById("langToggle").addEventListener("click", () => {
+  applyLang(currentLang === "en" ? "pt" : "en", true);
+});
+
+// Theme Toggle (shares the wapsyed-theme key with the homepage)
+const themeToggle = document.getElementById("themeToggle");
+const themeLabel = document.getElementById("themeLabel");
+const themeIcon = document.getElementById("themeIcon");
+function setTheme(theme, persist) {
+  document.documentElement.dataset.theme = theme;
+  if (persist) {
+    try { localStorage.setItem("wapsyed-theme", theme); } catch (_) {}
+  }
+  const isDark = theme === "dark";
+  themeLabel.textContent = isDark ? "Light" : "Noir";
+  themeIcon.innerHTML = isDark
+    ? '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>'
+    : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+  window.dispatchEvent(new CustomEvent("wapsyed-theme-change", { detail: { theme } }));
+}
+themeToggle.addEventListener("click", () => {
+  setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+});
+
+// Filters (Publications & Media)
+function wireFilters(filterContainerId, listId) {
+  const box = document.getElementById(filterContainerId);
+  const list = document.getElementById(listId);
+  box.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-filter]");
+    if (!btn) return;
+    const f = btn.dataset.filter;
+    box.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p === btn));
+    list.querySelectorAll(".entry-row").forEach(row => {
+      row.classList.toggle("hidden-by-filter", f !== "all" && row.dataset.cat !== f);
+    });
+  });
+}
+wireFilters("pubFilters", "pubList");
+wireFilters("mediaFilters", "mediaList");
+
+// Academic CV and Industry Resume buttons are direct anchors to the PDF files.
+
+// Open-Source Repositories (live sync from GitHub + static fallback)
+const FALLBACK_REPOS = [
+  { name: "mousetohuman_multilayer", description: "A multi-omic predictive framework for mouse-to-human translation of blood transcriptomes across vaccination, infection and injury.", homepage: "https://wapsyed.github.io/mousetohuman_multilayer/", html_url: "https://github.com/wapsyed/mousetohuman_multilayer", language: "HTML", topics: ["bioinformatics", "epigenomics", "genomics"], stargazers_count: 1, updated_at: "2026-12-03T19:10:49Z", fork: false },
+  { name: "cursor", description: "Curso de bioinformática e ferramentas computacionais.", homepage: "https://sites.google.com/view/cursocursor/home", html_url: "https://github.com/wapsyed/cursor", language: "HTML", topics: ["cursos", "tutorial"], stargazers_count: 12, updated_at: "2026-11-24T18:50:56Z", fork: false },
+  { name: "covidvax_atlas", description: "Transcriptomic atlas and comparative analysis of COVID-19 vaccination datasets.", homepage: "", html_url: "https://github.com/wapsyed/covidvax_atlas", language: "R", topics: ["systems-vaccinology"], stargazers_count: 2, updated_at: "2026-11-07T20:59:40Z", fork: false },
+  { name: "VaxGO", description: "Gene ontology and functional enrichment workflows for systems vaccinology.", homepage: "", html_url: "https://github.com/wapsyed/VaxGO", language: "HTML", topics: ["r", "shiny"], stargazers_count: 2, updated_at: "2025-11-24T22:01:54Z", fork: false },
+  { name: "upvacina", description: "União Pró-Vacina outreach materials and repository.", homepage: "", html_url: "https://github.com/wapsyed/upvacina", language: "HTML", topics: [], stargazers_count: 0, updated_at: "2026-11-09T13:59:59Z", fork: false },
+  { name: "mousetohuman_predict", description: "Companion prediction tool for cross-species mouse-to-human immune signatures.", homepage: "", html_url: "https://github.com/wapsyed/mousetohuman_predict", language: "HTML", topics: [], stargazers_count: 0, updated_at: "2026-09-18T05:18:09Z", fork: false },
+  { name: "academicsnetwork", description: "Network de docentes da FCFRP-USP com suas linhas de pesquisa e colaborações internacionais.", homepage: "https://wapsyed.github.io/academicsnetwork", html_url: "https://github.com/wapsyed/academicsnetwork", language: "JavaScript", topics: [], stargazers_count: 0, updated_at: "2019-08-19T17:59:01Z", fork: false },
+  { name: "rededeentidades", description: "Rede de entidades da FCFRP-USP criada pelo projeto Vidya Academics.", homepage: "https://sites.google.com/view/vidyadrive/academics", html_url: "https://github.com/wapsyed/rededeentidades", language: "JavaScript", topics: [], stargazers_count: 0, updated_at: "2019-01-31T17:46:57Z", fork: false }
+];
+const EXCLUDE_REPOS = new Set(["wapsyed.github.io", "aesthetic-science", "nature-news-and-views-style"]);
+let cvRepos = FALLBACK_REPOS;
+let activeRepoLang = "__all__";
+let cvRepoSyncMode = "loading";
+
+function escHtml(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function updateRepoSyncStatus() {
+  const el = document.getElementById("syncStatus");
+  if (!el) return;
+  const key = cvRepoSyncMode === "live" ? "repo_sync_live" : cvRepoSyncMode === "loading" ? "repo_sync_loading" : "repo_sync_snapshot";
+  el.textContent = tCv(key).replace("{n}", cvRepos.length);
+}
+function renderRepoLangs() {
+  const counts = {};
+  cvRepos.forEach(r => { const l = r.language || "Other"; counts[l] = (counts[l] || 0) + 1; });
+  const langs = ["__all__", ...Object.keys(counts).sort((a,b) => counts[b]-counts[a])];
+  document.getElementById("langFilters").innerHTML = langs.map(l => {
+    const c = l === "__all__" ? cvRepos.length : counts[l];
+    const label = l === "__all__" ? tCv("repo_all") : l;
+    return `<button type="button" class="pill${l===activeRepoLang?' active':''}" data-lang="${escHtml(l)}">${escHtml(label)} (${c})</button>`;
+  }).join("");
+}
+function renderRepoList() {
+  const q = (document.getElementById("repoSearch").value || "").trim().toLowerCase();
+  const filtered = cvRepos.filter(r => {
+    const l = r.language || "Other";
+    if (activeRepoLang !== "__all__" && l !== activeRepoLang) return false;
+    if (!q) return true;
+    return [r.name, r.description||"", l, ...(r.topics||[])].join(" ").toLowerCase().includes(q);
+  });
+  const noDesc = tCv("repo_no_desc");
+  const liveLabel = tCv("repo_live");
+  const githubLabel = tCv("repo_github");
+  document.getElementById("repoGrid").innerHTML = filtered.length
+    ? filtered.map(r => {
+        const yr = r.updated_at ? new Date(r.updated_at).getFullYear() : "";
+        const home = r.homepage ? `<a href="${escHtml(r.homepage)}" target="_blank" rel="noopener">${escHtml(liveLabel)}</a>` : "";
+        const stars = r.stargazers_count > 0 ? `<span class="tag crimson">★ ${r.stargazers_count}</span>` : "";
+        return `<article class="repo-row">
+          <div>
+            <a class="repo-name" href="${escHtml(r.html_url)}" target="_blank" rel="noopener">${escHtml(r.name)}</a>
+            <p class="repo-desc">${escHtml(r.description || noDesc)}</p>
+            <div class="repo-meta-line">${r.language ? `<span class="tag">${escHtml(r.language)}</span>` : ""}${stars}</div>
+          </div>
+          <div class="repo-aside">
+            <span>${yr}</span>
+            <a href="${escHtml(r.html_url)}" target="_blank" rel="noopener">${escHtml(githubLabel)}</a>
+            ${home}
+          </div>
+        </article>`;
+      }).join("")
+    : `<p class="repo-desc">${escHtml(tCv("repo_none"))}</p>`;
+}
+function refreshRepoSection() {
+  updateRepoSyncStatus();
+  renderRepoLangs();
+  renderRepoList();
+}
+document.getElementById("langFilters").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-lang]");
+  if (!btn) return;
+  activeRepoLang = btn.dataset.lang;
+  renderRepoLangs();
+  renderRepoList();
+});
+document.getElementById("repoSearch").addEventListener("input", renderRepoList);
+refreshRepoSection();
+fetch("https://api.github.com/users/wapsyed/repos?per_page=100&type=owner&sort=pushed", { headers: { Accept: "application/vnd.github+json" } })
+  .then(r => r.ok ? r.json() : null)
+  .then(data => {
+    if (!Array.isArray(data) || !data.length) {
+      cvRepoSyncMode = "snapshot";
+      refreshRepoSection();
+      return;
+    }
+    cvRepos = data.filter(r => r && !r.fork && !r.private && !EXCLUDE_REPOS.has(r.name));
+    cvRepoSyncMode = "live";
+    refreshRepoSection();
+  }).catch(() => {
+    cvRepoSyncMode = "snapshot";
+    refreshRepoSection();
+  });
+
+// Apply the language and theme saved from the homepage (or a previous visit)
+(function initCvPrefs() {
+  let savedTheme = null;
+  let savedLang = null;
+  try {
+    savedTheme = localStorage.getItem("wapsyed-theme");
+    savedLang = localStorage.getItem("wapsyed-lang");
+  } catch (_) {}
+  setTheme(savedTheme === "dark" ? "dark" : "light", false);
+  applyLang(savedLang === "pt" ? "pt" : "en", false);
+})();
+
+</script>
+</body>
+</html>
