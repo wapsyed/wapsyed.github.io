@@ -895,7 +895,7 @@ a {
 
 .vh-metrics {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2rem;
   padding-block: 2.2rem;
   border-top: 1px solid rgba(20, 20, 24, 0.12);
@@ -1061,6 +1061,29 @@ a {
   font-weight: 700;
   color: var(--vh-crimson-bright);
   padding-top: 0.3rem;
+}
+.vh-service-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+.vh-service-icon {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: 0.05rem;
+  border: 1px solid rgba(229, 81, 88, 0.5);
+  border-radius: 6px;
+  background: rgba(229, 81, 88, 0.1);
+  color: var(--vh-crimson-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.vh-service-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: block;
 }
 .vh-service-row h3 {
   font-family: var(--sc-font-display);
@@ -1231,7 +1254,7 @@ a {
 }
 .vh-case-pair {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 1fr;
   gap: 1.25rem;
   align-items: end;
 }
@@ -1815,7 +1838,8 @@ a.vh-pub-item:hover h3 {
 .vh-close-contacts {
   margin-top: 2.3rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 34rem);
+  justify-content: center;
   gap: 1.8rem;
   text-align: left;
   border-top: 1px solid rgba(250, 249, 246, 0.24);
@@ -2151,14 +2175,6 @@ a.vh-pub-item:hover h3 {
           <div class="vh-metric-val"><span data-sc-count="0 8" data-sc-count-at="0.06 0.30">8</span></div>
           <div class="vh-metric-label" data-i18n="stat4_label">peer-reviewed articles published (Google Scholar)</div>
         </div>
-        <div>
-          <div class="vh-metric-val"><span data-sc-count="0 3" data-sc-count-at="0.06 0.30">3</span></div>
-          <div class="vh-metric-label" data-i18n="stat5_label">books written</div>
-        </div>
-        <div>
-          <div class="vh-metric-val"><span data-sc-count="0 2" data-sc-count-at="0.06 0.30">2</span></div>
-          <div class="vh-metric-label" data-i18n="stat6_label">book chapters written</div>
-        </div>
       </div>
 
       <div class="vh-social-metrics" data-sc-in data-sc-stagger="70">
@@ -2246,7 +2262,12 @@ a.vh-pub-item:hover h3 {
 
       <div class="vh-service-list">
         <div class="vh-service-row" data-sc-reveal="up" data-sc-reveal-at="0.06 0.34">
-          <h3 data-i18n="svc1_title">Conteúdo e gestão de redes sociais</h3>
+          <div class="vh-service-heading">
+            <span class="vh-service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.8" width="12" height="18.4" rx="2.6"/><path d="M10.2 5.3h3.6"/><circle cx="12" cy="17.6" r="0.8" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <h3 data-i18n="svc1_title">Conteúdo e gestão de redes sociais</h3>
+          </div>
           <ul class="vh-service-bullets" data-i18n-list="svc1_items">
             <li>Vídeos e Reels roteirizados e editados para redes sociais científicas e institucionais.</li>
             <li>Carrosséis científicos com hierarquia editorial, tipografia precisa e referências rastreáveis.</li>
@@ -2255,7 +2276,12 @@ a.vh-pub-item:hover h3 {
         </div>
 
         <div class="vh-service-row" data-sc-reveal="up" data-sc-reveal-at="0.22 0.50">
-          <h3 data-i18n="svc2_title">Palestras, congressos e design científico</h3>
+          <div class="vh-service-heading">
+            <span class="vh-service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0"/><path d="M12 17v4.2M8.5 21.2h7"/></svg>
+            </span>
+            <h3 data-i18n="svc2_title">Palestras, congressos e design científico</h3>
+          </div>
           <ul class="vh-service-bullets" data-i18n-list="svc2_items">
             <li>Slides de apresentações para palestras, defesas, bancas e simpósios internacionais.</li>
             <li>Pôsteres científicos para congressos com leitura à distância e síntese visual rigorosa.</li>
@@ -2264,7 +2290,12 @@ a.vh-pub-item:hover h3 {
         </div>
 
         <div class="vh-service-row" data-sc-reveal="up" data-sc-reveal-at="0.38 0.66">
-          <h3 data-i18n="svc3_title">Websites interativos e análise de dados</h3>
+          <div class="vh-service-heading">
+            <span class="vh-service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4" width="18.4" height="16" rx="2.2"/><path d="M2.8 8.6h18.4"/><circle cx="6.1" cy="6.3" r="0.7" fill="currentColor" stroke="none"/><circle cx="8.4" cy="6.3" r="0.7" fill="currentColor" stroke="none"/><path d="M6.4 12.4h7.4M6.4 15.6h11.2M6.4 18.4h5.4"/></svg>
+            </span>
+            <h3 data-i18n="svc3_title">Websites interativos e análise de dados</h3>
+          </div>
           <ul class="vh-service-bullets" data-i18n-list="svc3_items">
             <li>Construção de websites profissionais e interativos para laboratórios, projetos e pesquisadores.</li>
             <li>Análises estatísticas, bioinformática e visualização de dados em R, Python e Shiny.</li>
@@ -2281,50 +2312,6 @@ a.vh-pub-item:hover h3 {
       <div class="vh-featured-head" data-sc-in>
         <h2 class="vh-h2" data-i18n="feat_h2">Websites criados para ciência.</h2>
         <p data-i18n="feat_intro">Três projetos no ar construídos da arquitetura de informação ao código final, cada um adaptado à escala da pesquisa que apresenta.</p>
-      </div>
-
-      <div class="vh-website-group" data-sc-in>
-        <h3 class="vh-group-title" data-i18n="feat_group_projects">Websites for science projects</h3>
-
-        <article class="vh-case-wide" data-sc-in>
-          <button type="button" class="vh-case-frame" data-zoom-asset="site_todospelavacinas" data-zoom-title="Todos Pelas Vacinas" aria-label="Ampliar captura de Todos Pelas Vacinas">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-asset="site_todospelavacinas" alt="Tela inicial do portal Todos Pelas Vacinas">
-          </button>
-          <div class="vh-case-copy">
-            <h3 data-i18n="feat1_title">Todos Pelas Vacinas</h3>
-            <p class="vh-case-meta" data-i18n="feat1_meta">Portal colaborativo · Rede nacional de divulgação científica</p>
-            <p data-i18n="feat1_desc">Portal colaborativo da rede nacional de divulgação científica, reunindo iniciativas, conteúdos e ações de combate à desinformação sobre vacinas.</p>
-            <p class="vh-case-role" data-i18n="feat1_role">Papel: Cofundação, curadoria científica e desenvolvimento web</p>
-            <div class="vh-case-actions">
-              <a href="https://todospelasvacinas.org" target="_blank" rel="noopener" data-i18n="p_visit">Abrir site</a>
-              <button type="button" data-zoom-asset="site_todospelavacinas" data-zoom-title="Todos Pelas Vacinas" data-i18n="p_zoom">Ampliar</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="vh-case-close" data-sc-in>
-          <div class="vh-case-copy">
-            <h3 data-i18n="feat2_title">Mouse-to-Human Multilayer</h3>
-            <p class="vh-case-meta" data-i18n="feat2_meta">Plataforma de artigo · bioRxiv 2026 · ROC-AUC 0,85</p>
-            <p data-i18n="feat2_desc">Ambiente interativo que acompanha o estudo multiômico de tradução transcriptômica entre camundongos e humanos, combinando a narrativa visual do graphical abstract com exploração direta dos dados.</p>
-            <p class="vh-case-role" data-i18n="feat2_role">Papel: Ciência, graphical abstract e interface interativa</p>
-            <div class="vh-case-actions">
-              <a href="https://wapsyed.github.io/mousetohuman_multilayer/" target="_blank" rel="noopener" data-i18n="p_visit">Abrir site</a>
-              <a href="https://doi.org/10.64898/2026.09.18.752716" target="_blank" rel="noopener">DOI</a>
-            </div>
-          </div>
-          <div class="vh-case-pair">
-            <button type="button" class="vh-case-frame" data-zoom-asset="site_mouse2human" data-zoom-title="Mouse-to-Human Multilayer" aria-label="Ampliar plataforma Mouse-to-Human">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-asset="site_mouse2human" alt="Interface da plataforma Mouse-to-Human Multilayer">
-            </button>
-            <div class="vh-case-detail">
-              <button type="button" class="vh-case-detail-btn" data-zoom-asset="illus_biorxiv" data-zoom-title="From Mice to Humans (bioRxiv, 2026)" aria-label="Ampliar graphical abstract">
-                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-asset="illus_biorxiv" alt="Detalhe do graphical abstract From Mice to Humans">
-              </button>
-              <p class="vh-case-detail-cap" data-i18n="feat2_detail_cap">Detalhe: síntese visual da conservação regulatória entre espécies.</p>
-            </div>
-          </div>
-        </article>
       </div>
 
       <div class="vh-website-group vh-website-group--people" data-sc-in>
@@ -2362,6 +2349,44 @@ a.vh-pub-item:hover h3 {
           </div>
         </article>
       </div>
+      <div class="vh-website-group" data-sc-in>
+        <h3 class="vh-group-title" data-i18n="feat_group_projects">Websites for science projects</h3>
+
+        <article class="vh-case-wide" data-sc-in>
+          <button type="button" class="vh-case-frame" data-zoom-asset="site_todospelavacinas" data-zoom-title="Todos Pelas Vacinas" aria-label="Ampliar captura de Todos Pelas Vacinas">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-asset="site_todospelavacinas" alt="Tela inicial do portal Todos Pelas Vacinas">
+          </button>
+          <div class="vh-case-copy">
+            <h3 data-i18n="feat1_title">Todos Pelas Vacinas</h3>
+            <p class="vh-case-meta" data-i18n="feat1_meta">Portal colaborativo · Rede nacional de divulgação científica</p>
+            <p data-i18n="feat1_desc">Portal colaborativo da rede nacional de divulgação científica, reunindo iniciativas, conteúdos e ações de combate à desinformação sobre vacinas.</p>
+            <p class="vh-case-role" data-i18n="feat1_role">Papel: Cofundação, curadoria científica e desenvolvimento web</p>
+            <div class="vh-case-actions">
+              <a href="https://todospelasvacinas.org" target="_blank" rel="noopener" data-i18n="p_visit">Abrir site</a>
+              <button type="button" data-zoom-asset="site_todospelavacinas" data-zoom-title="Todos Pelas Vacinas" data-i18n="p_zoom">Ampliar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="vh-case-close" data-sc-in>
+          <div class="vh-case-copy">
+            <h3 data-i18n="feat2_title">Mouse-to-Human Multilayer</h3>
+            <p class="vh-case-meta" data-i18n="feat2_meta">Plataforma de artigo · bioRxiv 2026 · ROC-AUC 0,85</p>
+            <p data-i18n="feat2_desc">Ambiente interativo que acompanha o estudo multiômico de tradução transcriptômica entre camundongos e humanos, combinando a narrativa visual do graphical abstract com exploração direta dos dados.</p>
+            <p class="vh-case-role" data-i18n="feat2_role">Papel: Ciência, graphical abstract e interface interativa</p>
+            <div class="vh-case-actions">
+              <a href="https://wapsyed.github.io/mousetohuman_multilayer/" target="_blank" rel="noopener" data-i18n="p_visit">Abrir site</a>
+              <a href="https://doi.org/10.64898/2026.09.18.752716" target="_blank" rel="noopener">DOI</a>
+            </div>
+          </div>
+          <div class="vh-case-pair">
+            <button type="button" class="vh-case-frame" data-zoom-asset="site_mouse2human" data-zoom-title="Mouse-to-Human Multilayer" aria-label="Ampliar plataforma Mouse-to-Human">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-asset="site_mouse2human" alt="Interface da plataforma Mouse-to-Human Multilayer">
+            </button>
+          </div>
+        </article>
+      </div>
+
     </div>
   </section>
 
@@ -2497,27 +2522,15 @@ a.vh-pub-item:hover h3 {
       <div class="vh-close-inner">
         <h2 class="vh-close-h2" data-i18n="close_h2">Vamos diferenciar a sua ciência.</h2>
         <p class="vh-close-lede" data-i18n="close_lede">Conte o que você precisa publicar, apresentar ou colocar no ar. Respondemos diretamente com escopo, prazo e proposta clara.</p>
-        <a class="vh-btn vh-btn--ivory" href="mailto:wasimvacinas@gmail.com,biacalasense@gmail.com?subject=Projeto%20Vidyahub" data-sc-magnet="0.22" data-i18n="close_cta">Enviar e-mail sobre um projeto</a>
-        <div class="vh-close-pdfs">
-          <a class="vh-btn vh-btn--outline" href="../assets/portfolio/Vidyahub_Portfolio_Imersivo_2026_Canva.pdf" download>Portfólio em PDF (PT) ↓</a>
-          <a class="vh-btn vh-btn--outline" href="../assets/portfolio/Vidyahub_Portfolio_Imersivo_2026_EN.pdf" download>Portfolio PDF (EN) ↓</a>
-        </div>
+        <a class="vh-btn vh-btn--ivory" href="mailto:cursocursor@gmail.com?subject=Projeto%20Vidyahub" data-sc-magnet="0.22" data-i18n="close_cta">Enviar e-mail sobre um projeto</a>
 
         <div class="vh-close-contacts">
           <div class="vh-contact-row">
             <div>
-              <div class="vh-contact-name">MSc. Beatriz Calasense</div>
-              <div class="vh-contact-email">biacalasense@gmail.com</div>
+              <div class="vh-contact-name">Vidyahub</div>
+              <div class="vh-contact-email">cursocursor@gmail.com</div>
             </div>
-            <button type="button" class="vh-copy-btn" data-copy="biacalasense@gmail.com" data-i18n="copy_btn">Copiar e-mail</button>
-          </div>
-
-          <div class="vh-contact-row">
-            <div>
-              <div class="vh-contact-name">Dr. Wasim Aluísio Prates-Syed</div>
-              <div class="vh-contact-email">wasimvacinas@gmail.com</div>
-            </div>
-            <button type="button" class="vh-copy-btn" data-copy="wasimvacinas@gmail.com" data-i18n="copy_btn">Copiar e-mail</button>
+            <button type="button" class="vh-copy-btn" data-copy="cursocursor@gmail.com" data-i18n="copy_btn">Copiar e-mail</button>
           </div>
         </div>
 
