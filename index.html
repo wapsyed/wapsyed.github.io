@@ -9,7 +9,7 @@
 (function () {
   try {
     if (localStorage.getItem('wapsyed-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-    if (localStorage.getItem('wapsyed-lang') === 'pt') document.documentElement.lang = 'pt-BR';
+    if (localStorage.getItem('wapsyed-lang-v2') === 'pt') document.documentElement.lang = 'pt-BR';
   } catch (_) {}
 })();
 </script>
@@ -550,14 +550,14 @@ function setHomeLang(lang, persist) {
     if (dict[k] !== undefined) el.setAttribute("alt", dict[k]);
   });
   if (persist) {
-    try { localStorage.setItem("wapsyed-lang", homeLang); } catch (_) {}
+    try { localStorage.setItem("wapsyed-lang-v2", homeLang); } catch (_) {}
   }
   if (typeof window.onHomeLangChange === "function") window.onHomeLangChange(homeLang);
 }
 
 (function initHomeLang() {
   let saved = null;
-  try { saved = localStorage.getItem("wapsyed-lang"); } catch (_) {}
+  try { saved = localStorage.getItem("wapsyed-lang-v2"); } catch (_) {}
   setHomeLang(saved === "pt" ? "pt" : "en", false);
   const toggle = document.getElementById("langToggle");
   if (toggle) toggle.addEventListener("click", () => setHomeLang(homeLang === "en" ? "pt" : "en", true));

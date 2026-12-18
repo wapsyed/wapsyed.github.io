@@ -9,7 +9,7 @@
 (function () {
   try {
     if (localStorage.getItem('wapsyed-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-    if (localStorage.getItem('wapsyed-lang') === 'pt') document.documentElement.lang = 'pt-BR';
+    if (localStorage.getItem('wapsyed-lang-v2') === 'pt') document.documentElement.lang = 'pt-BR';
   } catch (_) {}
 })();
 </script>
@@ -1386,7 +1386,7 @@ function applyLang(lang, persist) {
     document.getElementById("modeBannerText").innerHTML = I18N[currentLang].mode_industry;
   }
   if (persist) {
-    try { localStorage.setItem("wapsyed-lang", currentLang); } catch (_) {}
+    try { localStorage.setItem("wapsyed-lang-v2", currentLang); } catch (_) {}
   }
   if (typeof refreshRepoSection === "function") refreshRepoSection();
 }
@@ -1536,7 +1536,7 @@ fetch("https://api.github.com/users/wapsyed/repos?per_page=100&type=owner&sort=p
   let savedLang = null;
   try {
     savedTheme = localStorage.getItem("wapsyed-theme");
-    savedLang = localStorage.getItem("wapsyed-lang");
+    savedLang = localStorage.getItem("wapsyed-lang-v2");
   } catch (_) {}
   setTheme(savedTheme === "dark" ? "dark" : "light", false);
   applyLang(savedLang === "pt" ? "pt" : "en", false);
