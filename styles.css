@@ -1542,6 +1542,7 @@ footer.editorial-colophon {
 .nav-pill:hover { color: var(--ink); border-color: var(--divider-strong); }
 .nav-pill.accent-link { color: var(--accent); font-weight: 500; }
 .nav-pill .active-lang { color: var(--accent); font-weight: 600; }
+.nav-pill-short { display: none; }
 
 .cv-snapshot {
   margin: 0 auto 48px;
@@ -1595,4 +1596,6 @@ footer.editorial-colophon {
   .cv-snapshot-grid { grid-template-columns: 1fr; }
   .site-topbar { top: 10px; right: 12px; gap: 6px; }
   .nav-pill { padding: 5px 9px; font-size: 11px; }
+  .nav-pill-long { display: none; }
+  .nav-pill-short { display: inline; }
 }

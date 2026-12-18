@@ -32,6 +32,10 @@
 <div class="page-shell">
   <div class="site-topbar" role="navigation" aria-label="Primary navigation">
     <a class="nav-pill accent-link" href="cv/" data-i18n="nav_cv">CV</a>
+    <a class="nav-pill" href="vidyahub-portfolio/" aria-label="Vidyahub Portfolio">
+      <span class="nav-pill-long" data-i18n="nav_portfolio">Vidyahub Portfolio</span>
+      <span class="nav-pill-short" data-i18n="nav_portfolio_short">Portfolio</span>
+    </a>
     <button type="button" class="nav-pill" id="langToggle" aria-label="Toggle English or Portuguese">
       <span id="langEN" class="active-lang">EN</span><span>/</span><span id="langPT">PT</span>
     </button>
@@ -112,11 +116,12 @@
         </ul>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">
+          <a class="btn btn-primary" href="cv/" data-i18n="btn_cv">Full CV &amp; PDFs</a>
+          <a class="btn" href="vidyahub-portfolio/" data-i18n="btn_portfolio">Vidyahub Portfolio</a>
+          <a class="btn" href="#projects">
             <span data-i18n="btn_projects">Main Projects</span>
             <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M4 8.5l4 4 4-4"/></svg>
           </a>
-          <a class="btn" href="cv/" data-i18n="btn_cv">Full CV &amp; PDFs</a>
         </div>
       </div>
     </section>
@@ -147,7 +152,7 @@
       </div>
       <div class="snap-cta-row">
         <a class="btn btn-primary btn-sm" href="cv/" data-i18n="snap_btn_cv">Open full CV (EN/PT + PDFs) →</a>
-        <a class="btn btn-sm" href="cv/#services" data-i18n="snap_btn_serv">Collaborate / Services</a>
+        <a class="btn btn-sm" href="vidyahub-portfolio/" data-i18n="snap_btn_portfolio">Explore Vidyahub Portfolio</a>
       </div>
     </section>
 
@@ -329,6 +334,7 @@
         <a href="http://lattes.cnpq.br/8623018285245680" target="_blank" rel="noopener">Lattes</a>
         <a href="https://bv.fapesp.br/pt/pesquisador/715494/wasim-aluisio-prates-syed/" target="_blank" rel="noopener">FAPESP</a>
         <a href="cv/" data-i18n="nav_cv">CV</a>
+        <a href="vidyahub-portfolio/" data-i18n="nav_portfolio">Vidyahub Portfolio</a>
         <a href="cv/#services" data-i18n="foot_collab">Collaborate / Services</a>
         <a href="mailto:wasim.syed@usp.br?subject=Collaboration%20%2F%20Contact" data-i18n="foot_email">Email</a>
         <a href="#top" id="backToTop" class="colophon-top" data-i18n="colophon_top">Top ↑</a>
@@ -346,6 +352,8 @@
 const HOME_I18N = {
   en: {
     nav_cv: "CV",
+    nav_portfolio: "Vidyahub Portfolio",
+    nav_portfolio_short: "Portfolio",
     hero_bio: "Pharmacist-Biochemist (FCFRP-USP), PhD in Biotechnology (ICB-USP, 2026), and TT-V FAPESP Fellow at Prof. Angela Kaysel Cruz's lab (FMRP-USP) working on <em>Leishmania</em> and transcriptomics. Science communicator at UPVacina (IEA-RP USP), UN Team Halo, and CTVacinas (2026).",
     focus_1: "Systems Vaccinology",
     focus_2: "Multi-Omic Translation",
@@ -353,6 +361,7 @@ const HOME_I18N = {
     focus_4: "Science Communication",
     btn_projects: "Main Projects",
     btn_cv: "Full CV &amp; PDFs",
+    btn_portfolio: "Vidyahub Portfolio",
     snap_heading: "Curriculum Vitae — Snapshot",
     snap_meta: "Updated 2026",
     snap_now_l: "Current Position",
@@ -364,7 +373,7 @@ const HOME_I18N = {
     snap_teach_l: "Teaching &amp; Publications",
     snap_teach_v: "R &amp; Bioinformatics instructor (USP, RSG-Brazil, CONBRAI 2026) · <em>npj Vaccines</em>, <em>PLOS Glob Public Health</em>, <em>Vaccines</em>, <em>bioRxiv</em>",
     snap_btn_cv: "Open full CV (EN/PT + PDFs) →",
-    snap_btn_serv: "Collaborate / Services",
+    snap_btn_portfolio: "Explore Vidyahub Portfolio",
     sec_projects: "Main Projects",
     sec_projects_meta: "3 selected works",
     ga_aes_alt: "Graphical abstract: Aesthetic Science editorial workflow",
@@ -429,6 +438,8 @@ const HOME_I18N = {
   },
   pt: {
     nav_cv: "CV",
+    nav_portfolio: "Vidyahub Portfolio",
+    nav_portfolio_short: "Portfólio",
     hero_bio: "Farmacêutico-Bioquímico (FCFRP-USP), Doutor em Biotecnologia (ICB-USP, 2026) e bolsista TT-V FAPESP no laboratório da Profa. Angela Kaysel Cruz (FMRP-USP), atuando com <em>Leishmania</em> e transcriptômica. Divulgador científico na UPVacina (IEA-RP USP), Equipe Halo (ONU) e CTVacinas (2026).",
     focus_1: "Vacinologia de Sistemas",
     focus_2: "Tradução Multi-ômica",
@@ -436,6 +447,7 @@ const HOME_I18N = {
     focus_4: "Divulgação Científica",
     btn_projects: "Projetos principais",
     btn_cv: "CV completo e PDFs",
+    btn_portfolio: "Vidyahub Portfolio",
     snap_heading: "Currículo — Resumo",
     snap_meta: "Atualizado em 2026",
     snap_now_l: "Atuação atual",
@@ -447,7 +459,7 @@ const HOME_I18N = {
     snap_teach_l: "Ensino e publicações",
     snap_teach_v: "Ministrante de R e Bioinformática (USP, RSG-Brazil, CONBRAI 2026) · <em>npj Vaccines</em>, <em>PLOS Glob Public Health</em>, <em>Vaccines</em>, <em>bioRxiv</em>",
     snap_btn_cv: "Abrir CV completo (EN/PT + PDFs) →",
-    snap_btn_serv: "Colaborar / Serviços",
+    snap_btn_portfolio: "Explorar Vidyahub Portfolio",
     sec_projects: "Projetos principais",
     sec_projects_meta: "3 trabalhos selecionados",
     ga_aes_alt: "Resumo gráfico: fluxo editorial Aesthetic Science",
